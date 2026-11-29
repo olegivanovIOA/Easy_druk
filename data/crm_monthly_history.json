@@ -148714,7 +148714,7 @@
           "returning": "у клієнта (компанія або контакт) є угоди, створені раніше",
           "repeatPurchase": "у клієнта раніше вже була УСПІШНА угода"
         },
-        "asOf": "2026-11-28T11:30:14Z"
+        "asOf": "2026-11-29T09:53:40Z"
       },
       "byUtm": [
         {
@@ -160817,7 +160817,7 @@
           "returning": "у клієнта (компанія або контакт) є угоди, створені раніше",
           "repeatPurchase": "у клієнта раніше вже була УСПІШНА угода"
         },
-        "asOf": "2026-11-28T11:30:14Z"
+        "asOf": "2026-11-29T09:53:40Z"
       },
       "byUtm": [
         {
@@ -162320,7 +162320,7 @@
       }
     },
     {
-      "fetched_at": "2026-11-29T01:50:48Z",
+      "fetched_at": "2026-11-29T09:45:46Z",
       "month": "2026-11",
       "bySource": [
         {
@@ -162374,7 +162374,7 @@
         {
           "source": "CALL",
           "name": "Звонок",
-          "reviewed": 669,
+          "reviewed": 670,
           "won": 60,
           "lost": 574,
           "junk": 67,
@@ -162726,13 +162726,13 @@
       ],
       "cohort": {
         "funnel": {
-          "all": 1599,
-          "clean": 1493,
-          "qualified": 793,
-          "activeOrWon": 179,
+          "all": 1604,
+          "clean": 1498,
+          "qualified": 798,
+          "activeOrWon": 184,
           "won": 49,
           "wonSum": 4255805.38,
-          "expectedSumActiveWon": 14106589.44
+          "expectedSumActiveWon": 14116589.44
         },
         "funnelSteps": {
           "clean": {
@@ -162794,7 +162794,7 @@
             "other": 69
           },
           "inWork": {
-            "n": 130,
+            "n": 135,
             "top": [
               [
                 "НЕ завершили первинний контакт",
@@ -162809,15 +162809,15 @@
                 15
               ],
               [
-                "ОЧІКУЄМО матеріали (фото / модель / ...)",
-                9
+                "НОВИЙ лід ( не оброблений )",
+                11
               ],
               [
-                "Очікуємо ОРИГІНАЛ",
+                "Клієнт ЗАБРАВ ПОСИЛКУ",
                 9
               ]
             ],
-            "other": 49
+            "other": 52
           },
           "won": {
             "n": 49,
@@ -162916,6 +162916,16 @@
             "sum": 450.0
           },
           {
+            "stage": "НОВИЙ лід ( не оброблений )",
+            "deals": 11,
+            "sum": 0.0
+          },
+          {
+            "stage": "Клієнт ЗАБРАВ ПОСИЛКУ",
+            "deals": 9,
+            "sum": 21948.0
+          },
+          {
             "stage": "ОЧІКУЄМО матеріали (фото / модель / ...)",
             "deals": 9,
             "sum": 0.0
@@ -162936,17 +162946,7 @@
             "sum": 0.0
           },
           {
-            "stage": "Клієнт ЗАБРАВ ПОСИЛКУ",
-            "deals": 8,
-            "sum": 11948.0
-          },
-          {
             "stage": "НЕ додзвонилися (потрібно перетелефонувати )",
-            "deals": 7,
-            "sum": 0.0
-          },
-          {
-            "stage": "НОВИЙ лід ( не оброблений )",
             "deals": 7,
             "sum": 0.0
           },
@@ -163014,8 +163014,8 @@
           {
             "key": "CALL",
             "name": "Звонок",
-            "deals": 598,
-            "expectedSum": 1345435.5,
+            "deals": 600,
+            "expectedSum": 1355435.5,
             "won": 18,
             "wonSum": 89981.7
           },
@@ -163038,7 +163038,7 @@
           {
             "key": "UC_LJ05D6",
             "name": "Электронная почта sales@easy3dprint.com.ua",
-            "deals": 105,
+            "deals": 107,
             "expectedSum": 14360.0,
             "won": 1,
             "wonSum": 14360.0
@@ -163078,7 +163078,7 @@
           {
             "key": "UC_C5YUHA",
             "name": "Электронная почта ukr3dprint@gmail.com",
-            "deals": 57,
+            "deals": 58,
             "expectedSum": 0.0,
             "won": 0,
             "wonSum": 0.0
@@ -163176,7 +163176,7 @@
           {
             "key": "— / —",
             "name": "— / —",
-            "deals": 1056,
+            "deals": 1060,
             "expectedSum": 10399731.55,
             "won": 26,
             "wonSum": 2733185.7
@@ -163474,6 +163474,14 @@
             "name": "chatgpt.com / gmb_kyiv",
             "deals": 1,
             "expectedSum": 0.0,
+            "won": 0,
+            "wonSum": 0.0
+          },
+          {
+            "key": "google / Pmax_old_new",
+            "name": "google / Pmax_old_new",
+            "deals": 1,
+            "expectedSum": 10000.0,
             "won": 0,
             "wonSum": 0.0
           },
@@ -168920,6 +168928,19 @@
           {
             "d": "2026-11-23",
             "us": "google",
+            "uc": "Pmax_old_new",
+            "s": "CALL",
+            "n": 1,
+            "e": 10000.0,
+            "w": 0,
+            "ws": 0.0,
+            "t": "r",
+            "q": 1,
+            "a": 1
+          },
+          {
+            "d": "2026-11-23",
+            "us": "google",
             "uc": "performance_max",
             "s": "24",
             "n": 1,
@@ -170197,6 +170218,42 @@
           },
           {
             "d": "2026-11-29",
+            "us": "",
+            "uc": "",
+            "s": "CALL",
+            "n": 1,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 1,
+            "a": 1
+          },
+          {
+            "d": "2026-11-29",
+            "us": "",
+            "uc": "",
+            "s": "UC_C5YUHA",
+            "n": 1,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 1,
+            "a": 1
+          },
+          {
+            "d": "2026-11-29",
+            "us": "",
+            "uc": "",
+            "s": "UC_LJ05D6",
+            "n": 2,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 2,
+            "a": 2
+          },
+          {
+            "d": "2026-11-29",
             "us": "google",
             "uc": "search_3d_print_Kharkiv",
             "s": "24",
@@ -171217,6 +171274,16 @@
             "sum": 0
           },
           {
+            "id": "205798",
+            "d": "2026-11-23",
+            "us": "google",
+            "uc": "Pmax_old_new",
+            "s": "CALL",
+            "st": "Клієнт ЗАБРАВ ПОСИЛКУ",
+            "sum": 10000,
+            "t": "r"
+          },
+          {
             "id": "205822",
             "d": "2026-11-23",
             "us": "www.google.com",
@@ -171970,6 +172037,42 @@
             "s": "UC_OZH5IE",
             "st": "НОВИЙ лід ( не оброблений )",
             "sum": 0
+          },
+          {
+            "id": "206616",
+            "d": "2026-11-29",
+            "us": "",
+            "uc": "",
+            "s": "UC_LJ05D6",
+            "st": "НОВИЙ лід ( не оброблений )",
+            "sum": 0
+          },
+          {
+            "id": "206618",
+            "d": "2026-11-29",
+            "us": "",
+            "uc": "",
+            "s": "UC_LJ05D6",
+            "st": "НОВИЙ лід ( не оброблений )",
+            "sum": 0
+          },
+          {
+            "id": "206620",
+            "d": "2026-11-29",
+            "us": "",
+            "uc": "",
+            "s": "CALL",
+            "st": "НОВИЙ лід ( не оброблений )",
+            "sum": 0
+          },
+          {
+            "id": "206622",
+            "d": "2026-11-29",
+            "us": "",
+            "uc": "",
+            "s": "UC_C5YUHA",
+            "st": "НОВИЙ лід ( не оброблений )",
+            "sum": 0
           }
         ],
         "keyAccounts": {
@@ -171977,24 +172080,24 @@
           "minRevenue12m": 1000000.0
         },
         "retention": {
-          "clientsInCohort": 1489,
-          "returningClients": 119,
-          "repeatBuyers": 38,
+          "clientsInCohort": 1494,
+          "returningClients": 120,
+          "repeatBuyers": 39,
           "noClientLinked": 7,
           "returning": {
-            "deals": 188,
+            "deals": 189,
             "won": 22,
             "wonSum": 4044059.0,
             "winRate": 13.2
           },
           "new": {
-            "deals": 1411,
+            "deals": 1415,
             "won": 27,
             "wonSum": 211746.38,
             "winRate": 2.1
           },
           "repeatPurchase": {
-            "deals": 48,
+            "deals": 49,
             "won": 21,
             "wonSum": 4042767.0,
             "winRate": 70.0
@@ -172020,7 +172123,7 @@
           {
             "id": 0,
             "title": "ЛИДЫ (первинний скринінг)",
-            "total": 938,
+            "total": 942,
             "method": "history",
             "v": 2,
             "wonDirect": 0,
@@ -172029,9 +172132,9 @@
                 "id": "NEW",
                 "name": "НОВИЙ лід ( не оброблений )",
                 "sem": "P",
-                "count": 7,
+                "count": 11,
                 "sum": 0.0,
-                "reached": 938,
+                "reached": 942,
                 "lostHere": 876
               },
               {
@@ -172114,7 +172217,7 @@
           {
             "id": 24,
             "title": "ОТДЕЛ ПРОДАЖ ПРОИЗВОДСТВО (ОПТ)",
-            "total": 666,
+            "total": 667,
             "method": "history",
             "v": 2,
             "wonDirect": 45,
@@ -172125,7 +172228,7 @@
                 "sem": "P",
                 "count": 9,
                 "sum": 4734699.85,
-                "reached": 666,
+                "reached": 667,
                 "lostHere": 533
               },
               {
@@ -172134,7 +172237,7 @@
                 "sem": "P",
                 "count": 9,
                 "sum": 0.0,
-                "reached": 124,
+                "reached": 125,
                 "lostHere": 1
               },
               {
@@ -172143,7 +172246,7 @@
                 "sem": "P",
                 "count": 4,
                 "sum": 0.0,
-                "reached": 114,
+                "reached": 115,
                 "lostHere": 1
               },
               {
@@ -172152,7 +172255,7 @@
                 "sem": "P",
                 "count": 15,
                 "sum": 450.0,
-                "reached": 109,
+                "reached": 110,
                 "lostHere": 1
               },
               {
@@ -172161,7 +172264,7 @@
                 "sem": "P",
                 "count": 15,
                 "sum": 816.0,
-                "reached": 93,
+                "reached": 94,
                 "lostHere": 0
               },
               {
@@ -172170,7 +172273,7 @@
                 "sem": "P",
                 "count": 4,
                 "sum": 9203.41,
-                "reached": 78,
+                "reached": 79,
                 "lostHere": 0
               },
               {
@@ -172179,7 +172282,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 74,
+                "reached": 75,
                 "lostHere": 0
               },
               {
@@ -172188,7 +172291,7 @@
                 "sem": "P",
                 "count": 3,
                 "sum": 1797913.8,
-                "reached": 74,
+                "reached": 75,
                 "lostHere": 0
               },
               {
@@ -172197,7 +172300,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 71,
+                "reached": 72,
                 "lostHere": 0
               },
               {
@@ -172206,7 +172309,7 @@
                 "sem": "P",
                 "count": 9,
                 "sum": 3230240.0,
-                "reached": 71,
+                "reached": 72,
                 "lostHere": 0
               },
               {
@@ -172215,7 +172318,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 62,
+                "reached": 63,
                 "lostHere": 0
               },
               {
@@ -172224,7 +172327,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 62,
+                "reached": 63,
                 "lostHere": 0
               },
               {
@@ -172233,7 +172336,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 62,
+                "reached": 63,
                 "lostHere": 0
               },
               {
@@ -172242,7 +172345,7 @@
                 "sem": "P",
                 "count": 2,
                 "sum": 42297.0,
-                "reached": 62,
+                "reached": 63,
                 "lostHere": 0
               },
               {
@@ -172251,7 +172354,7 @@
                 "sem": "P",
                 "count": 2,
                 "sum": 1700.0,
-                "reached": 60,
+                "reached": 61,
                 "lostHere": 0
               },
               {
@@ -172260,7 +172363,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 58,
+                "reached": 59,
                 "lostHere": 0
               },
               {
@@ -172269,7 +172372,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 58,
+                "reached": 59,
                 "lostHere": 0
               },
               {
@@ -172278,7 +172381,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 58,
+                "reached": 59,
                 "lostHere": 0
               },
               {
@@ -172287,7 +172390,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 58,
+                "reached": 59,
                 "lostHere": 0
               },
               {
@@ -172296,7 +172399,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 58,
+                "reached": 59,
                 "lostHere": 0
               },
               {
@@ -172305,7 +172408,7 @@
                 "sem": "P",
                 "count": 3,
                 "sum": 21516.0,
-                "reached": 58,
+                "reached": 59,
                 "lostHere": 0
               },
               {
@@ -172314,7 +172417,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 55,
+                "reached": 56,
                 "lostHere": 0
               },
               {
@@ -172323,16 +172426,16 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 55,
+                "reached": 56,
                 "lostHere": 0
               },
               {
                 "id": "C24:11",
                 "name": "Клієнт ЗАБРАВ ПОСИЛКУ",
                 "sem": "P",
-                "count": 8,
-                "sum": 11948.0,
-                "reached": 55,
+                "count": 9,
+                "sum": 21948.0,
+                "reached": 56,
                 "lostHere": 0
               },
               {
@@ -172790,12 +172893,12 @@
           "returning": "у клієнта (компанія або контакт) є угоди, створені раніше",
           "repeatPurchase": "у клієнта раніше вже була УСПІШНА угода"
         },
-        "asOf": "2026-11-29T01:50:48Z"
+        "asOf": "2026-11-29T09:45:46Z"
       },
       "byUtm": [
         {
           "utm": "google",
-          "reviewed": 448,
+          "reviewed": 449,
           "won": 44,
           "revenue": 2310263.17
         },
@@ -174350,7 +174453,7 @@
             }
           ],
           "totalLost": 603,
-          "totalReviewed": 816
+          "totalReviewed": 817
         },
         "18": {
           "label": "ОТДЕЛ ПРОДАЖ ТОВАРКА",
@@ -174404,13 +174507,13 @@
         }
       },
       "totalReviewed": {
-        "wholesale": 816,
+        "wholesale": 817,
         "retail": 2,
         "screening": 923,
-        "all": 1741
+        "all": 1742
       },
       "dealAge": {
-        "asOf": "2026-11-28T11:30:14Z",
+        "asOf": "2026-11-29T09:53:40Z",
         "from": "2025-01-01",
         "months": {
           "2026-01": {
@@ -174447,7 +174550,7 @@
               "n": 307
             },
             "cohort": {
-              "avg": 9.1,
+              "avg": 9.2,
               "med": 2,
               "n": 975
             },
@@ -174685,19 +174788,19 @@
           },
           "2026-11": {
             "openEnd": {
-              "avg": 228.1,
-              "med": 25,
-              "n": 158
+              "avg": 223.6,
+              "med": 23,
+              "n": 162
             },
             "cohort": {
-              "avg": 3.3,
+              "avg": 3.5,
               "med": 1,
-              "n": 658
+              "n": 666
             },
             "closed": {
               "avg": 8.0,
               "med": 2,
-              "n": 746
+              "n": 750
             },
             "closedWon": {
               "avg": 26.5,
@@ -174705,14 +174808,14 @@
               "n": 151
             },
             "closedLost": {
-              "avg": 3.4,
+              "avg": 3.3,
               "med": 1,
-              "n": 595
+              "n": 599
             }
           }
         }
       }
     }
   ],
-  "updated_at": "2026-11-29T01:50:54Z"
+  "updated_at": "2026-11-29T09:59:25Z"
 }
