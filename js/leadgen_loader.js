@@ -812,7 +812,11 @@ window.LeadgenLoader = (() => {
     const c = v => v == null ? 'var(--tl)' : v >= 0 ? GD : R;
     const sg = v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(0) + '%';
     const tile = (l, v, sub, col, tip) => `<div class="roi-k" title="${tip || ''}"><div class="l">${l}</div><div class="v"${col ? ` style="color:${col}"` : ''}>${v}</div><div class="s">${sub || ''}</div></div>`;
-    el.innerHTML =
+    // v7.51: як рахуються витрати й виручка (рядок над плитками, у стилі попередження про ROMI)
+    const info = `<div class="roi-ki">ℹ <b>Витрати на рекламу</b> — витрати Google Ads / Meta за дні вибраного періоду. ·
+      <b>WON-виручка</b> — сума угод зі статусом «успішно закрита» (WON), яка зараховується до <b>місяця створення</b> кожної угоди, незалежно від дати її закриття.
+      Показник за попередні місяці може збільшуватися в міру закриття раніше створених угод.</div>`;
+    el.innerHTML = info +
       tile('Витрати на рекламу', k.cost ? fmt(k.cost) + ' ₴' : '—', `${k.paidRows} платних рядків${k.filtered ? ' (фільтр)' : ''}`) +
       tile('WON-виручка з реклами', fmt(k.pws) + ' ₴', 'угоди платних рядків, створені в періоді') +
       tile('ROAS', k.roas != null ? k.roas.toFixed(0) + '%' : '—', 'виручка ÷ витрати', null, 'WON сума ÷ вартість × 100%') +
