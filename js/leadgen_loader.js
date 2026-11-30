@@ -776,11 +776,33 @@ window.LeadgenLoader = (() => {
       // v6.3: що спотворює ROMI — витрати без угод з UTM і виручка кампаній без даних про витрати
       const noUtm = paid.filter(noUtmRow), noCost = arr.filter(r => !r.cost && r.ch === 'google' && r.name && r.wonSum && !/«слон»/.test(r.acc) && !isStopped(r.name) && !/^gmb/i.test(r.name));
       renderRomiKpi({ cost, pws, roas, romiR, romiM, paidRows: paid.length, filtered, cmpOk,
-        noUtmCost: S(noUtm, 'cost'), noUtmN: noUtm.length, noCostRev: S(noCost, 'wonSum'), noCostN: noCost.length });
+        noUtmCost: S(noUtm, 'cost'), noUtmN: noUtm.length, noCostRev: S(noCost, 'wonSum'), noCostN: noCost.length,
+        slon: { n: slonN, a: slonA, w: slonW, ws: slonWs, list: bx.deals.filter(d => d.t === 'k'), dealsOk: bx.dealsOk } });   // v7.50
     }
     try { renderLtvAds(from, to, sel, ql); } catch (e) { console.warn('[LTV ads]', e); }
     if (window.GA4View) { try { GA4View.render(_ga, from, to, { siteDeals }); } catch (e) { console.warn('[GA4View]', e); } }
     if (window.MktSplit) { try { MktSplit.render(api, from, to); } catch (e) { console.warn('[MktSplit]', e); } }
+  }
+
+  // v7.50: плитка «🐘 Ключові клієнти» (угоди «слонів» виключені з таблиці й ROMI) + провал до ID угод
+  let _slonOpen = false;
+  function slonTileHtml(sl) {
+    if (!sl || !sl.n) return '';
+    const exp = sl.list.reduce((t, d) => t + (d.sum || 0), 0);
+    return `<div class="roi-k roi-slon${_slonOpen ? ' on' : ''}" id="roi-slon-t" title="Угоди ключових клієнтів (WON ≥ 1 млн ₴ за 12 міс., у т.ч. клієнт №1, + ручний список KEY_ACCOUNT_IDS), створені в періоді. Вони завжди «не маркетинг» і виключені з таблиці та ROMI. Клік — ID угод">
+      <div class="l">🐘 Ключові клієнти</div><div class="v">${fmt(sl.ws)} ₴</div>
+      <div class="s">WON <b>${sl.w}</b> · нових угод ${sl.n} · в роботі + WON ${sl.a}${exp ? ` (очік. ${fmt(exp)} ₴)` : ''} · <span style="color:#2A6FB0">${_slonOpen ? 'сховати' : 'ID угод ▾'}</span></div></div>`;
+  }
+  function slonListHtml(sl) {
+    if (!sl || !sl.n || !_slonOpen) return '';
+    const L = sl.list.slice().sort((a, b) => (b.w || 0) - (a.w || 0) || b.sum - a.sum || b.d.localeCompare(a.d));
+    const link = /^https?:\/\/\S+$/.test(BX_DEAL), dm = x => x ? x.slice(8) + '.' + x.slice(5, 7) : '';
+    if (!L.length) return `<div class="roi-slon-l">${sl.dealsOk ? 'Угод «в роботі + WON» у «слонів» за період немає' : 'Для цього періоду ще немає списку угод — запусти «Backfill CRM Monthly History»'}</div>`;
+    return `<div class="roi-slon-l"><table class="roi-ddt"><thead><tr><th>ID угоди</th><th>Створена</th><th>Закрита</th><th class="r">Днів</th><th>Стадія</th><th class="r">Сума</th><th>Статус</th><th>Джерело / UTM</th></tr></thead><tbody>` +
+      L.map(d => `<tr><td>${link ? `<a href="${BX_DEAL}${d.id}/" target="_blank" rel="noopener">${d.id}</a>` : d.id}</td><td>${dm(d.d)}</td><td>${dm(d.cl)}</td>
+        <td class="r">${d.cl ? Math.max(0, Math.round((new Date(d.cl) - new Date(d.d)) / 864e5)) : ''}</td><td>${esc(d.st || '—')}</td><td class="r">${fmt(d.sum)}</td>
+        <td>${d.w ? `<span style="color:${GD};font-weight:700">WON</span>` : 'в роботі'}</td><td style="color:var(--tl)">${esc([d.us, d.uc].filter(Boolean).join(' / ') || 'без UTM')}</td></tr>`).join('') +
+      `</tbody></table><div style="font-size:9.5px;color:var(--tl);margin-top:3px">У списку — угоди «в роботі + WON» (${L.length}); ще ${Math.max(0, sl.n - L.length)} — закриті провалом або дублі.</div></div>`;
   }
 
   // ── 3a. v6.3: плитки ROMI над таблицею (платні рядки поточного фільтра) ──
@@ -798,7 +820,10 @@ window.LeadgenLoader = (() => {
       tile('ROMI по марже', sg(k.romiM), `(виручка × ${m}% − витрати) ÷ витрати`, c(k.romiM), 'Окупність реклами з урахуванням маржі: > 0% — реклама окупилась по валовому прибутку') +
       `<div class="roi-k roi-km"><div class="l">Маржа для ROMI</div><div class="v"><input type="number" id="roi-mgn" min="1" max="100" step="0.1" value="${m}">%</div>
         <div class="s">${src}${Math.abs(m - defMargin()) > 0.05 ? ` · <a href="#" id="roi-mgn-reset">скинути</a>` : ''}</div></div>` +
+      slonTileHtml(k.slon) + slonListHtml(k.slon) +
       ((k.noUtmCost || k.noCostRev) ? `<div class="roi-kw">⚠ ROMI поки неточний:${k.noUtmCost ? ` <b>${fmt(k.noUtmCost)} ₴</b> витрат — ${k.noUtmN} кампаній без угод з UTM у Bitrix24 (виручка цих кампаній не видна, ROMI занижений);` : ''}${k.noCostRev ? ` <b>${fmt(k.noCostRev)} ₴</b> WON-виручки — ${k.noCostN} кампаній Google без даних про витрати (назва utm_campaign не збігається з кампаніями Ads — див. «Стан джерел витрат» нижче; у ROMI не враховано).` : ''}</div>` : '');
+    const st = $('roi-slon-t');
+    if (st) st.onclick = ev => { if (ev.target.closest('a')) return; _slonOpen = !_slonOpen; renderRoi(); };
     const inp = $('roi-mgn');
     if (inp) inp.onchange = () => { const v = parseFloat(String(inp.value).replace(',', '.')); if (v > 0 && v <= 100) { _mgn = v; lsSet(MGN_LS, v); renderRoi(); } };
     const rs = $('roi-mgn-reset');
