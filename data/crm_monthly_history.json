@@ -141332,11 +141332,24 @@
             "us": "",
             "uc": "",
             "s": "50",
-            "n": 3,
+            "n": 2,
             "e": 0.0,
             "w": 0,
             "ws": 0.0,
             "q": 1,
+            "a": 0
+          },
+          {
+            "d": "2026-09-13",
+            "us": "",
+            "uc": "",
+            "s": "50",
+            "n": 1,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "t": "r",
+            "q": 0,
             "a": 0
           },
           {
@@ -148714,7 +148727,7 @@
           "returning": "у клієнта (компанія або контакт) є угоди, створені раніше",
           "repeatPurchase": "у клієнта раніше вже була УСПІШНА угода"
         },
-        "asOf": "2026-11-29T09:53:40Z"
+        "asOf": "2026-11-30T09:51:31Z"
       },
       "byUtm": [
         {
@@ -151246,13 +151259,13 @@
       ],
       "cohort": {
         "funnel": {
-          "all": 1730,
-          "clean": 1604,
-          "qualified": 810,
-          "activeOrWon": 163,
-          "won": 146,
-          "wonSum": 9496174.14,
-          "expectedSumActiveWon": 27980786.35
+          "all": 1733,
+          "clean": 1607,
+          "qualified": 812,
+          "activeOrWon": 165,
+          "won": 147,
+          "wonSum": 9497574.14,
+          "expectedSumActiveWon": 28132499.35
         },
         "funnelSteps": {
           "clean": {
@@ -151270,7 +151283,7 @@
             "other": 0
           },
           "qualified": {
-            "n": 794,
+            "n": 795,
             "top": [
               [
                 "Не берет / не отвечает (более 3 попыток)",
@@ -151282,7 +151295,7 @@
               ],
               [
                 "ОШИБСЯ (запрос не по теме)",
-                145
+                146
               ],
               [
                 "НЕ отвечает (более 3-х попыток)",
@@ -151314,7 +151327,7 @@
             "other": 69
           },
           "inWork": {
-            "n": 17,
+            "n": 18,
             "top": [
               [
                 "НОВА угода (цільовий запит)",
@@ -151325,26 +151338,26 @@
                 4
               ],
               [
-                "Іде РОЗРАХУНОК",
-                3
+                "Клієнт ЗАБРАВ ПОСИЛКУ",
+                4
               ],
               [
-                "НЕ завершили первинний контакт",
-                1
+                "Іде РОЗРАХУНОК",
+                3
               ],
               [
                 "Потрібно більше часу для прийняття рішення",
                 1
               ]
             ],
-            "other": 3
+            "other": 1
           },
           "won": {
-            "n": 146,
+            "n": 147,
             "top": [
               [
                 "Сделка УСПЕШНА",
-                144
+                145
               ],
               [
                 "Угода УСПІШНА",
@@ -151382,13 +151395,13 @@
           },
           {
             "stage": "ОШИБСЯ (запрос не по теме)",
-            "deals": 145,
+            "deals": 146,
             "sum": 0.0
           },
           {
             "stage": "Сделка УСПЕШНА",
-            "deals": 144,
-            "sum": 9494233.74
+            "deals": 145,
+            "sum": 9495633.74
           },
           {
             "stage": "НЕ актуально",
@@ -151436,6 +151449,11 @@
             "sum": 2195567.01
           },
           {
+            "stage": "Клієнт ЗАБРАВ ПОСИЛКУ",
+            "deals": 4,
+            "sum": 153363.0
+          },
+          {
             "stage": "Іде РОЗРАХУНОК",
             "deals": 3,
             "sum": 0.0
@@ -151451,29 +151469,14 @@
             "sum": 1940.4
           },
           {
-            "stage": "НЕ завершили первинний контакт",
-            "deals": 1,
-            "sum": 0.0
-          },
-          {
             "stage": "Потрібно більше часу для прийняття рішення",
             "deals": 1,
             "sum": 0.0
           },
           {
-            "stage": "Клієнт ЗАБРАВ ПОСИЛКУ",
-            "deals": 1,
-            "sum": 1650.0
-          },
-          {
             "stage": "ОЧІКУЄМО матеріали (фото / модель / ...)",
             "deals": 1,
             "sum": 0.0
-          },
-          {
-            "stage": "Виробництво  ЗАВЕРШЕНО",
-            "deals": 1,
-            "sum": 1400.0
           }
         ],
         "bySource": [
@@ -151498,14 +151501,14 @@
             "name": "Сайт easy3dprint.com.ua",
             "deals": 99,
             "expectedSum": 561475.0,
-            "won": 13,
-            "wonSum": 560075.0
+            "won": 14,
+            "wonSum": 561475.0
           },
           {
             "key": "CALL",
             "name": "Звонок",
-            "deals": 833,
-            "expectedSum": 402774.25,
+            "deals": 836,
+            "expectedSum": 554487.25,
             "won": 57,
             "wonSum": 401124.24
           },
@@ -151706,8 +151709,8 @@
           {
             "key": "— / —",
             "name": "— / —",
-            "deals": 1447,
-            "expectedSum": 25795537.34,
+            "deals": 1450,
+            "expectedSum": 25947250.34,
             "won": 110,
             "wonSum": 7312325.14
           },
@@ -151832,6 +151835,14 @@
             "wonSum": 2900.0
           },
           {
+            "key": "google / search_3d_print_Kyiv",
+            "name": "google / search_3d_print_Kyiv",
+            "deals": 13,
+            "expectedSum": 1400.0,
+            "won": 1,
+            "wonSum": 1400.0
+          },
+          {
             "key": "google / search_dynamic_Main",
             "name": "google / search_dynamic_Main",
             "deals": 12,
@@ -151884,14 +151895,6 @@
             "name": "google / search_miltech_Main",
             "deals": 15,
             "expectedSum": 0.0,
-            "won": 0,
-            "wonSum": 0.0
-          },
-          {
-            "key": "google / search_3d_print_Kyiv",
-            "name": "google / search_3d_print_Kyiv",
-            "deals": 13,
-            "expectedSum": 1400.0,
             "won": 0,
             "wonSum": 0.0
           },
@@ -154287,12 +154290,12 @@
             "us": "",
             "uc": "",
             "s": "CALL",
-            "n": 43,
-            "e": 1750.0,
+            "n": 44,
+            "e": 144650.0,
             "w": 2,
             "ws": 1750.0,
-            "q": 21,
-            "a": 2
+            "q": 22,
+            "a": 3
           },
           {
             "d": "2026-10-12",
@@ -154791,8 +154794,8 @@
             "e": 10924.0,
             "w": 3,
             "ws": 10924.0,
-            "q": 16,
-            "a": 4
+            "q": 15,
+            "a": 3
           },
           {
             "d": "2026-10-15",
@@ -155224,12 +155227,12 @@
             "us": "",
             "uc": "",
             "s": "CALL",
-            "n": 48,
-            "e": 2750.0,
+            "n": 49,
+            "e": 8063.0,
             "w": 2,
             "ws": 2750.0,
-            "q": 28,
-            "a": 2
+            "q": 29,
+            "a": 3
           },
           {
             "d": "2026-10-19",
@@ -157283,8 +157286,8 @@
             "s": "24",
             "n": 2,
             "e": 1400.0,
-            "w": 0,
-            "ws": 0.0,
+            "w": 1,
+            "ws": 1400.0,
             "q": 1,
             "a": 1
           },
@@ -157753,12 +157756,12 @@
             "us": "",
             "uc": "",
             "s": "CALL",
-            "n": 9,
-            "e": 0.0,
+            "n": 10,
+            "e": 3500.0,
             "w": 0,
             "ws": 0.0,
-            "q": 4,
-            "a": 0
+            "q": 5,
+            "a": 1
           },
           {
             "d": "2026-10-30",
@@ -158942,6 +158945,15 @@
             "cl": "2026-10-16"
           },
           {
+            "id": "200808",
+            "d": "2026-10-12",
+            "us": "",
+            "uc": "",
+            "s": "CALL",
+            "st": "Клієнт ЗАБРАВ ПОСИЛКУ",
+            "sum": 142900
+          },
+          {
             "id": "200810",
             "d": "2026-10-12",
             "us": "",
@@ -159099,15 +159111,6 @@
             "cl": "2026-10-28"
           },
           {
-            "id": "201190",
-            "d": "2026-10-15",
-            "us": "",
-            "uc": "",
-            "s": "CALL",
-            "st": "НЕ завершили первинний контакт",
-            "sum": 0
-          },
-          {
             "id": "201192",
             "d": "2026-10-15",
             "us": "",
@@ -159209,6 +159212,15 @@
             "sum": 3074,
             "w": 1,
             "cl": "2026-11-10"
+          },
+          {
+            "id": "201440",
+            "d": "2026-10-19",
+            "us": "",
+            "uc": "",
+            "s": "CALL",
+            "st": "Клієнт ЗАБРАВ ПОСИЛКУ",
+            "sum": 5313
           },
           {
             "id": "201452",
@@ -159841,8 +159853,10 @@
             "us": "google",
             "uc": "search_3d_print_Kyiv",
             "s": "24",
-            "st": "Виробництво  ЗАВЕРШЕНО",
-            "sum": 1400
+            "st": "Сделка УСПЕШНА",
+            "sum": 1400,
+            "w": 1,
+            "cl": "2026-11-30"
           },
           {
             "id": "202848",
@@ -159954,6 +159968,15 @@
             "cl": "2026-11-18"
           },
           {
+            "id": "203116",
+            "d": "2026-10-30",
+            "us": "",
+            "uc": "",
+            "s": "CALL",
+            "st": "Клієнт ЗАБРАВ ПОСИЛКУ",
+            "sum": 3500
+          },
+          {
             "id": "203126",
             "d": "2026-10-30",
             "us": "",
@@ -160004,7 +160027,7 @@
           "minRevenue12m": 1000000.0
         },
         "retention": {
-          "clientsInCohort": 1580,
+          "clientsInCohort": 1583,
           "returningClients": 131,
           "repeatBuyers": 55,
           "noClientLinked": 10,
@@ -160015,9 +160038,9 @@
             "winRate": 28.4
           },
           "new": {
-            "deals": 1508,
-            "won": 85,
-            "wonSum": 1256010.74,
+            "deals": 1511,
+            "won": 86,
+            "wonSum": 1257410.74,
             "winRate": 5.7
           },
           "repeatPurchase": {
@@ -160059,7 +160082,7 @@
                 "count": 0,
                 "sum": 0.0,
                 "reached": 1036,
-                "lostHere": 1025
+                "lostHere": 1026
               },
               {
                 "id": "40",
@@ -160067,16 +160090,16 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 11,
+                "reached": 10,
                 "lostHere": 0
               },
               {
                 "id": "41",
                 "name": "НЕ завершили первинний контакт",
                 "sem": "P",
-                "count": 1,
+                "count": 0,
                 "sum": 0.0,
-                "reached": 11,
+                "reached": 10,
                 "lostHere": 5
               },
               {
@@ -160119,7 +160142,7 @@
                 "id": "50",
                 "name": "ОШИБСЯ (запрос не по теме)",
                 "sem": "F",
-                "count": 145,
+                "count": 146,
                 "sum": 0.0
               },
               {
@@ -160141,10 +160164,10 @@
           {
             "id": 24,
             "title": "ОТДЕЛ ПРОДАЖ ПРОИЗВОДСТВО (ОПТ)",
-            "total": 697,
+            "total": 700,
             "method": "history",
             "v": 2,
-            "wonDirect": 139,
+            "wonDirect": 140,
             "stages": [
               {
                 "id": "C24:NEW",
@@ -160152,7 +160175,7 @@
                 "sem": "P",
                 "count": 5,
                 "sum": 16285995.2,
-                "reached": 697,
+                "reached": 700,
                 "lostHere": 534
               },
               {
@@ -160161,7 +160184,7 @@
                 "sem": "P",
                 "count": 1,
                 "sum": 0.0,
-                "reached": 158,
+                "reached": 161,
                 "lostHere": 0
               },
               {
@@ -160170,7 +160193,7 @@
                 "sem": "P",
                 "count": 3,
                 "sum": 0.0,
-                "reached": 157,
+                "reached": 160,
                 "lostHere": 3
               },
               {
@@ -160179,7 +160202,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 151,
+                "reached": 154,
                 "lostHere": 0
               },
               {
@@ -160188,7 +160211,7 @@
                 "sem": "P",
                 "count": 1,
                 "sum": 0.0,
-                "reached": 151,
+                "reached": 154,
                 "lostHere": 0
               },
               {
@@ -160197,7 +160220,7 @@
                 "sem": "P",
                 "count": 4,
                 "sum": 2195567.01,
-                "reached": 150,
+                "reached": 153,
                 "lostHere": 0
               },
               {
@@ -160206,7 +160229,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 146,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160215,7 +160238,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 146,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160224,7 +160247,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 146,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160233,7 +160256,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 146,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160242,7 +160265,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 146,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160251,7 +160274,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 146,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160260,7 +160283,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 146,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160269,7 +160292,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 146,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160278,7 +160301,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 146,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160287,7 +160310,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 146,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160296,7 +160319,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 146,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160305,7 +160328,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 146,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160314,7 +160337,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 146,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160323,16 +160346,16 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 146,
+                "reached": 149,
                 "lostHere": 0
               },
               {
                 "id": "C24:8",
                 "name": "Виробництво  ЗАВЕРШЕНО",
                 "sem": "P",
-                "count": 1,
-                "sum": 1400.0,
-                "reached": 146,
+                "count": 0,
+                "sum": 0.0,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160341,7 +160364,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 145,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160350,16 +160373,16 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 145,
+                "reached": 149,
                 "lostHere": 0
               },
               {
                 "id": "C24:11",
                 "name": "Клієнт ЗАБРАВ ПОСИЛКУ",
                 "sem": "P",
-                "count": 1,
-                "sum": 1650.0,
-                "reached": 145,
+                "count": 4,
+                "sum": 153363.0,
+                "reached": 149,
                 "lostHere": 0
               },
               {
@@ -160368,15 +160391,15 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 144,
+                "reached": 145,
                 "lostHere": 0
               },
               {
                 "id": "C24:WON",
                 "name": "Сделка УСПЕШНА",
                 "sem": "S",
-                "count": 144,
-                "sum": 9494233.74
+                "count": 145,
+                "sum": 9495633.74
               },
               {
                 "id": "C24:LOSE",
@@ -160817,7 +160840,7 @@
           "returning": "у клієнта (компанія або контакт) є угоди, створені раніше",
           "repeatPurchase": "у клієнта раніше вже була УСПІШНА угода"
         },
-        "asOf": "2026-11-29T09:53:40Z"
+        "asOf": "2026-11-30T09:51:31Z"
       },
       "byUtm": [
         {
@@ -162320,7 +162343,7 @@
       }
     },
     {
-      "fetched_at": "2026-11-30T01:02:43Z",
+      "fetched_at": "2026-11-30T09:42:39Z",
       "month": "2026-11",
       "bySource": [
         {
@@ -162342,18 +162365,18 @@
         {
           "source": "PARTNER",
           "name": "Существующий клиент",
-          "reviewed": 43,
-          "won": 31,
+          "reviewed": 45,
+          "won": 33,
           "lost": 6,
           "junk": 0,
-          "wonWholesale": 31,
+          "wonWholesale": 33,
           "wonRetail": 0,
-          "revenue": 5133539.5,
-          "revenueWholesale": 5133539.5,
+          "revenue": 7407524.5,
+          "revenueWholesale": 7407524.5,
           "revenueRetail": 0.0,
-          "winRate": 83.8,
+          "winRate": 84.6,
           "junkShare": 0.0,
-          "avgCheck": 165598.05
+          "avgCheck": 224470.44
         },
         {
           "source": "RECOMMENDATION",
@@ -162374,33 +162397,33 @@
         {
           "source": "CALL",
           "name": "Звонок",
-          "reviewed": 670,
-          "won": 60,
-          "lost": 575,
-          "junk": 67,
-          "wonWholesale": 60,
+          "reviewed": 690,
+          "won": 61,
+          "lost": 589,
+          "junk": 68,
+          "wonWholesale": 61,
           "wonRetail": 0,
-          "revenue": 887492.43,
-          "revenueWholesale": 887492.43,
+          "revenue": 888992.43,
+          "revenueWholesale": 888992.43,
           "revenueRetail": 0.0,
           "winRate": 9.4,
-          "junkShare": 10.0,
-          "avgCheck": 14791.54
+          "junkShare": 9.9,
+          "avgCheck": 14573.65
         },
         {
           "source": "24",
           "name": "Сайт easy3dprint.com.ua",
-          "reviewed": 127,
+          "reviewed": 129,
           "won": 21,
-          "lost": 101,
-          "junk": 9,
+          "lost": 103,
+          "junk": 10,
           "wonWholesale": 21,
           "wonRetail": 0,
           "revenue": 210767.68,
           "revenueWholesale": 210767.68,
           "revenueRetail": 0.0,
-          "winRate": 17.2,
-          "junkShare": 7.1,
+          "winRate": 16.9,
+          "junkShare": 7.8,
           "avgCheck": 10036.56
         },
         {
@@ -162438,17 +162461,17 @@
         {
           "source": "50",
           "name": "Задать вопрос онлайн",
-          "reviewed": 524,
+          "reviewed": 532,
           "won": 15,
-          "lost": 491,
-          "junk": 40,
+          "lost": 500,
+          "junk": 41,
           "wonWholesale": 15,
           "wonRetail": 0,
           "revenue": 27606.0,
           "revenueWholesale": 27606.0,
           "revenueRetail": 0.0,
-          "winRate": 3.0,
-          "junkShare": 7.6,
+          "winRate": 2.9,
+          "junkShare": 7.7,
           "avgCheck": 1840.4
         },
         {
@@ -162470,39 +162493,39 @@
         {
           "source": "UC_LJ05D6",
           "name": "Электронная почта sales@easy3dprint.com.ua",
-          "reviewed": 109,
+          "reviewed": 112,
           "won": 1,
-          "lost": 104,
-          "junk": 87,
+          "lost": 107,
+          "junk": 90,
           "wonWholesale": 1,
           "wonRetail": 0,
           "revenue": 14360.0,
           "revenueWholesale": 14360.0,
           "revenueRetail": 0.0,
-          "winRate": 1.0,
-          "junkShare": 79.8,
+          "winRate": 0.9,
+          "junkShare": 80.4,
           "avgCheck": 14360.0
         },
         {
           "source": "44",
           "name": "Facebook реклама ОПТ ФДМ",
-          "reviewed": 3,
+          "reviewed": 4,
           "won": 1,
-          "lost": 2,
+          "lost": 3,
           "junk": 0,
           "wonWholesale": 1,
           "wonRetail": 0,
           "revenue": 9000.0,
           "revenueWholesale": 9000.0,
           "revenueRetail": 0.0,
-          "winRate": 33.3,
+          "winRate": 25.0,
           "junkShare": 0.0,
           "avgCheck": 9000.0
         },
         {
           "source": "UC_OZH5IE",
           "name": "Сайт ukr3dprint.com",
-          "reviewed": 44,
+          "reviewed": 45,
           "won": 3,
           "lost": 37,
           "junk": 4,
@@ -162512,39 +162535,39 @@
           "revenueWholesale": 7480.0,
           "revenueRetail": 0.0,
           "winRate": 7.5,
-          "junkShare": 9.1,
+          "junkShare": 8.9,
           "avgCheck": 2493.33
         },
         {
           "source": "37",
           "name": "Электронная почта Easy3dprint.ua@gmail.com",
-          "reviewed": 35,
+          "reviewed": 36,
           "won": 1,
-          "lost": 34,
-          "junk": 34,
+          "lost": 35,
+          "junk": 35,
           "wonWholesale": 1,
           "wonRetail": 0,
           "revenue": 3102.0,
           "revenueWholesale": 3102.0,
           "revenueRetail": 0.0,
-          "winRate": 2.9,
-          "junkShare": 97.1,
+          "winRate": 2.8,
+          "junkShare": 97.2,
           "avgCheck": 3102.0
         },
         {
           "source": "UC_C5YUHA",
           "name": "Электронная почта ukr3dprint@gmail.com",
-          "reviewed": 58,
+          "reviewed": 61,
           "won": 1,
-          "lost": 57,
-          "junk": 49,
+          "lost": 60,
+          "junk": 52,
           "wonWholesale": 1,
           "wonRetail": 0,
           "revenue": 1000.0,
           "revenueWholesale": 1000.0,
           "revenueRetail": 0.0,
-          "winRate": 1.7,
-          "junkShare": 84.5,
+          "winRate": 1.6,
+          "junkShare": 85.2,
           "avgCheck": 1000.0
         },
         {
@@ -162582,9 +162605,9 @@
         {
           "source": "43",
           "name": "Instagram реклама ОПТ ФДМ",
-          "reviewed": 37,
+          "reviewed": 38,
           "won": 0,
-          "lost": 37,
+          "lost": 38,
           "junk": 6,
           "wonWholesale": 0,
           "wonRetail": 0,
@@ -162592,7 +162615,7 @@
           "revenueWholesale": 0.0,
           "revenueRetail": 0.0,
           "winRate": 0.0,
-          "junkShare": 16.2,
+          "junkShare": 15.8,
           "avgCheck": null
         },
         {
@@ -162722,25 +162745,41 @@
           "winRate": 0.0,
           "junkShare": 100.0,
           "avgCheck": null
+        },
+        {
+          "source": "34|TELEGRAM",
+          "name": "Telegram - ОПТ смс-рассылка",
+          "reviewed": 1,
+          "won": 0,
+          "lost": 1,
+          "junk": 0,
+          "wonWholesale": 0,
+          "wonRetail": 0,
+          "revenue": 0.0,
+          "revenueWholesale": 0.0,
+          "revenueRetail": 0.0,
+          "winRate": 0.0,
+          "junkShare": 0.0,
+          "avgCheck": null
         }
       ],
       "cohort": {
         "funnel": {
-          "all": 1631,
-          "clean": 1524,
-          "qualified": 820,
-          "activeOrWon": 205,
-          "won": 49,
-          "wonSum": 4255805.38,
-          "expectedSumActiveWon": 14123139.44
+          "all": 1670,
+          "clean": 1562,
+          "qualified": 834,
+          "activeOrWon": 210,
+          "won": 52,
+          "wonSum": 6531290.38,
+          "expectedSumActiveWon": 14128649.44
         },
         "funnelSteps": {
           "clean": {
-            "n": 107,
+            "n": 108,
             "top": [
               [
                 "ДУБЛЬ",
-                99
+                100
               ],
               [
                 "ТЕСТОВЫЙ звонок",
@@ -162750,33 +162789,33 @@
             "other": 0
           },
           "qualified": {
-            "n": 704,
+            "n": 728,
             "top": [
               [
                 "Не берет / не отвечает (более 3 попыток)",
-                265
+                271
               ],
               [
                 "СПАМ / МУСОР",
-                229
+                238
               ],
               [
                 "ОШИБСЯ (запрос не по теме)",
-                121
+                126
               ],
               [
                 "НЕ отвечает (более 3-х попыток)",
                 48
               ]
             ],
-            "other": 41
+            "other": 45
           },
           "activeOrWon": {
-            "n": 615,
+            "n": 624,
             "top": [
               [
                 "ДОРОГО",
-                189
+                191
               ],
               [
                 "НЕ можем реализовать запрос",
@@ -162784,25 +162823,21 @@
               ],
               [
                 "Уже НЕ актуально (не озвучил запрос)",
-                128
+                132
               ],
               [
                 "НЕ актуально",
-                80
+                81
               ]
             ],
-            "other": 69
+            "other": 71
           },
           "inWork": {
-            "n": 156,
+            "n": 158,
             "top": [
               [
                 "НЕ завершили первинний контакт",
-                45
-              ],
-              [
-                "НОВИЙ лід ( не оброблений )",
-                25
+                54
               ],
               [
                 "Потрібно більше часу для прийняття рішення",
@@ -162814,17 +162849,21 @@
               ],
               [
                 "Клієнт ЗАБРАВ ПОСИЛКУ",
-                12
+                14
+              ],
+              [
+                "ОЧІКУЄМО матеріали (фото / модель / ...)",
+                11
               ]
             ],
-            "other": 44
+            "other": 49
           },
           "won": {
-            "n": 49,
+            "n": 52,
             "top": [
               [
                 "Сделка УСПЕШНА",
-                47
+                50
               ],
               [
                 "Угода УСПІШНА",
@@ -162837,17 +162876,17 @@
         "byStage": [
           {
             "stage": "Не берет / не отвечает (более 3 попыток)",
-            "deals": 265,
+            "deals": 271,
             "sum": 0.0
           },
           {
             "stage": "СПАМ / МУСОР",
-            "deals": 229,
+            "deals": 238,
             "sum": 0.0
           },
           {
             "stage": "ДОРОГО",
-            "deals": 189,
+            "deals": 191,
             "sum": 2001.0
           },
           {
@@ -162857,23 +162896,33 @@
           },
           {
             "stage": "Уже НЕ актуально (не озвучил запрос)",
-            "deals": 128,
+            "deals": 132,
             "sum": 0.0
           },
           {
             "stage": "ОШИБСЯ (запрос не по теме)",
-            "deals": 121,
+            "deals": 126,
             "sum": 0.0
           },
           {
             "stage": "ДУБЛЬ",
-            "deals": 99,
+            "deals": 100,
             "sum": 1750.0
           },
           {
             "stage": "НЕ актуально",
-            "deals": 80,
+            "deals": 81,
             "sum": 72250.1
+          },
+          {
+            "stage": "НЕ завершили первинний контакт",
+            "deals": 54,
+            "sum": 0.0
+          },
+          {
+            "stage": "Сделка УСПЕШНА",
+            "deals": 50,
+            "sum": 6527408.38
           },
           {
             "stage": "НЕ отвечает (более 3-х попыток)",
@@ -162881,33 +162930,18 @@
             "sum": 1780.0
           },
           {
-            "stage": "Сделка УСПЕШНА",
-            "deals": 47,
-            "sum": 4251923.38
-          },
-          {
-            "stage": "НЕ завершили первинний контакт",
+            "stage": "Некорректные контакты для связи",
             "deals": 45,
             "sum": 0.0
           },
           {
-            "stage": "Некорректные контакты для связи",
-            "deals": 41,
-            "sum": 0.0
-          },
-          {
             "stage": "Ищет в своем ГОРОДЕ",
-            "deals": 38,
+            "deals": 40,
             "sum": 0.0
           },
           {
             "stage": "НЕ устраивают сроки",
             "deals": 31,
-            "sum": 0.0
-          },
-          {
-            "stage": "НОВИЙ лід ( не оброблений )",
-            "deals": 25,
             "sum": 0.0
           },
           {
@@ -162922,23 +162956,18 @@
           },
           {
             "stage": "Клієнт ЗАБРАВ ПОСИЛКУ",
-            "deals": 12,
-            "sum": 28498.0
+            "deals": 14,
+            "sum": 32148.0
           },
           {
             "stage": "ОЧІКУЄМО матеріали (фото / модель / ...)",
-            "deals": 9,
+            "deals": 11,
             "sum": 0.0
           },
           {
-            "stage": "Очікуємо ОРИГІНАЛ",
-            "deals": 9,
-            "sum": 3230240.0
-          },
-          {
             "stage": "НОВА угода (цільовий запит)",
-            "deals": 9,
-            "sum": 4734699.85
+            "deals": 11,
+            "sum": 4718199.85
           },
           {
             "stage": "ТЕСТОВЫЙ звонок",
@@ -162946,9 +162975,29 @@
             "sum": 0.0
           },
           {
+            "stage": "Очікуємо ОРИГІНАЛ",
+            "deals": 8,
+            "sum": 972755.0
+          },
+          {
+            "stage": "НЕ додзвонилися (потрібно перетелефонувати )",
+            "deals": 6,
+            "sum": 0.0
+          },
+          {
+            "stage": "Іде РОЗРАХУНОК",
+            "deals": 5,
+            "sum": 0.0
+          },
+          {
             "stage": "Згода підтверджена",
+            "deals": 5,
+            "sum": 9213.41
+          },
+          {
+            "stage": "НОВИЙ лід ( не оброблений )",
             "deals": 4,
-            "sum": 9203.41
+            "sum": 0.0
           },
           {
             "stage": "Друк АУТСОРС",
@@ -162956,19 +163005,14 @@
             "sum": 1797913.8
           },
           {
-            "stage": "Виробництво  ЗАВЕРШЕНО",
-            "deals": 3,
-            "sum": 21516.0
-          },
-          {
-            "stage": "Іде РОЗРАХУНОК",
-            "deals": 3,
-            "sum": 0.0
-          },
-          {
             "stage": "3D Модель готова",
+            "deals": 3,
+            "sum": 44147.0
+          },
+          {
+            "stage": "Виробництво  ЗАВЕРШЕНО",
             "deals": 2,
-            "sum": 42297.0
+            "sum": 20016.0
           },
           {
             "stage": "3D Модель прийнята клієнтом",
@@ -162985,10 +163029,10 @@
           {
             "key": "PARTNER",
             "name": "Существующий клиент",
-            "deals": 32,
-            "expectedSum": 7616690.41,
-            "won": 12,
-            "wonSum": 3804985.0
+            "deals": 33,
+            "expectedSum": 7618550.41,
+            "won": 14,
+            "wonSum": 6078970.0
           },
           {
             "key": "UC_1YIH2Z",
@@ -162999,20 +163043,20 @@
             "wonSum": 172782.0
           },
           {
+            "key": "CALL",
+            "name": "Звонок",
+            "deals": 624,
+            "expectedSum": 1359085.5,
+            "won": 19,
+            "wonSum": 91481.7
+          },
+          {
             "key": "—",
             "name": "Не вказано",
             "deals": 1,
             "expectedSum": 91364.0,
             "won": 1,
             "wonSum": 91364.0
-          },
-          {
-            "key": "CALL",
-            "name": "Звонок",
-            "deals": 603,
-            "expectedSum": 1355435.5,
-            "won": 18,
-            "wonSum": 89981.7
           },
           {
             "key": "REPEAT_SALE",
@@ -163033,7 +163077,7 @@
           {
             "key": "UC_LJ05D6",
             "name": "Электронная почта sales@easy3dprint.com.ua",
-            "deals": 108,
+            "deals": 110,
             "expectedSum": 14360.0,
             "won": 1,
             "wonSum": 14360.0
@@ -163065,7 +163109,7 @@
           {
             "key": "50",
             "name": "Задать вопрос онлайн",
-            "deals": 505,
+            "deals": 514,
             "expectedSum": 7774.0,
             "won": 2,
             "wonSum": 2000.0
@@ -163073,7 +163117,7 @@
           {
             "key": "UC_C5YUHA",
             "name": "Электронная почта ukr3dprint@gmail.com",
-            "deals": 58,
+            "deals": 60,
             "expectedSum": 0.0,
             "won": 0,
             "wonSum": 0.0
@@ -163081,7 +163125,7 @@
           {
             "key": "43",
             "name": "Instagram реклама ОПТ ФДМ",
-            "deals": 40,
+            "deals": 41,
             "expectedSum": 0.0,
             "won": 0,
             "wonSum": 0.0
@@ -163089,7 +163133,7 @@
           {
             "key": "37",
             "name": "Электронная почта Easy3dprint.ua@gmail.com",
-            "deals": 33,
+            "deals": 34,
             "expectedSum": 0.0,
             "won": 0,
             "wonSum": 0.0
@@ -163113,7 +163157,7 @@
           {
             "key": "47",
             "name": "B2B site form",
-            "deals": 12,
+            "deals": 13,
             "expectedSum": 0.0,
             "won": 0,
             "wonSum": 0.0
@@ -163159,6 +163203,14 @@
             "wonSum": 0.0
           },
           {
+            "key": "34|TELEGRAM",
+            "name": "Telegram - ОПТ смс-рассылка",
+            "deals": 1,
+            "expectedSum": 0.0,
+            "won": 0,
+            "wonSum": 0.0
+          },
+          {
             "key": "3|VIBER",
             "name": "Viber - Задать вопрос онлайн!",
             "deals": 1,
@@ -163171,10 +163223,10 @@
           {
             "key": "— / —",
             "name": "— / —",
-            "deals": 1082,
-            "expectedSum": 10406281.55,
-            "won": 26,
-            "wonSum": 2733185.7
+            "deals": 1101,
+            "expectedSum": 10410791.55,
+            "won": 27,
+            "wonSum": 4990670.7
           },
           {
             "key": "google / Search_miltech",
@@ -163185,9 +163237,17 @@
             "wonSum": 1418000.0
           },
           {
+            "key": "google / (not set)",
+            "name": "google / (not set)",
+            "deals": 6,
+            "expectedSum": 23975.0,
+            "won": 5,
+            "wonSum": 23975.0
+          },
+          {
             "key": "google / search_3d_print_Main",
             "name": "google / search_3d_print_Main",
-            "deals": 84,
+            "deals": 92,
             "expectedSum": 22217.68,
             "won": 1,
             "wonSum": 21767.68
@@ -163195,8 +163255,8 @@
           {
             "key": "google / search_miltech_Main",
             "name": "google / search_miltech_Main",
-            "deals": 72,
-            "expectedSum": 1206174.8,
+            "deals": 73,
+            "expectedSum": 1207174.8,
             "won": 2,
             "wonSum": 20300.0
           },
@@ -163211,7 +163271,7 @@
           {
             "key": "google / search_3d_print_Kyiv",
             "name": "google / search_3d_print_Kyiv",
-            "deals": 45,
+            "deals": 47,
             "expectedSum": 52045.0,
             "won": 1,
             "wonSum": 10560.0
@@ -163225,17 +163285,9 @@
             "wonSum": 9000.0
           },
           {
-            "key": "google / (not set)",
-            "name": "google / (not set)",
-            "deals": 6,
-            "expectedSum": 23975.0,
-            "won": 4,
-            "wonSum": 7475.0
-          },
-          {
             "key": "google / performance_max",
             "name": "google / performance_max",
-            "deals": 88,
+            "deals": 90,
             "expectedSum": 6638.0,
             "won": 4,
             "wonSum": 6637.0
@@ -163259,10 +163311,10 @@
           {
             "key": "www.google.com / (organic)",
             "name": "www.google.com / (organic)",
-            "deals": 91,
+            "deals": 96,
             "expectedSum": 7201.0,
-            "won": 2,
-            "wonSum": 2850.0
+            "won": 3,
+            "wonSum": 4350.0
           },
           {
             "key": "google / search_3d_print_Main_ukr",
@@ -163315,7 +163367,7 @@
           {
             "key": "google / gmb_kyiv",
             "name": "google / gmb_kyiv",
-            "deals": 5,
+            "deals": 6,
             "expectedSum": 0.0,
             "won": 0,
             "wonSum": 0.0
@@ -163393,6 +163445,14 @@
             "wonSum": 0.0
           },
           {
+            "key": "com.google.android.googlequicksearchbox / (organic)",
+            "name": "com.google.android.googlequicksearchbox / (organic)",
+            "deals": 2,
+            "expectedSum": 0.0,
+            "won": 0,
+            "wonSum": 0.0
+          },
+          {
             "key": "ig / —",
             "name": "ig / —",
             "deals": 1,
@@ -163411,14 +163471,6 @@
           {
             "key": "google / search_promo_electro",
             "name": "google / search_promo_electro",
-            "deals": 1,
-            "expectedSum": 0.0,
-            "won": 0,
-            "wonSum": 0.0
-          },
-          {
-            "key": "com.google.android.googlequicksearchbox / (organic)",
-            "name": "com.google.android.googlequicksearchbox / (organic)",
             "deals": 1,
             "expectedSum": 0.0,
             "won": 0,
@@ -164267,12 +164319,12 @@
             "us": "",
             "uc": "",
             "s": "CALL",
-            "n": 8,
-            "e": 0.0,
+            "n": 9,
+            "e": 2650.0,
             "w": 0,
             "ws": 0.0,
-            "q": 5,
-            "a": 0
+            "q": 6,
+            "a": 1
           },
           {
             "d": "2026-11-04",
@@ -164981,8 +165033,8 @@
             "s": "CALL",
             "n": 3,
             "e": 1500.0,
-            "w": 0,
-            "ws": 0.0,
+            "w": 1,
+            "ws": 1500.0,
             "q": 2,
             "a": 1
           },
@@ -165972,8 +166024,8 @@
             "s": "PARTNER",
             "n": 1,
             "e": 2257485.0,
-            "w": 0,
-            "ws": 0.0,
+            "w": 1,
+            "ws": 2257485.0,
             "t": "k",
             "q": 1,
             "a": 1
@@ -168045,8 +168097,8 @@
             "s": "PARTNER",
             "n": 1,
             "e": 16500.0,
-            "w": 0,
-            "ws": 0.0,
+            "w": 1,
+            "ws": 16500.0,
             "t": "r",
             "q": 1,
             "a": 1
@@ -168249,7 +168301,7 @@
             "us": "",
             "uc": "",
             "s": "50",
-            "n": 18,
+            "n": 17,
             "e": 0.0,
             "w": 0,
             "ws": 0.0,
@@ -168261,7 +168313,7 @@
             "us": "",
             "uc": "",
             "s": "50",
-            "n": 1,
+            "n": 2,
             "e": 0.0,
             "w": 0,
             "ws": 0.0,
@@ -169107,12 +169159,12 @@
             "us": "",
             "uc": "",
             "s": "50",
-            "n": 24,
+            "n": 23,
             "e": 0.0,
             "w": 0,
             "ws": 0.0,
-            "q": 12,
-            "a": 3
+            "q": 11,
+            "a": 2
           },
           {
             "d": "2026-11-24",
@@ -169603,6 +169655,19 @@
             "d": "2026-11-25",
             "us": "google",
             "uc": "search_miltech_Main",
+            "s": "CALL",
+            "n": 1,
+            "e": 1000.0,
+            "w": 0,
+            "ws": 0.0,
+            "t": "r",
+            "q": 1,
+            "a": 1
+          },
+          {
+            "d": "2026-11-25",
+            "us": "google",
+            "uc": "search_miltech_Main",
             "s": "UC_OZH5IE",
             "n": 1,
             "e": 0.0,
@@ -169694,6 +169759,18 @@
             "ws": 0.0,
             "q": 4,
             "a": 0
+          },
+          {
+            "d": "2026-11-26",
+            "us": "",
+            "uc": "",
+            "s": "PARTNER",
+            "n": 1,
+            "e": 1850.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 1,
+            "a": 1
           },
           {
             "d": "2026-11-26",
@@ -169933,8 +170010,8 @@
             "e": 0.0,
             "w": 0,
             "ws": 0.0,
-            "q": 9,
-            "a": 5
+            "q": 8,
+            "a": 4
           },
           {
             "d": "2026-11-27",
@@ -170017,8 +170094,8 @@
             "e": 0.0,
             "w": 0,
             "ws": 0.0,
-            "q": 1,
-            "a": 1
+            "q": 0,
+            "a": 0
           },
           {
             "d": "2026-11-27",
@@ -170089,8 +170166,8 @@
             "e": 0.0,
             "w": 0,
             "ws": 0.0,
-            "q": 1,
-            "a": 1
+            "q": 0,
+            "a": 0
           },
           {
             "d": "2026-11-28",
@@ -170101,8 +170178,8 @@
             "e": 0.0,
             "w": 0,
             "ws": 0.0,
-            "q": 2,
-            "a": 2
+            "q": 1,
+            "a": 1
           },
           {
             "d": "2026-11-28",
@@ -170113,8 +170190,8 @@
             "e": 0.0,
             "w": 0,
             "ws": 0.0,
-            "q": 7,
-            "a": 5
+            "q": 5,
+            "a": 3
           },
           {
             "d": "2026-11-28",
@@ -170222,7 +170299,7 @@
             "w": 0,
             "ws": 0.0,
             "q": 1,
-            "a": 1
+            "a": 0
           },
           {
             "d": "2026-11-29",
@@ -170245,8 +170322,8 @@
             "e": 0.0,
             "w": 0,
             "ws": 0.0,
-            "q": 12,
-            "a": 12
+            "q": 10,
+            "a": 9
           },
           {
             "d": "2026-11-29",
@@ -170276,25 +170353,13 @@
             "d": "2026-11-29",
             "us": "",
             "uc": "",
-            "s": "PARTNER",
-            "n": 1,
-            "e": 0.0,
-            "w": 0,
-            "ws": 0.0,
-            "q": 1,
-            "a": 1
-          },
-          {
-            "d": "2026-11-29",
-            "us": "",
-            "uc": "",
             "s": "UC_C5YUHA",
             "n": 1,
             "e": 0.0,
             "w": 0,
             "ws": 0.0,
-            "q": 1,
-            "a": 1
+            "q": 0,
+            "a": 0
           },
           {
             "d": "2026-11-29",
@@ -170305,8 +170370,8 @@
             "e": 0.0,
             "w": 0,
             "ws": 0.0,
-            "q": 3,
-            "a": 3
+            "q": 2,
+            "a": 2
           },
           {
             "d": "2026-11-29",
@@ -170318,7 +170383,7 @@
             "w": 0,
             "ws": 0.0,
             "q": 1,
-            "a": 1
+            "a": 0
           },
           {
             "d": "2026-11-29",
@@ -170365,8 +170430,8 @@
             "e": 0.0,
             "w": 0,
             "ws": 0.0,
-            "q": 2,
-            "a": 2
+            "q": 1,
+            "a": 0
           },
           {
             "d": "2026-11-29",
@@ -170379,6 +170444,199 @@
             "ws": 0.0,
             "q": 1,
             "a": 1
+          },
+          {
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "34|TELEGRAM",
+            "n": 1,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 0,
+            "a": 0
+          },
+          {
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "37",
+            "n": 1,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 0,
+            "a": 0
+          },
+          {
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "43",
+            "n": 1,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 0,
+            "a": 0
+          },
+          {
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "50",
+            "n": 9,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 8,
+            "a": 7
+          },
+          {
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "CALL",
+            "n": 2,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 2,
+            "a": 2
+          },
+          {
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "PARTNER",
+            "n": 1,
+            "e": 10.0,
+            "w": 0,
+            "ws": 0.0,
+            "t": "k",
+            "q": 1,
+            "a": 1
+          },
+          {
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "UC_C5YUHA",
+            "n": 2,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 0,
+            "a": 0
+          },
+          {
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "UC_LJ05D6",
+            "n": 2,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 0,
+            "a": 0
+          },
+          {
+            "d": "2026-11-30",
+            "us": "com.google.android.googlequicksearchbox",
+            "uc": "(organic)",
+            "s": "CALL",
+            "n": 1,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 0,
+            "a": 0
+          },
+          {
+            "d": "2026-11-30",
+            "us": "google",
+            "uc": "gmb_kyiv",
+            "s": "CALL",
+            "n": 1,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 1,
+            "a": 1
+          },
+          {
+            "d": "2026-11-30",
+            "us": "google",
+            "uc": "performance_max",
+            "s": "47",
+            "n": 1,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 1,
+            "a": 1
+          },
+          {
+            "d": "2026-11-30",
+            "us": "google",
+            "uc": "performance_max",
+            "s": "CALL",
+            "n": 1,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 0,
+            "a": 0
+          },
+          {
+            "d": "2026-11-30",
+            "us": "google",
+            "uc": "search_3d_print_Kyiv",
+            "s": "CALL",
+            "n": 2,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 2,
+            "a": 1
+          },
+          {
+            "d": "2026-11-30",
+            "us": "google",
+            "uc": "search_3d_print_Main",
+            "s": "50",
+            "n": 1,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 1,
+            "a": 1
+          },
+          {
+            "d": "2026-11-30",
+            "us": "google",
+            "uc": "search_3d_print_Main",
+            "s": "CALL",
+            "n": 7,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 4,
+            "a": 2
+          },
+          {
+            "d": "2026-11-30",
+            "us": "www.google.com",
+            "uc": "(organic)",
+            "s": "CALL",
+            "n": 5,
+            "e": 0.0,
+            "w": 0,
+            "ws": 0.0,
+            "q": 4,
+            "a": 3
           }
         ],
         "campaignDailyV": 6,
@@ -170543,6 +170801,15 @@
             "cl": "2026-11-24"
           },
           {
+            "id": "203598",
+            "d": "2026-11-04",
+            "us": "",
+            "uc": "",
+            "s": "CALL",
+            "st": "Клієнт ЗАБРАВ ПОСИЛКУ",
+            "sum": 2650
+          },
+          {
             "id": "203612",
             "d": "2026-11-04",
             "us": "google",
@@ -170658,8 +170925,10 @@
             "us": "www.google.com",
             "uc": "(organic)",
             "s": "CALL",
-            "st": "Виробництво  ЗАВЕРШЕНО",
-            "sum": 1500
+            "st": "Сделка УСПЕШНА",
+            "sum": 1500,
+            "w": 1,
+            "cl": "2026-11-30"
           },
           {
             "id": "203950",
@@ -170788,9 +171057,11 @@
             "us": "",
             "uc": "",
             "s": "PARTNER",
-            "st": "Очікуємо ОРИГІНАЛ",
+            "st": "Сделка УСПЕШНА",
             "sum": 2257485,
-            "t": "k"
+            "t": "k",
+            "w": 1,
+            "cl": "2026-11-30"
           },
           {
             "id": "204484",
@@ -171304,9 +171575,11 @@
             "us": "google",
             "uc": "(not set)",
             "s": "PARTNER",
-            "st": "НОВА угода (цільовий запит)",
+            "st": "Сделка УСПЕШНА",
             "sum": 16500,
-            "t": "r"
+            "t": "r",
+            "w": 1,
+            "cl": "2026-11-30"
           },
           {
             "id": "205446",
@@ -171528,15 +171801,6 @@
             "t": "r"
           },
           {
-            "id": "206088",
-            "d": "2026-11-24",
-            "us": "",
-            "uc": "",
-            "s": "50",
-            "st": "НЕ завершили первинний контакт",
-            "sum": 0
-          },
-          {
             "id": "206092",
             "d": "2026-11-24",
             "us": "",
@@ -171635,6 +171899,16 @@
             "s": "UC_LJ05D6",
             "st": "НЕ завершили первинний контакт",
             "sum": 0
+          },
+          {
+            "id": "206208",
+            "d": "2026-11-25",
+            "us": "google",
+            "uc": "search_miltech_Main",
+            "s": "CALL",
+            "st": "Клієнт ЗАБРАВ ПОСИЛКУ",
+            "sum": 1000,
+            "t": "r"
           },
           {
             "id": "206214",
@@ -171784,6 +172058,15 @@
             "t": "r"
           },
           {
+            "id": "206392",
+            "d": "2026-11-26",
+            "us": "",
+            "uc": "",
+            "s": "PARTNER",
+            "st": "3D Модель готова",
+            "sum": 1850
+          },
+          {
             "id": "206402",
             "d": "2026-11-26",
             "us": "",
@@ -171811,15 +172094,6 @@
             "sum": 0
           },
           {
-            "id": "206446",
-            "d": "2026-11-27",
-            "us": "google",
-            "uc": "search_3d_print_Kharkiv",
-            "s": "50",
-            "st": "НЕ завершили первинний контакт",
-            "sum": 0
-          },
-          {
             "id": "206454",
             "d": "2026-11-27",
             "us": "",
@@ -171835,15 +172109,6 @@
             "uc": "",
             "s": "43",
             "st": "ОЧІКУЄМО матеріали (фото / модель / ...)",
-            "sum": 0
-          },
-          {
-            "id": "206490",
-            "d": "2026-11-27",
-            "us": "",
-            "uc": "",
-            "s": "50",
-            "st": "НЕ завершили первинний контакт",
             "sum": 0
           },
           {
@@ -172036,24 +172301,6 @@
             "sum": 0
           },
           {
-            "id": "206588",
-            "d": "2026-11-28",
-            "us": "",
-            "uc": "",
-            "s": "50",
-            "st": "НЕ завершили первинний контакт",
-            "sum": 0
-          },
-          {
-            "id": "206590",
-            "d": "2026-11-28",
-            "us": "",
-            "uc": "",
-            "s": "50",
-            "st": "НЕ завершили первинний контакт",
-            "sum": 0
-          },
-          {
             "id": "206592",
             "d": "2026-11-28",
             "us": "google",
@@ -172072,15 +172319,6 @@
             "sum": 0
           },
           {
-            "id": "206602",
-            "d": "2026-11-28",
-            "us": "",
-            "uc": "",
-            "s": "24",
-            "st": "НОВИЙ лід ( не оброблений )",
-            "sum": 0
-          },
-          {
             "id": "206604",
             "d": "2026-11-28",
             "us": "",
@@ -172090,21 +172328,12 @@
             "sum": 0
           },
           {
-            "id": "206606",
-            "d": "2026-11-28",
-            "us": "",
-            "uc": "",
-            "s": "44",
-            "st": "НОВИЙ лід ( не оброблений )",
-            "sum": 0
-          },
-          {
             "id": "206608",
             "d": "2026-11-28",
             "us": "google",
             "uc": "search_3d_print_Main",
             "s": "UC_OZH5IE",
-            "st": "НОВИЙ лід ( не оброблений )",
+            "st": "ОЧІКУЄМО матеріали (фото / модель / ...)",
             "sum": 0
           },
           {
@@ -172113,7 +172342,7 @@
             "us": "",
             "uc": "",
             "s": "50",
-            "st": "НОВИЙ лід ( не оброблений )",
+            "st": "НЕ завершили первинний контакт",
             "sum": 0
           },
           {
@@ -172131,7 +172360,7 @@
             "us": "google",
             "uc": "search_3d_print_Main",
             "s": "UC_OZH5IE",
-            "st": "НОВИЙ лід ( не оброблений )",
+            "st": "НОВА угода (цільовий запит)",
             "sum": 0
           },
           {
@@ -172144,30 +172373,12 @@
             "sum": 0
           },
           {
-            "id": "206618",
-            "d": "2026-11-29",
-            "us": "",
-            "uc": "",
-            "s": "UC_LJ05D6",
-            "st": "НОВИЙ лід ( не оброблений )",
-            "sum": 0
-          },
-          {
             "id": "206620",
             "d": "2026-11-29",
             "us": "",
             "uc": "",
             "s": "CALL",
-            "st": "НОВИЙ лід ( не оброблений )",
-            "sum": 0
-          },
-          {
-            "id": "206622",
-            "d": "2026-11-29",
-            "us": "",
-            "uc": "",
-            "s": "UC_C5YUHA",
-            "st": "НОВИЙ лід ( не оброблений )",
+            "st": "НЕ завершили первинний контакт",
             "sum": 0
           },
           {
@@ -172176,7 +172387,7 @@
             "us": "",
             "uc": "",
             "s": "43",
-            "st": "НОВИЙ лід ( не оброблений )",
+            "st": "НЕ завершили первинний контакт",
             "sum": 0
           },
           {
@@ -172185,25 +172396,7 @@
             "us": "",
             "uc": "",
             "s": "50",
-            "st": "НОВИЙ лід ( не оброблений )",
-            "sum": 0
-          },
-          {
-            "id": "206628",
-            "d": "2026-11-29",
-            "us": "google",
-            "uc": "search_3d_print_Main",
-            "s": "CALL",
-            "st": "НОВИЙ лід ( не оброблений )",
-            "sum": 0
-          },
-          {
-            "id": "206630",
-            "d": "2026-11-29",
-            "us": "",
-            "uc": "",
-            "s": "50",
-            "st": "НОВИЙ лід ( не оброблений )",
+            "st": "НЕ завершили первинний контакт",
             "sum": 0
           },
           {
@@ -172212,16 +172405,7 @@
             "us": "",
             "uc": "",
             "s": "50",
-            "st": "НОВИЙ лід ( не оброблений )",
-            "sum": 0
-          },
-          {
-            "id": "206634",
-            "d": "2026-11-29",
-            "us": "google",
-            "uc": "search_3d_print_Main",
-            "s": "CALL",
-            "st": "НОВИЙ лід ( не оброблений )",
+            "st": "НЕ завершили первинний контакт",
             "sum": 0
           },
           {
@@ -172243,21 +172427,12 @@
             "sum": 0
           },
           {
-            "id": "206644",
-            "d": "2026-11-29",
-            "us": "",
-            "uc": "",
-            "s": "24",
-            "st": "НОВИЙ лід ( не оброблений )",
-            "sum": 0
-          },
-          {
             "id": "206646",
             "d": "2026-11-29",
             "us": "",
             "uc": "",
             "s": "50",
-            "st": "НОВИЙ лід ( не оброблений )",
+            "st": "НЕ завершили первинний контакт",
             "sum": 0
           },
           {
@@ -172266,25 +172441,7 @@
             "us": "google",
             "uc": "search_3d_print_Kyiv",
             "s": "24",
-            "st": "НОВИЙ лід ( не оброблений )",
-            "sum": 0
-          },
-          {
-            "id": "206650",
-            "d": "2026-11-29",
-            "us": "(direct)",
-            "uc": "(direct)",
-            "s": "CALL",
-            "st": "НОВИЙ лід ( не оброблений )",
-            "sum": 0
-          },
-          {
-            "id": "206652",
-            "d": "2026-11-29",
-            "us": "",
-            "uc": "",
-            "s": "PARTNER",
-            "st": "НЕ завершили первинний контакт",
+            "st": "НЕ додзвонилися (потрібно перетелефонувати )",
             "sum": 0
           },
           {
@@ -172293,7 +172450,7 @@
             "us": "",
             "uc": "",
             "s": "50",
-            "st": "НОВИЙ лід ( не оброблений )",
+            "st": "НЕ додзвонилися (потрібно перетелефонувати )",
             "sum": 0
           },
           {
@@ -172302,7 +172459,7 @@
             "us": "",
             "uc": "",
             "s": "UC_LJ05D6",
-            "st": "НОВИЙ лід ( не оброблений )",
+            "st": "НЕ завершили первинний контакт",
             "sum": 0
           },
           {
@@ -172311,7 +172468,7 @@
             "us": "",
             "uc": "",
             "s": "50",
-            "st": "НОВИЙ лід ( не оброблений )",
+            "st": "НЕ додзвонилися (потрібно перетелефонувати )",
             "sum": 0
           },
           {
@@ -172329,16 +172486,7 @@
             "us": "google",
             "uc": "search_3d_print_Main",
             "s": "47",
-            "st": "НОВИЙ лід ( не оброблений )",
-            "sum": 0
-          },
-          {
-            "id": "206664",
-            "d": "2026-11-29",
-            "us": "",
-            "uc": "",
-            "s": "50",
-            "st": "НОВИЙ лід ( не оброблений )",
+            "st": "НЕ додзвонилися (потрібно перетелефонувати )",
             "sum": 0
           },
           {
@@ -172351,8 +172499,153 @@
             "sum": 0
           },
           {
-            "id": "206668",
+            "id": "206670",
             "d": "2026-11-29",
+            "us": "",
+            "uc": "",
+            "s": "50",
+            "st": "НЕ завершили первинний контакт",
+            "sum": 0
+          },
+          {
+            "id": "206674",
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "50",
+            "st": "НЕ завершили первинний контакт",
+            "sum": 0
+          },
+          {
+            "id": "206676",
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "50",
+            "st": "НЕ завершили первинний контакт",
+            "sum": 0
+          },
+          {
+            "id": "206680",
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "50",
+            "st": "НЕ завершили первинний контакт",
+            "sum": 0
+          },
+          {
+            "id": "206682",
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "50",
+            "st": "НЕ завершили первинний контакт",
+            "sum": 0
+          },
+          {
+            "id": "206684",
+            "d": "2026-11-30",
+            "us": "www.google.com",
+            "uc": "(organic)",
+            "s": "CALL",
+            "st": "НЕ додзвонилися (потрібно перетелефонувати )",
+            "sum": 0
+          },
+          {
+            "id": "206688",
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "PARTNER",
+            "st": "Згода підтверджена",
+            "sum": 10,
+            "t": "k"
+          },
+          {
+            "id": "206692",
+            "d": "2026-11-30",
+            "us": "google",
+            "uc": "search_3d_print_Main",
+            "s": "50",
+            "st": "НЕ завершили первинний контакт",
+            "sum": 0
+          },
+          {
+            "id": "206696",
+            "d": "2026-11-30",
+            "us": "google",
+            "uc": "search_3d_print_Main",
+            "s": "CALL",
+            "st": "Іде РОЗРАХУНОК",
+            "sum": 0
+          },
+          {
+            "id": "206702",
+            "d": "2026-11-30",
+            "us": "www.google.com",
+            "uc": "(organic)",
+            "s": "CALL",
+            "st": "НЕ завершили первинний контакт",
+            "sum": 0
+          },
+          {
+            "id": "206716",
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "CALL",
+            "st": "НОВА угода (цільовий запит)",
+            "sum": 0
+          },
+          {
+            "id": "206722",
+            "d": "2026-11-30",
+            "us": "google",
+            "uc": "search_3d_print_Kyiv",
+            "s": "CALL",
+            "st": "Іде РОЗРАХУНОК",
+            "sum": 0
+          },
+          {
+            "id": "206724",
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "CALL",
+            "st": "НОВА угода (цільовий запит)",
+            "sum": 0
+          },
+          {
+            "id": "206726",
+            "d": "2026-11-30",
+            "us": "google",
+            "uc": "performance_max",
+            "s": "47",
+            "st": "НЕ додзвонилися (потрібно перетелефонувати )",
+            "sum": 0
+          },
+          {
+            "id": "206734",
+            "d": "2026-11-30",
+            "us": "",
+            "uc": "",
+            "s": "50",
+            "st": "НЕ завершили первинний контакт",
+            "sum": 0
+          },
+          {
+            "id": "206738",
+            "d": "2026-11-30",
+            "us": "google",
+            "uc": "gmb_kyiv",
+            "s": "CALL",
+            "st": "НОВИЙ лід ( не оброблений )",
+            "sum": 0
+          },
+          {
+            "id": "206740",
+            "d": "2026-11-30",
             "us": "",
             "uc": "",
             "s": "50",
@@ -172360,11 +172653,29 @@
             "sum": 0
           },
           {
-            "id": "206670",
-            "d": "2026-11-29",
+            "id": "206742",
+            "d": "2026-11-30",
+            "us": "www.google.com",
+            "uc": "(organic)",
+            "s": "CALL",
+            "st": "ОЧІКУЄМО матеріали (фото / модель / ...)",
+            "sum": 0
+          },
+          {
+            "id": "206744",
+            "d": "2026-11-30",
             "us": "",
             "uc": "",
             "s": "50",
+            "st": "НОВИЙ лід ( не оброблений )",
+            "sum": 0
+          },
+          {
+            "id": "206746",
+            "d": "2026-11-30",
+            "us": "google",
+            "uc": "search_3d_print_Main",
+            "s": "CALL",
             "st": "НОВИЙ лід ( не оброблений )",
             "sum": 0
           }
@@ -172374,27 +172685,27 @@
           "minRevenue12m": 1000000.0
         },
         "retention": {
-          "clientsInCohort": 1520,
-          "returningClients": 121,
+          "clientsInCohort": 1555,
+          "returningClients": 122,
           "repeatBuyers": 40,
-          "noClientLinked": 8,
+          "noClientLinked": 9,
           "returning": {
-            "deals": 190,
-            "won": 22,
-            "wonSum": 4044059.0,
-            "winRate": 13.2
+            "deals": 193,
+            "won": 24,
+            "wonSum": 6318044.0,
+            "winRate": 14.0
           },
           "new": {
-            "deals": 1441,
-            "won": 27,
-            "wonSum": 211746.38,
+            "deals": 1477,
+            "won": 28,
+            "wonSum": 213246.38,
             "winRate": 2.1
           },
           "repeatPurchase": {
-            "deals": 50,
-            "won": 21,
-            "wonSum": 4042767.0,
-            "winRate": 70.0
+            "deals": 51,
+            "won": 23,
+            "wonSum": 6316752.0,
+            "winRate": 71.9
           }
         },
         "staleBigDeals": [
@@ -172417,7 +172728,7 @@
           {
             "id": 0,
             "title": "ЛИДЫ (первинний скринінг)",
-            "total": 965,
+            "total": 988,
             "method": "history",
             "v": 2,
             "wonDirect": 0,
@@ -172426,27 +172737,27 @@
                 "id": "NEW",
                 "name": "НОВИЙ лід ( не оброблений )",
                 "sem": "P",
-                "count": 25,
+                "count": 4,
                 "sum": 0.0,
-                "reached": 965,
-                "lostHere": 880
+                "reached": 988,
+                "lostHere": 909
               },
               {
                 "id": "40",
                 "name": "НЕ додзвонилися (потрібно перетелефонувати )",
                 "sem": "P",
-                "count": 0,
+                "count": 6,
                 "sum": 0.0,
-                "reached": 60,
+                "reached": 75,
                 "lostHere": 5
               },
               {
                 "id": "41",
                 "name": "НЕ завершили первинний контакт",
                 "sem": "P",
-                "count": 45,
+                "count": 54,
                 "sum": 0.0,
-                "reached": 55,
+                "reached": 64,
                 "lostHere": 3
               },
               {
@@ -172461,42 +172772,42 @@
                 "id": "LOSE",
                 "name": "СПАМ / МУСОР",
                 "sem": "F",
-                "count": 229,
+                "count": 238,
                 "sum": 0.0
               },
               {
                 "id": "16",
                 "name": "ДУБЛЬ",
                 "sem": "F",
-                "count": 96,
+                "count": 97,
                 "sum": 0.0
               },
               {
                 "id": "APOLOGY",
                 "name": "Не берет / не отвечает (более 3 попыток)",
                 "sem": "F",
-                "count": 265,
+                "count": 271,
                 "sum": 0.0
               },
               {
                 "id": "52",
                 "name": "Уже НЕ актуально (не озвучил запрос)",
                 "sem": "F",
-                "count": 128,
+                "count": 132,
                 "sum": 0.0
               },
               {
                 "id": "50",
                 "name": "ОШИБСЯ (запрос не по теме)",
                 "sem": "F",
-                "count": 121,
+                "count": 126,
                 "sum": 0.0
               },
               {
                 "id": "UC_IQCW19",
                 "name": "Некорректные контакты для связи",
                 "sem": "F",
-                "count": 41,
+                "count": 45,
                 "sum": 0.0
               },
               {
@@ -172511,36 +172822,36 @@
           {
             "id": 24,
             "title": "ОТДЕЛ ПРОДАЖ ПРОИЗВОДСТВО (ОПТ)",
-            "total": 671,
+            "total": 687,
             "method": "history",
             "v": 2,
-            "wonDirect": 45,
+            "wonDirect": 48,
             "stages": [
               {
                 "id": "C24:NEW",
                 "name": "НОВА угода (цільовий запит)",
                 "sem": "P",
-                "count": 9,
-                "sum": 4734699.85,
-                "reached": 671,
-                "lostHere": 535
+                "count": 11,
+                "sum": 4718199.85,
+                "reached": 687,
+                "lostHere": 540
               },
               {
                 "id": "C24:PREPAYMENT_INVOIC",
                 "name": "ОЧІКУЄМО матеріали (фото / модель / ...)",
                 "sem": "P",
-                "count": 9,
+                "count": 11,
                 "sum": 0.0,
-                "reached": 127,
+                "reached": 136,
                 "lostHere": 1
               },
               {
                 "id": "C24:EXECUTING",
                 "name": "Іде РОЗРАХУНОК",
                 "sem": "P",
-                "count": 3,
+                "count": 5,
                 "sum": 0.0,
-                "reached": 117,
+                "reached": 124,
                 "lostHere": 1
               },
               {
@@ -172549,7 +172860,7 @@
                 "sem": "P",
                 "count": 15,
                 "sum": 450.0,
-                "reached": 113,
+                "reached": 118,
                 "lostHere": 1
               },
               {
@@ -172558,16 +172869,16 @@
                 "sem": "P",
                 "count": 15,
                 "sum": 816.0,
-                "reached": 97,
+                "reached": 102,
                 "lostHere": 0
               },
               {
                 "id": "C24:1",
                 "name": "Згода підтверджена",
                 "sem": "P",
-                "count": 4,
-                "sum": 9203.41,
-                "reached": 82,
+                "count": 5,
+                "sum": 9213.41,
+                "reached": 87,
                 "lostHere": 0
               },
               {
@@ -172576,7 +172887,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 78,
+                "reached": 82,
                 "lostHere": 0
               },
               {
@@ -172585,7 +172896,7 @@
                 "sem": "P",
                 "count": 3,
                 "sum": 1797913.8,
-                "reached": 78,
+                "reached": 82,
                 "lostHere": 0
               },
               {
@@ -172594,16 +172905,16 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 75,
+                "reached": 79,
                 "lostHere": 0
               },
               {
                 "id": "C24:2",
                 "name": "Очікуємо ОРИГІНАЛ",
                 "sem": "P",
-                "count": 9,
-                "sum": 3230240.0,
-                "reached": 75,
+                "count": 8,
+                "sum": 972755.0,
+                "reached": 79,
                 "lostHere": 0
               },
               {
@@ -172612,7 +172923,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 66,
+                "reached": 71,
                 "lostHere": 0
               },
               {
@@ -172621,7 +172932,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 66,
+                "reached": 71,
                 "lostHere": 0
               },
               {
@@ -172630,16 +172941,16 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 66,
+                "reached": 71,
                 "lostHere": 0
               },
               {
                 "id": "C24:5",
                 "name": "3D Модель готова",
                 "sem": "P",
-                "count": 2,
-                "sum": 42297.0,
-                "reached": 66,
+                "count": 3,
+                "sum": 44147.0,
+                "reached": 71,
                 "lostHere": 0
               },
               {
@@ -172648,7 +172959,7 @@
                 "sem": "P",
                 "count": 2,
                 "sum": 1700.0,
-                "reached": 64,
+                "reached": 68,
                 "lostHere": 0
               },
               {
@@ -172657,7 +172968,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 62,
+                "reached": 66,
                 "lostHere": 0
               },
               {
@@ -172666,7 +172977,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 62,
+                "reached": 66,
                 "lostHere": 0
               },
               {
@@ -172675,7 +172986,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 62,
+                "reached": 66,
                 "lostHere": 0
               },
               {
@@ -172684,7 +172995,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 62,
+                "reached": 66,
                 "lostHere": 0
               },
               {
@@ -172693,16 +173004,16 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 62,
+                "reached": 66,
                 "lostHere": 0
               },
               {
                 "id": "C24:8",
                 "name": "Виробництво  ЗАВЕРШЕНО",
                 "sem": "P",
-                "count": 3,
-                "sum": 21516.0,
-                "reached": 62,
+                "count": 2,
+                "sum": 20016.0,
+                "reached": 66,
                 "lostHere": 0
               },
               {
@@ -172711,7 +173022,7 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 59,
+                "reached": 64,
                 "lostHere": 0
               },
               {
@@ -172720,16 +173031,16 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 59,
+                "reached": 64,
                 "lostHere": 0
               },
               {
                 "id": "C24:11",
                 "name": "Клієнт ЗАБРАВ ПОСИЛКУ",
                 "sem": "P",
-                "count": 12,
-                "sum": 28498.0,
-                "reached": 59,
+                "count": 14,
+                "sum": 32148.0,
+                "reached": 64,
                 "lostHere": 0
               },
               {
@@ -172738,21 +173049,21 @@
                 "sem": "P",
                 "count": 0,
                 "sum": 0.0,
-                "reached": 47,
+                "reached": 50,
                 "lostHere": 0
               },
               {
                 "id": "C24:WON",
                 "name": "Сделка УСПЕШНА",
                 "sem": "S",
-                "count": 47,
-                "sum": 4251923.38
+                "count": 50,
+                "sum": 6527408.38
               },
               {
                 "id": "C24:LOSE",
                 "name": "ДОРОГО",
                 "sem": "F",
-                "count": 189,
+                "count": 191,
                 "sum": 2001.0
               },
               {
@@ -172766,7 +173077,7 @@
                 "id": "C24:APOLOGY",
                 "name": "НЕ актуально",
                 "sem": "F",
-                "count": 80,
+                "count": 81,
                 "sum": 72250.1
               },
               {
@@ -172780,7 +173091,7 @@
                 "id": "C24:17",
                 "name": "Ищет в своем ГОРОДЕ",
                 "sem": "F",
-                "count": 38,
+                "count": 40,
                 "sum": 0.0
               },
               {
@@ -173187,24 +173498,24 @@
           "returning": "у клієнта (компанія або контакт) є угоди, створені раніше",
           "repeatPurchase": "у клієнта раніше вже була УСПІШНА угода"
         },
-        "asOf": "2026-11-30T01:02:43Z"
+        "asOf": "2026-11-30T09:42:39Z"
       },
       "byUtm": [
         {
           "utm": "google",
-          "reviewed": 449,
-          "won": 44,
-          "revenue": 2310263.17
+          "reviewed": 462,
+          "won": 45,
+          "revenue": 2326763.17
         },
         {
           "utm": "www.google.com",
-          "reviewed": 96,
-          "won": 4,
-          "revenue": 7718.0
+          "reviewed": 98,
+          "won": 5,
+          "revenue": 9218.0
         },
         {
           "utm": "(direct)",
-          "reviewed": 18,
+          "reviewed": 19,
           "won": 0,
           "revenue": 0.0
         },
@@ -173234,6 +173545,12 @@
         },
         {
           "utm": "www.bing.com",
+          "reviewed": 2,
+          "won": 0,
+          "revenue": 0.0
+        },
+        {
+          "utm": "com.google.android.googlequicksearchbox",
           "reviewed": 2,
           "won": 0,
           "revenue": 0.0
@@ -173273,40 +173590,34 @@
           "reviewed": 1,
           "won": 0,
           "revenue": 0.0
-        },
-        {
-          "utm": "com.google.android.googlequicksearchbox",
-          "reviewed": 1,
-          "won": 0,
-          "revenue": 0.0
         }
       ],
       "from": "2026-11-01",
       "to": "2026-11-30",
       "complete": true,
       "wholesale": {
-        "deals": 149,
-        "revenue": 41209573.76,
-        "avgCheck": 276574.32,
-        "medianCheck": 3102.0,
+        "deals": 152,
+        "revenue": 43485058.76,
+        "avgCheck": 286085.91,
+        "medianCheck": 3151.0,
         "tiers": [
           {
             "tier": "small",
             "label": "Дрібні (<10К)",
-            "deals": 110,
-            "revenue": 308265.7
+            "deals": 111,
+            "revenue": 309765.7
           },
           {
             "tier": "medium",
             "label": "Середні (10К–100К)",
-            "deals": 25,
-            "revenue": 968207.92
+            "deals": 26,
+            "revenue": 984707.92
           },
           {
             "tier": "mega",
             "label": "Мега-опт (>100К)",
-            "deals": 14,
-            "revenue": 39933100.14
+            "deals": 15,
+            "revenue": 42190585.14
           }
         ],
         "histogram": [
@@ -173318,7 +173629,7 @@
           {
             "bucket": "b2",
             "label": "1К–2К",
-            "deals": 51
+            "deals": 52
           },
           {
             "bucket": "b3",
@@ -173333,7 +173644,7 @@
           {
             "bucket": "b5",
             "label": "10К–25К",
-            "deals": 11
+            "deals": 12
           },
           {
             "bucket": "b6",
@@ -173353,13 +173664,13 @@
           {
             "bucket": "b9",
             "label": ">300К",
-            "deals": 8
+            "deals": 9
           }
         ],
         "timeToClose": {
-          "avgDays": 26.0,
-          "medianDays": 20.0,
-          "sampleSize": 148
+          "avgDays": 25.8,
+          "medianDays": 20,
+          "sampleSize": 151
         }
       },
       "retail": {
@@ -173443,6 +173754,13 @@
       "dealLists": {
         "wholesale": {
           "small": [
+            {
+              "id": "203946",
+              "closed": "2026-11-30",
+              "created": "2026-11-06",
+              "category": 24,
+              "bucket": "1К–2К"
+            },
             {
               "id": "205648",
               "closed": "2026-11-27",
@@ -174216,6 +174534,13 @@
           ],
           "medium": [
             {
+              "id": "205414",
+              "closed": "2026-11-30",
+              "created": "2026-11-19",
+              "category": 24,
+              "bucket": "10К–25К"
+            },
+            {
               "id": "204866",
               "closed": "2026-11-27",
               "created": "2026-11-14",
@@ -174393,6 +174718,13 @@
           ],
           "mega": [
             {
+              "id": "204480",
+              "closed": "2026-11-30",
+              "created": "2026-11-11",
+              "category": 24,
+              "bucket": ">300К"
+            },
+            {
               "id": "205154",
               "closed": "2026-11-25",
               "created": "2026-11-17",
@@ -174517,16 +174849,21 @@
         "24": {
           "label": "ОТДЕЛ ПРОДАЖ ПРОИЗВОДСТВО",
           "group": "wholesale",
-          "deals": 149,
-          "revenue": 41209573.76,
-          "avgCheck": 276574.32,
-          "medianCheck": 3102.0,
+          "deals": 152,
+          "revenue": 43485058.76,
+          "avgCheck": 286085.91,
+          "medianCheck": 3151.0,
           "otherCurrencyDealsSkipped": 0,
           "top5": [
             {
               "id": "193208",
               "title": "Оптовый заказ_20",
               "amount": 30252450.15
+            },
+            {
+              "id": "204480",
+              "title": "АЙРОН запит на 24 позиції з додатком і кількістю по еластану 3",
+              "amount": 2257485.0
             },
             {
               "id": "203672",
@@ -174542,17 +174879,12 @@
               "id": "201468",
               "title": "АЙРОН запит на 24 позиції",
               "amount": 1951005.0
-            },
-            {
-              "id": "203156",
-              "title": "термінові 4250 шт СЕРІАЛ продовжується",
-              "amount": 774183.5
             }
           ],
           "timeToClose": {
-            "avgDays": 26.0,
-            "medianDays": 20.0,
-            "sampleSize": 148
+            "avgDays": 25.8,
+            "medianDays": 20,
+            "sampleSize": 151
           }
         },
         "18": {
@@ -174600,7 +174932,7 @@
       "lossReasonsWholesale": [
         {
           "reason": "ДОРОГО",
-          "count": 200
+          "count": 202
         },
         {
           "reason": "НЕ можем реализовать запрос",
@@ -174608,7 +174940,7 @@
         },
         {
           "reason": "НЕ актуально",
-          "count": 108
+          "count": 109
         },
         {
           "reason": "НЕ отвечает (более 3-х попыток)",
@@ -174616,7 +174948,7 @@
         },
         {
           "reason": "Ищет в своем ГОРОДЕ",
-          "count": 39
+          "count": 41
         },
         {
           "reason": "НЕ устраивают сроки",
@@ -174631,27 +174963,27 @@
       "lossReasonsScreening": [
         {
           "reason": "Не берет / не отвечает (более 3 попыток)",
-          "count": 282
+          "count": 288
         },
         {
           "reason": "СПАМ / МУСОР",
-          "count": 231
+          "count": 240
         },
         {
           "reason": "Уже НЕ актуально (не озвучил запрос)",
-          "count": 138
+          "count": 142
         },
         {
           "reason": "ОШИБСЯ (запрос не по теме)",
-          "count": 122
+          "count": 128
         },
         {
           "reason": "ДУБЛЬ",
-          "count": 98
+          "count": 99
         },
         {
           "reason": "Некорректные контакты для связи",
-          "count": 41
+          "count": 45
         },
         {
           "reason": "ТЕСТОВЫЙ звонок",
@@ -174661,15 +174993,15 @@
       "lossReasonsTotal": [
         {
           "reason": "Не берет / не отвечает (более 3 попыток)",
-          "count": 282
+          "count": 288
         },
         {
           "reason": "СПАМ / МУСОР",
-          "count": 231
+          "count": 240
         },
         {
           "reason": "ДОРОГО",
-          "count": 200
+          "count": 202
         },
         {
           "reason": "НЕ можем реализовать запрос",
@@ -174677,19 +175009,19 @@
         },
         {
           "reason": "Уже НЕ актуально (не озвучил запрос)",
-          "count": 138
+          "count": 142
         },
         {
           "reason": "ОШИБСЯ (запрос не по теме)",
-          "count": 122
+          "count": 128
         },
         {
           "reason": "НЕ актуально",
-          "count": 108
+          "count": 109
         },
         {
           "reason": "ДУБЛЬ",
-          "count": 102
+          "count": 103
         },
         {
           "reason": "НЕ отвечает (более 3-х попыток)",
@@ -174697,11 +175029,11 @@
         },
         {
           "reason": "Некорректные контакты для связи",
-          "count": 41
+          "count": 45
         },
         {
           "reason": "Ищет в своем ГОРОДЕ",
-          "count": 39
+          "count": 41
         },
         {
           "reason": "НЕ устраивают сроки",
@@ -174719,7 +175051,7 @@
           "reasons": [
             {
               "reason": "ДОРОГО",
-              "count": 200
+              "count": 202
             },
             {
               "reason": "НЕ можем реализовать запрос",
@@ -174727,7 +175059,7 @@
             },
             {
               "reason": "НЕ актуально",
-              "count": 108
+              "count": 109
             },
             {
               "reason": "НЕ отвечает (более 3-х попыток)",
@@ -174735,7 +175067,7 @@
             },
             {
               "reason": "Ищет в своем ГОРОДЕ",
-              "count": 39
+              "count": 41
             },
             {
               "reason": "НЕ устраивают сроки",
@@ -174746,8 +175078,8 @@
               "count": 4
             }
           ],
-          "totalLost": 605,
-          "totalReviewed": 821
+          "totalLost": 610,
+          "totalReviewed": 835
         },
         "18": {
           "label": "ОТДЕЛ ПРОДАЖ ТОВАРКА",
@@ -174769,45 +175101,45 @@
           "reasons": [
             {
               "reason": "Не берет / не отвечает (более 3 попыток)",
-              "count": 282
+              "count": 288
             },
             {
               "reason": "СПАМ / МУСОР",
-              "count": 231
+              "count": 240
             },
             {
               "reason": "Уже НЕ актуально (не озвучил запрос)",
-              "count": 138
+              "count": 142
             },
             {
               "reason": "ОШИБСЯ (запрос не по теме)",
-              "count": 122
+              "count": 128
             },
             {
               "reason": "ДУБЛЬ",
-              "count": 98
+              "count": 99
             },
             {
               "reason": "Некорректные контакты для связи",
-              "count": 41
+              "count": 45
             },
             {
               "reason": "ТЕСТОВЫЙ звонок",
               "count": 8
             }
           ],
-          "totalLost": 920,
-          "totalReviewed": 928
+          "totalLost": 950,
+          "totalReviewed": 957
         }
       },
       "totalReviewed": {
-        "wholesale": 821,
+        "wholesale": 835,
         "retail": 2,
-        "screening": 928,
-        "all": 1751
+        "screening": 957,
+        "all": 1794
       },
       "dealAge": {
-        "asOf": "2026-11-29T09:53:40Z",
+        "asOf": "2026-11-30T09:51:31Z",
         "from": "2025-01-01",
         "months": {
           "2026-01": {
@@ -175033,7 +175365,7 @@
               "n": 191
             },
             "cohort": {
-              "avg": 7.2,
+              "avg": 7.3,
               "med": 1,
               "n": 747
             },
@@ -175055,14 +175387,14 @@
           },
           "2026-10": {
             "openEnd": {
-              "avg": 145.4,
+              "avg": 143.8,
               "med": 16,
-              "n": 246
+              "n": 249
             },
             "cohort": {
-              "avg": 7.6,
+              "avg": 7.8,
               "med": 2,
-              "n": 696
+              "n": 699
             },
             "closed": {
               "avg": 8.9,
@@ -175082,34 +175414,34 @@
           },
           "2026-11": {
             "openEnd": {
-              "avg": 223.6,
-              "med": 23,
-              "n": 162
+              "avg": 209.7,
+              "med": 20,
+              "n": 174
             },
             "cohort": {
-              "avg": 3.5,
+              "avg": 3.6,
               "med": 1,
-              "n": 666
+              "n": 686
             },
             "closed": {
               "avg": 8.0,
               "med": 2,
-              "n": 750
+              "n": 761
             },
             "closedWon": {
-              "avg": 26.5,
+              "avg": 26.3,
               "med": 20,
-              "n": 151
+              "n": 155
             },
             "closedLost": {
               "avg": 3.3,
               "med": 1,
-              "n": 599
+              "n": 606
             }
           }
         }
       }
     }
   ],
-  "updated_at": "2026-11-30T01:02:51Z"
+  "updated_at": "2026-11-30T09:58:37Z"
 }
