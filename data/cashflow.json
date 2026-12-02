@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-02T10:49:09Z",
+  "fetched_at": "2026-12-02T12:09:04Z",
   "year": 2026,
   "public": true,
   "reports": {
@@ -49,11 +49,11 @@
         },
         {
           "month": "Листопад",
-          "status": "complete"
+          "status": "incomplete"
         },
         {
           "month": "Грудень",
-          "status": "none"
+          "status": "incomplete"
         }
       ]
     },
@@ -166,12 +166,15 @@
       ]
     }
   },
-  "last_month": "Листопад",
-  "incomplete_months": [],
+  "last_month": "Жовтень",
+  "incomplete_months": [
+    "Листопад",
+    "Грудень"
+  ],
   "ratios": {
-    "ytd_ebitda_pct": 52.6,
-    "ytd_months": 11,
-    "revenue_goal_pct": 59.2,
+    "ytd_ebitda_pct": 53.2,
+    "ytd_months": 10,
+    "revenue_goal_pct": 57.1,
     "months": [
       {
         "month": "Січень",
@@ -276,12 +279,22 @@
       {
         "month": "Листопад",
         "month_idx": 11,
-        "complete": true,
+        "complete": false,
         "opt_share_pct": 26.2,
         "retail_share_pct": 73.8,
-        "ebitda_pct": 37.7,
+        "ebitda_pct": null,
         "top2_concentration_pct": 30.0,
         "clients_count": 90
+      },
+      {
+        "month": "Грудень",
+        "month_idx": 12,
+        "complete": false,
+        "opt_share_pct": null,
+        "retail_share_pct": null,
+        "ebitda_pct": null,
+        "top2_concentration_pct": null,
+        "clients_count": null
       }
     ]
   }
