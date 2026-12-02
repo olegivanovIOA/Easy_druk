@@ -5385,7 +5385,242 @@
           ]
         }
       }
+    },
+    {
+      "month": "2026-12",
+      "from": "2026-12-01",
+      "to": "2026-12-01",
+      "complete": false,
+      "defectCostTotalUAH": 451.83,
+      "totals": {
+        "batches": 52,
+        "lots": 22
+      },
+      "company": {
+        "materialKg": 12.11,
+        "materialDefectKg": 1.37,
+        "materialByType": {
+          "PETG": 12.11
+        },
+        "batches": 52,
+        "lots": 22,
+        "acceptedQty": 361,
+        "defectQty": 46,
+        "defectPercent": 12.74,
+        "defectWeightPercent": 12.74,
+        "totalPrintTimeMinutes": 1234452.0999999999,
+        "materialCostUAH": 3545.9,
+        "materialCostCoveragePercent": 100.0
+      },
+      "byPrinterModel": [
+        {
+          "printerModel": "P1S",
+          "batches": 32,
+          "acceptedQty": 361,
+          "defectQty": 46,
+          "defectPercent": 12.74
+        },
+        {
+          "printerModel": "P2S",
+          "batches": 8,
+          "acceptedQty": 0,
+          "defectQty": 0,
+          "defectPercent": null
+        },
+        {
+          "printerModel": "A2L",
+          "batches": 5,
+          "acceptedQty": 0,
+          "defectQty": 0,
+          "defectPercent": null
+        },
+        {
+          "printerModel": "A1 mini",
+          "batches": 7,
+          "acceptedQty": 0,
+          "defectQty": 0,
+          "defectPercent": null
+        }
+      ],
+      "byProduct": [
+        {
+          "baseProductCode": "000796",
+          "batches": 2,
+          "acceptedQty": 361,
+          "defectQty": 46,
+          "defectPercent": 12.74,
+          "defectCostUAH": 451.83
+        },
+        {
+          "baseProductCode": "44276",
+          "batches": 4,
+          "acceptedQty": 0,
+          "defectQty": 0,
+          "defectPercent": null,
+          "defectCostUAH": 0.0
+        },
+        {
+          "baseProductCode": "92298",
+          "batches": 8,
+          "acceptedQty": 0,
+          "defectQty": 0,
+          "defectPercent": null,
+          "defectCostUAH": 0.0
+        },
+        {
+          "baseProductCode": "000814",
+          "batches": 5,
+          "acceptedQty": 0,
+          "defectQty": 0,
+          "defectPercent": null,
+          "defectCostUAH": 0.0
+        },
+        {
+          "baseProductCode": "000833",
+          "batches": 3,
+          "acceptedQty": 0,
+          "defectQty": 0,
+          "defectPercent": null,
+          "defectCostUAH": 0.0
+        },
+        {
+          "baseProductCode": "000932",
+          "batches": 2,
+          "acceptedQty": 0,
+          "defectQty": 0,
+          "defectPercent": null,
+          "defectCostUAH": 0.0
+        },
+        {
+          "baseProductCode": "000933",
+          "batches": 2,
+          "acceptedQty": 0,
+          "defectQty": 0,
+          "defectPercent": null,
+          "defectCostUAH": 0.0
+        },
+        {
+          "baseProductCode": "000527",
+          "batches": 2,
+          "acceptedQty": 0,
+          "defectQty": 0,
+          "defectPercent": null,
+          "defectCostUAH": 0.0
+        },
+        {
+          "baseProductCode": "000798",
+          "batches": 2,
+          "acceptedQty": 0,
+          "defectQty": 0,
+          "defectPercent": null,
+          "defectCostUAH": 0.0
+        },
+        {
+          "baseProductCode": "000528",
+          "batches": 2,
+          "acceptedQty": 0,
+          "defectQty": 0,
+          "defectPercent": null,
+          "defectCostUAH": 0.0
+        }
+      ],
+      "defectCostRanking": [
+        {
+          "baseProductCode": "000796",
+          "batches": 2,
+          "acceptedQty": 361,
+          "defectQty": 46,
+          "defectPercent": 12.74,
+          "defectCostUAH": 451.83
+        }
+      ],
+      "byShift": [
+        {
+          "shift": "FIRST",
+          "lots": 14,
+          "acceptedQty": 361,
+          "defectQty": 46,
+          "defectPercent": 12.74
+        },
+        {
+          "shift": "SECOND",
+          "lots": 8,
+          "acceptedQty": 0,
+          "defectQty": 0,
+          "defectPercent": null
+        }
+      ],
+      "materials": {
+        "kg": 12.11,
+        "defectKg": 1.37,
+        "batchesWithWeight": 1,
+        "coveragePercent": 100.0,
+        "byType": [
+          {
+            "type": "PETG",
+            "kg": 12.11,
+            "defectKg": 1.37,
+            "batches": 1
+          }
+        ],
+        "byColor": [
+          {
+            "type": "PETG",
+            "color": "#0000FF",
+            "kg": 12.11,
+            "defectKg": 1.37
+          }
+        ]
+      },
+      "materialsByLocation": {
+        "4": {
+          "kg": 0,
+          "defectKg": 0,
+          "batchesWithWeight": 0,
+          "coveragePercent": null,
+          "byType": [],
+          "byColor": []
+        },
+        "5": {
+          "kg": 0,
+          "defectKg": 0,
+          "batchesWithWeight": 0,
+          "coveragePercent": null,
+          "byType": [],
+          "byColor": []
+        },
+        "6": {
+          "kg": 0,
+          "defectKg": 0,
+          "batchesWithWeight": 0,
+          "coveragePercent": null,
+          "byType": [],
+          "byColor": []
+        },
+        "101": {
+          "kg": 12.11,
+          "defectKg": 1.37,
+          "batchesWithWeight": 1,
+          "coveragePercent": 100.0,
+          "byType": [
+            {
+              "type": "PETG",
+              "kg": 12.11,
+              "defectKg": 1.37,
+              "batches": 1
+            }
+          ],
+          "byColor": [
+            {
+              "type": "PETG",
+              "color": "#0000FF",
+              "kg": 12.11,
+              "defectKg": 1.37
+            }
+          ]
+        }
+      }
     }
   ],
-  "updated_at": "2026-12-01T13:35:36Z"
+  "updated_at": "2026-12-02T00:10:57Z"
 }
