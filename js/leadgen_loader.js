@@ -18,6 +18,23 @@ window.LeadgenLoader = (() => {
   const pct = (a, b) => (b ? (a / b * 100) : null);
   const p1 = v => v == null ? '—' : v.toFixed(1) + '%';
   const $ = id => document.getElementById(id);
+  // v7.52: глобальний сегмент B2B / B2C (перемикач у шапці — global_period.js); 'all' — без фільтра
+  const SEG = () => (window.E3D_SEG === 'b2b' || window.E3D_SEG === 'b2c') ? window.E3D_SEG : 'all';
+  const SEG_LBL = { b2b: 'B2B', b2c: 'B2C' };
+  const segOkRow = r => SEG() === 'all' || r.g === SEG();
+  // витрати кампанії → сегмент лише за назвою: «b2b» у назві — B2B, решта — B2C (рішення Олега, 04.12.2026)
+  const segOkCamp = name => SEG() === 'all' || ((SEG() === 'b2b') === /b2b/i.test(String(name || '')));
+  // когорта місяця з урахуванням сегмента: воронка / кроки / retention — з cohort.bySeg
+  function segCohort(c) {
+    const g = SEG(); if (!c || g === 'all') return c;
+    const b = c.bySeg && c.bySeg[g];
+    if (!b) return Object.assign({}, c, { _segMissing: true });
+    return Object.assign({}, c, { funnel: b.funnel, funnelSteps: b.funnelSteps, retention: b.retention || null, _seg: g });
+  }
+  // v7.52: стадії, на яких гроші вже отримані (передоплата і далі) — «оплачено», рахуються в очікувану WON-виручку
+  const PAID_RX = /повна\s+оплата|передоплата|^планування$|^сплановано$|3d\s*модель\s+(готова|прийнята)|виробництво\s+завершено|запит\s+на\s+відправку|запрос\s+на\s+отправку|спаковано|упаковано|клієнт\s+забрав|клиент\s+забрал|^заказано$|у\s+посредника|получено\s+на\s+склад/i;
+  const isPaid = d => !d.w && PAID_RX.test(String(d.st || '').replace(/\s+/g, ' ').trim());
+  const stLbl = d => d.w ? `<span style="color:${GD};font-weight:700">WON</span>` : isPaid(d) ? `<span style="color:#B7791F;font-weight:700" title="Стадія після передоплати — гроші вже отримані">оплачено</span>` : 'в роботі';
 
   function chart(id, cfg) {
     const c = $(id); if (!c) return;
@@ -60,6 +77,10 @@ window.LeadgenLoader = (() => {
     // ROI-таблиця має власний період і не залежить від графіків нижче
     try { initRoi(); renderRoi(); } catch (e) { console.warn('[Leadgen ROI]', e); }
     try { window.dispatchEvent(new Event('leadgen:ready')); } catch (e) {}
+    window.addEventListener('e3d:seg', () => {   // v7.52
+      try { render(); } catch (e) { console.warn('[Leadgen seg render]', e); }
+      try { renderRoi(); } catch (e) { console.warn('[Leadgen seg ROI]', e); }
+    });
     render();
   }
 
@@ -76,10 +97,13 @@ window.LeadgenLoader = (() => {
     const key = sel ? sel.value : months[months.length - 1].month;
     const idx = months.findIndex(m => m.month === key);
     const m = months[idx], prev = idx > 0 ? months[idx - 1] : null;
-    renderFunnel(m.cohort, prev && prev.cohort, m);
-    renderRetention(m.cohort, prev && prev.cohort, m, prev);
+    const c = segCohort(m.cohort), pc = prev && segCohort(prev.cohort);
+    const sw = $('mkt-leadgen-segwarn');
+    if (sw) sw.innerHTML = SEG() === 'all' ? '' : `<div class="roi-ki" style="margin-bottom:8px">Сегмент <b>${SEG_LBL[SEG()]}</b>: угоди з полем «Категорія замовлення» (без поля — за воронкою: ОПТ → B2B, Товарка/Магазин → B2C). Угоди скринінгу без сегмента в цьому режимі не враховуються. Витрати на рекламу: кампанії з «b2b» у назві — B2B, решта — B2C.${c && c._segMissing ? ' <b>Для цього місяця розбивки ще немає — запусти Update data / Backfill CRM Monthly History; показано всі угоди.</b>' : ''}</div>`;
+    renderFunnel(c, pc, m);
+    renderRetention(c, pc, m, prev);
     renderStale(m.cohort);
-    renderTrend(months);
+    renderTrend(months.map(x => Object.assign({}, x, { cohort: segCohort(x.cohort) })));
   }
 
   function delta(cur, prev) {
@@ -169,8 +193,10 @@ window.LeadgenLoader = (() => {
   // дні від створення до закриття по списках WON-угод місяця (dealLists: ОПТ + Роздріб, усі тіри)
   function closeDays(mo) {
     const seen = new Set(), d = [];
-    Object.values((mo && mo.dealLists) || {}).forEach(g => Object.values(g || {}).forEach(l => (l || []).forEach(x => {
+    const sg = SEG();
+    Object.entries((mo && mo.dealLists) || {}).forEach(([grp, g]) => Object.values(g || {}).forEach(l => (l || []).forEach(x => {
       if (!x.created || !x.closed || seen.has(x.id)) return;
+      if (sg !== 'all' && (x.g || (grp === 'wholesale' ? 'b2b' : 'b2c')) !== sg) return;   // v7.52
       seen.add(x.id); d.push(Math.max(0, Math.round((new Date(x.closed) - new Date(x.created)) / 864e5)));
     })));
     if (!d.length) return null;
@@ -184,7 +210,7 @@ window.LeadgenLoader = (() => {
   function kTile(lbl, val, unit, dl, tip, color) {
     return `<div class="kt" title="${String(tip || '').replace(/"/g, '&quot;')}">
       <div class="kt-l">${lbl}</div>
-      <div class="kt-v" style="color:${color || 'var(--tx)'}">${val}<span class="kt-u">${unit || ''}</span></div>
+      <div class="kt-v" style="color:${color || 'var(--tx)'}">${val}<span class="kt-u">${val === '—' ? '' : (unit || '')}</span></div>
       <div class="kt-d">${dl || '&nbsp;'}</div></div>`;
   }
   // дельта: kind 'pct' — відносна зміна в %, 'pp' — різниця в п.п.; good: +1 = більше краще, −1 = менше краще
@@ -202,26 +228,30 @@ window.LeadgenLoader = (() => {
     const el = $('mkt-leadgen-retention'); if (!el) return;
     const sp = $('mkt-leadgen-speed'); if (sp) sp.style.display = 'none';
     const hdr = $('mkt-leadgen-speed-h'); if (hdr) hdr.style.display = 'none';
-    const r = c.retention, pr = pc && pc.retention, pm = mShort(pmo && pmo.month), live = _cur && mo && mo.month === _cur.month;
+    // v7.52: у режимі B2B/B2C для старих місяців retention сегмента може бути відсутній — плитки показують «—»
+    const NOR = { returning: { deals: 0, winRate: null }, new: { deals: 0, winRate: null }, repeatPurchase: { wonSum: 0 }, noClientLinked: null };
+    const r = c.retention || NOR, pr = pc && pc.retention, pm = mShort(pmo && pmo.month), live = _cur && mo && mo.month === _cur.month;
     const retSh = pct(r.returning.deals, r.returning.deals + r.new.deals), pRetSh = pr ? pct(pr.returning.deals, pr.returning.deals + pr.new.deals) : null;
     const repSh = pct(r.repeatPurchase.wonSum, c.funnel.wonSum), pRepSh = pr ? pct(pr.repeatPurchase.wonSum, pc.funnel.wonSum) : null;
+    const noRet = !c.retention;   // v7.52
     const pv = v => v == null ? '—' : v.toFixed(1);
     // швидкість угод
-    const A = (_cur && _cur.dealAge && _cur.dealAge.months) || {}, a = (mo && A[mo.month]) || {}, pa = (pmo && A[pmo.month]) || {};
+    const A = (_cur && _cur.dealAge && _cur.dealAge.months) || {}, sgA = x => SEG() === 'all' ? (x || {}) : ((x && x.seg && x.seg[SEG()]) || {});
+    const a = sgA(mo && A[mo.month]), pa = sgA(pmo && A[pmo.month]);
     const cd = closeDays(mo), pcd = closeDays(pmo);
     const st = (x, extra) => x ? `сер. ${x.avg.toFixed(1)} дн. · медіана ${x.med} дн. · ${x.n} угод${extra || ''}` : '';
     const wait = _cur && _cur.dealAge ? 'немає угод' : 'з’явиться після наступного Update data';
     const day = (x, k) => x ? fmtDays(x[k]) : '—';
     const note = live ? ' Місяць триває.' : '';
     el.innerHTML = `<div class="kt-row">` +
-      kTile('Повторні звернення', pv(retSh), '%', kDelta(retSh, pRetSh, 'pp', 1, pm),
+      kTile('Повторні звернення', noRet ? '—' : pv(retSh), '%', kDelta(noRet ? null : retSh, pRetSh, 'pp', 1, pm),
         `${r.returning.deals} з ${r.returning.deals + r.new.deals} угод — від клієнтів, що вже купували. ${c.definitions.returning || ''}`) +
-      kTile('WON-виручка повторних', pv(repSh), '%', kDelta(repSh, pRepSh, 'pp', 1, pm),
+      kTile('WON-виручка повторних', noRet ? '—' : pv(repSh), '%', kDelta(noRet ? null : repSh, pRepSh, 'pp', 1, pm),
         `${fmt(r.repeatPurchase.wonSum)} з ${fmt(c.funnel.wonSum)} грн. ${c.definitions.repeatPurchase || ''}`, GD) +
       kTile('Win-rate повт. / нові', `${pv(r.returning.winRate)}<span class="kt-u">%</span> / ${pv(r.new.winRate)}`, '%',
         kDelta(r.returning.winRate, pr && pr.returning.winRate, 'pp', 1, pm),
         `WON / (WON + відмови) серед закритих угод місяця: повторні клієнти ${pv(r.returning.winRate)}%, нові ${pv(r.new.winRate)}%. Дельта — для повторних.`) +
-      kTile('Угоди без клієнта', String(r.noClientLinked), 'шт', kDelta(r.noClientLinked, pr && pr.noClientLinked, 'pct', -1, pm),
+      kTile('Угоди без клієнта', r.noClientLinked == null ? '—' : String(r.noClientLinked), 'шт', kDelta(r.noClientLinked, pr && pr.noClientLinked, 'pct', -1, pm),
         'Угоди без компанії/контакту в CRM — не рахуються в retention (не віднести ні до нових, ні до повторних).', r.noClientLinked > 50 ? RT : null) +
       kTile('Закриття WON (успіх)', day(cd, 'avg'), 'дн.', kDelta(cd && cd.avg, pcd && pcd.avg, 'pct', -1, pm),
         cd ? `Сер. днів від створення до закриття — WON-угоди, закриті в місяці (ОПТ + Роздріб): ${st(cd)}.${note}` : wait) +
@@ -357,8 +387,8 @@ window.LeadgenLoader = (() => {
       if (mTo < from || mFrom > to) return;
       const daily = m.cohort.byCampaignDaily;
       if (daily) {
-        daily.forEach(r => { if (r.d >= from && r.d <= to) out.push({ d: r.d, us: r.us, uc: r.uc, s: r.s, t: r.t || '', n: r.n, e: r.e, w: r.w, ws: r.ws, q: r.q, a: r.a }); });
-        (m.cohort.campaignDeals || []).forEach(r => { if (r.d >= from && r.d <= to) deals.push(r); });
+        daily.forEach(r => { if (r.d >= from && r.d <= to && segOkRow(r)) out.push({ d: r.d, us: r.us, uc: r.uc, s: r.s, t: r.t || '', g: r.g || '', n: r.n, e: r.e, w: r.w, ws: r.ws, q: r.q, a: r.a }); });
+        (m.cohort.campaignDeals || []).forEach(r => { if (r.d >= from && r.d <= to && segOkRow(r)) deals.push(r); });
       } else if (mFrom >= from && mTo <= to) {
         (m.cohort.byCampaign || []).forEach(c => {
           const [us, uc] = c.key.split(' / ');
@@ -558,7 +588,7 @@ window.LeadgenLoader = (() => {
       <div class="roi-hit-g">
         <span>Створена</span><b>${d.d.split('-').reverse().join('.')}</b>
         ${d.cl ? `<span>Закрита</span><b>${d.cl.split('-').reverse().join('.')} · ${Math.max(0, Math.round((new Date(d.cl) - new Date(d.d)) / 864e5))} дн. від створення</b>` : ''}
-        <span>Стадія</span><b>${esc(d.st || '—')} · ${d.w ? `<span style="color:${GD}">WON</span>` : 'в роботі'}</b>
+        <span>Стадія</span><b>${esc(d.st || '—')} · ${stLbl(d)}</b>
         <span>Сума</span><b>${fmt(d.sum)} ₴</b>
         <span>Тип</span><b>${d.t === 'k' ? '«слон» (ключовий клієнт)' : d.t === 'r' ? 'повторна (клієнт вже купував)' : 'перша угода клієнта'}${d.nq ? ' · дубль/тест' : ''}</b>
         <span>UTM</span><b>${d.us || d.uc ? `source=${esc(d.us || '—')} · campaign=${esc(d.uc || '—')}` : 'немає'}</b>
@@ -610,14 +640,14 @@ window.LeadgenLoader = (() => {
     const cmpOk = !(partial && cbx.gaps.length);
     cbx.rows.forEach(r => { const x = keyOf(r); x.cd += r.n; x.cw += r.w; x.cws += r.ws; });
     Object.values(ads.map).forEach(a => {
-      if (!(a.cost > 0 || a.clicks > 0)) return;
+      if (!(a.cost > 0 || a.clicks > 0) || !segOkCamp(a.camp)) return;   // v7.52: сегмент — за назвою кампанії
       const x = row('google', a.acc || 'EASY', a.camp);
       x.cost = (x.cost || 0) + a.cost; x.clicks = (x.clicks || 0) + a.clicks;
     });
     googleDaily(from, to).forEach(r => { const x = rows['google|' + (r.acc || 'EASY') + '|' + r.camp]; if (x) B(x, r.d).cost += r.cost; });
     // v7.0: витрати Meta (Facebook + Instagram) — до рядка Bitrix з тією ж назвою або ID кампанії в utm_campaign,
     // інакше окремий рядок «meta / акаунт»
-    const md = metaDaily(from, to), metaOk = !!(_meta && _meta.rows);
+    const md = metaDaily(from, to).filter(m => segOkCamp(m.camp)), metaOk = !!(_meta && _meta.rows);
     if (md.length) {
       const fb = Object.values(rows).filter(r => META_CH.has(r.ch) && r.name && !/«слон»/.test(r.acc));
       const byName = {}; fb.forEach(r => { const l = r.name.toLowerCase(); if (!byName[l] || r.deals > byName[l].deals) byName[l] = r; });
@@ -728,15 +758,16 @@ window.LeadgenLoader = (() => {
     };
     // v7.34: провал до ID угод (в роботі + успішні / WON)
     const dealList = r => {
-      const L = (r.dl || []).slice().sort((a, b) => (b.w || 0) - (a.w || 0) || b.sum - a.sum || b.d.localeCompare(a.d));
+      const L = (r.dl || []).slice().sort((a, b) => (b.w || 0) - (a.w || 0) || (+isPaid(b)) - (+isPaid(a)) || b.sum - a.sum || b.d.localeCompare(a.d));
       if (!L.length) return `<tr class="roi-dd"><td colspan="16" style="color:var(--tl)">${bx.dealsOk ? 'Угод «в роботі + успішні» за період немає' : 'Для цього періоду ще немає списку угод — запусти «Backfill CRM Monthly History»'}</td></tr>`;
       const wN = L.filter(d => d.w).length, link = /^https?:\/\/\S+$/.test(BX_DEAL);
       // v7.35: список = угоди колонки «Очік. сума» (усі, крім закритих провалом); сума списку = «Очік. сума»
       const sumAll = L.reduce((t, d) => t + (d.sum || 0), 0), sumW = L.filter(d => d.w).reduce((t, d) => t + (d.sum || 0), 0), nqN = L.filter(d => d.nq).length;
-      return `<tr class="roi-dd"><td colspan="16"><div style="font-size:10px;color:var(--tl);margin:2px 0 4px">Угоди колонки «Очік. сума» (в роботі + успішні): <b>${L.length}</b> на <b>${fmt(sumAll)} ₴</b> · з них WON <b>${wN}</b> на <b>${fmt(sumW)} ₴</b>, в роботі <b>${L.length - wN}</b> на <b>${fmt(sumAll - sumW)} ₴</b>${nqN ? ` · ${nqN} — дубль/тест без провалу (не в «Кваліфіковані»)` : ''}${bx.dealsOk ? '' : ' · ⚠ за частину періоду списку ще немає (Backfill)'}</div>
+      const PL = L.filter(isPaid), sumP = PL.reduce((t, d) => t + (d.sum || 0), 0);   // v7.52: оплачені (передоплата і далі)
+      return `<tr class="roi-dd"><td colspan="16"><div style="font-size:10px;color:var(--tl);margin:2px 0 4px">Угоди колонки «Очік. сума» (в роботі + успішні): <b>${L.length}</b> на <b>${fmt(sumAll)} ₴</b> · з них WON <b>${wN}</b> на <b>${fmt(sumW)} ₴</b>${PL.length ? `, оплачено <b>${PL.length}</b> на <b>${fmt(sumP)} ₴</b>` : ''}, в роботі <b>${L.length - wN - PL.length}</b> на <b>${fmt(sumAll - sumW - sumP)} ₴</b>${nqN ? ` · ${nqN} — дубль/тест без провалу (не в «Кваліфіковані»)` : ''}${bx.dealsOk ? '' : ' · ⚠ за частину періоду списку ще немає (Backfill)'}</div>
         <table class="roi-ddt"><thead><tr><th>ID угоди</th><th>Створена</th><th>Закрита</th><th class="r" title="Від створення до закриття (WON)">Днів</th><th>Стадія</th><th class="r">Сума</th><th>Статус</th></tr></thead><tbody>` +
         L.map(d => `<tr${d.id === _hlDeal ? ' class="hl"' : ''}${d.nq ? ' style="opacity:.6"' : ''}><td>${link ? `<a href="${BX_DEAL}${d.id}/" target="_blank" rel="noopener">${d.id}</a>` : d.id}</td><td>${d.d.slice(8) + '.' + d.d.slice(5, 7)}</td><td>${d.cl ? d.cl.slice(8) + '.' + d.cl.slice(5, 7) + (d.cl.slice(0, 4) !== d.d.slice(0, 4) ? '.' + d.cl.slice(2, 4) : '') : (d.w ? '<span style="color:var(--tl)" title="Дата закриття з\'явиться після оновлення даних">—</span>' : '')}</td><td class="r">${d.cl ? Math.max(0, Math.round((new Date(d.cl) - new Date(d.d)) / 864e5)) : ''}</td><td>${d.st || '—'}</td><td class="r">${fmt(d.sum)}</td>
-          <td>${d.w ? `<span style="color:${GD};font-weight:700">WON</span>` : 'в роботі'}${d.t === 'r' ? ' <span style="color:var(--tl)">· повторна</span>' : ''}${d.nq ? ' <span style="color:var(--tl)">· дубль/тест</span>' : ''}</td></tr>`).join('') + `</tbody></table></td></tr>`;
+          <td>${stLbl(d)}${d.t === 'r' ? ' <span style="color:var(--tl)">· повторна</span>' : ''}${d.nq ? ' <span style="color:var(--tl)">· дубль/тест</span>' : ''}</td></tr>`).join('') + `</tbody></table></td></tr>`;
     };
     const drill = r => {
       const ks = Object.keys(r.b).sort(); if (!ks.length) return '';
@@ -775,7 +806,10 @@ window.LeadgenLoader = (() => {
         <td class="r" style="color:${mc(romiM)}" title="(WON сума × маржа − вартість) ÷ вартість, лише платні рядки">${romiTxt(romiM)}</td></tr>` : '';
       // v6.3: що спотворює ROMI — витрати без угод з UTM і виручка кампаній без даних про витрати
       const noUtm = paid.filter(noUtmRow), noCost = arr.filter(r => !r.cost && r.ch === 'google' && r.name && r.wonSum && !/«слон»/.test(r.acc) && !isStopped(r.name) && !/^gmb/i.test(r.name));
+      // v7.52: очікувана WON-виручка = WON + угоди на стадіях «оплачено» (передоплата і далі) платних рядків
+      const pPaidL = paid.flatMap(r => r.dl || []).filter(isPaid);
       renderRomiKpi({ cost, pws, roas, romiR, romiM, paidRows: paid.length, filtered, cmpOk,
+        pPaid: pPaidL.reduce((t, d) => t + (d.sum || 0), 0), pPaidN: pPaidL.length, pExp: S(paid, 'exp'),
         noUtmCost: S(noUtm, 'cost'), noUtmN: noUtm.length, noCostRev: S(noCost, 'wonSum'), noCostN: noCost.length,
         slon: { n: slonN, a: slonA, w: slonW, ws: slonWs, list: bx.deals.filter(d => d.t === 'k'), dealsOk: bx.dealsOk } });   // v7.50
     }
@@ -801,7 +835,7 @@ window.LeadgenLoader = (() => {
     return `<div class="roi-slon-l"><table class="roi-ddt"><thead><tr><th>ID угоди</th><th>Створена</th><th>Закрита</th><th class="r">Днів</th><th>Стадія</th><th class="r">Сума</th><th>Статус</th><th>Джерело / UTM</th></tr></thead><tbody>` +
       L.map(d => `<tr><td>${link ? `<a href="${BX_DEAL}${d.id}/" target="_blank" rel="noopener">${d.id}</a>` : d.id}</td><td>${dm(d.d)}</td><td>${dm(d.cl)}</td>
         <td class="r">${d.cl ? Math.max(0, Math.round((new Date(d.cl) - new Date(d.d)) / 864e5)) : ''}</td><td>${esc(d.st || '—')}</td><td class="r">${fmt(d.sum)}</td>
-        <td>${d.w ? `<span style="color:${GD};font-weight:700">WON</span>` : 'в роботі'}</td><td style="color:var(--tl)">${esc([d.us, d.uc].filter(Boolean).join(' / ') || 'без UTM')}</td></tr>`).join('') +
+        <td>${stLbl(d)}</td><td style="color:var(--tl)">${esc([d.us, d.uc].filter(Boolean).join(' / ') || 'без UTM')}</td></tr>`).join('') +
       `</tbody></table><div style="font-size:9.5px;color:var(--tl);margin-top:3px">У списку — угоди «в роботі + WON» (${L.length}); ще ${Math.max(0, sl.n - L.length)} — закриті провалом або дублі.</div></div>`;
   }
 
@@ -819,6 +853,9 @@ window.LeadgenLoader = (() => {
     el.innerHTML = info +
       tile('Витрати на рекламу', k.cost ? fmt(k.cost) + ' ₴' : '—', `${k.paidRows} платних рядків${k.filtered ? ' (фільтр)' : ''}`) +
       tile('WON-виручка з реклами', fmt(k.pws) + ' ₴', 'угоди платних рядків, створені в періоді') +
+      tile('WON-виручка з реклами (очікувана)', fmt(k.pws + (k.pPaid || 0)) + ' ₴',
+        `WON ${fmt(k.pws)} + оплачені ${fmt(k.pPaid || 0)} ₴ (${k.pPaidN || 0} угод)`, null,
+        'WON + угоди платних рядків на стадіях після оплати: передоплата / повна оплата, планування, 3D-модель готова, виробництво завершено, запит на відправку, спаковано, клієнт забрав (Роздріб/Магазин — відправка, упаковано, забрав, замовлено). Гроші за ними вже отримані, хоча угода ще не закрита. Для довідки: усі відкриті угоди платних рядків (колонка «Очік. сума») — ' + fmt(k.pExp || 0) + ' ₴.') +
       tile('ROAS', k.roas != null ? k.roas.toFixed(0) + '%' : '—', 'виручка ÷ витрати', null, 'WON сума ÷ вартість × 100%') +
       tile('ROMI по виручці', sg(k.romiR), '(виручка − витрати) ÷ витрати', c(k.romiR), 'Скільки виручки понад вкладене дає кожна гривня реклами') +
       tile('ROMI по марже', sg(k.romiM), `(виручка × ${m}% − витрати) ÷ витрати`, c(k.romiM), 'Окупність реклами з урахуванням маржі: > 0% — реклама окупилась по валовому прибутку') +
@@ -849,21 +886,27 @@ window.LeadgenLoader = (() => {
     const ads = adsCost(cFrom, cTo), accOf = ads.accOf || {};
     const srcNames = {}; monthsWithCohort().forEach(m => (m.cohort.bySource || []).forEach(s => { if (s.key && s.key !== '—') srcNames[s.key] = s.name; }));
     const rows = {};
-    const row = (ch, acc, name) => { const k = ch + '|' + acc + '|' + name; return rows[k] || (rows[k] = { ch, acc, name, n: 0, p: 0, rev: 0, w: 0, cost: null }); };
-    acq.filter(r => r.m >= mA && r.m <= mB).forEach(r => {
+    const row = (ch, acc, name) => { const k = ch + '|' + acc + '|' + name; return rows[k] || (rows[k] = { ch, acc, name, n: 0, p: 0, rev: 0, w: 0, cost: null, cl: { mkt: 0, non: 0, unk: 0 } }); };
+    // v7.52: сегмент B2B/B2C — сегмент клієнта (з його угод); рядки без сегмента (старі дані) у режимі B2B/B2C не показуються
+    acq.filter(r => r.m >= mA && r.m <= mB && segOkRow(r)).forEach(r => {
       const c = channelOf(r.us, r.s, srcNames);
       const nm = bxKey(c, r.uc, ads), x = row(c.ch, slonAcc(c.acc, !!r.k), nm); x.n += r.n; x.p += r.p; x.rev += r.rev; x.w += r.w;
+      const k = cls(r.us, r.uc, srcNames[r.s] || r.s, c.ch, r.k ? 'k' : ''); x.cl[k] = (x.cl[k] || 0) + r.n;   // v7.52: клас ліда — як у ROI
     });
-    Object.values(ads.map || {}).forEach(a => { if (a.cost > 0) { const x = row('google', a.acc || 'EASY', a.camp); x.cost = (x.cost || 0) + a.cost; } });
+    Object.values(ads.map || {}).forEach(a => { if (a.cost > 0 && segOkCamp(a.camp)) { const x = row('google', a.acc || 'EASY', a.camp); x.cost = (x.cost || 0) + a.cost; } });
     const m = marginPct() / 100;
+    // v7.52: ті самі фільтри, що й у таблиці ROI: канал, «лише з витратами», пошук, акаунт, ліди (клас), UTM
+    const aF = _roiF.acc || 'all', cF = _roiF.cls || 'all', uF = _roiF.utm || 'all';
+    Object.values(rows).forEach(r => { const c = r.cl; r.cls = (c.mkt + c.non + c.unk) ? Object.keys(c).sort((a, b) => c[b] - c[a])[0] : 'mkt'; r.ag = accGroup(r.ch, r.acc); });
     let arr = Object.values(rows).filter(r => (r.n || r.cost) && !/«слон»/.test(r.acc) && (!sel.size || sel.has(r.ch)) && (!_roiF.paid || r.cost)
-      && (!ql || (r.ch + ' ' + r.acc + ' ' + r.name).toLowerCase().includes(ql)))
+      && (!ql || (r.ch + ' ' + r.acc + ' ' + r.name).toLowerCase().includes(ql))
+      && (aF === 'all' || r.ag === aF) && (cF === 'all' || r.cls === cF) && (uF === 'all' || (uF === 'no' ? !r.name : !!r.name)))
       .map(r => Object.assign(r, { conv: r.n ? r.p / r.n * 100 : null, ltv: r.p ? r.rev / r.p : null,
         cac: r.cost && r.p ? r.cost / r.p : null, ratio: r.cost && r.p ? (r.rev / r.p) / (r.cost / r.p) : null,
         romi: r.cost ? (r.rev * m - r.cost) / r.cost * 100 : null }));
     arr.sort((a, b) => (b.rev - a.rev) || ((b.cost || 0) - (a.cost || 0)));
     const fD = d => d.split('-').reverse().join('.');
-    if (note) note.innerHTML = `Клієнти, чия <b>перша угода</b> створена в ${mA === mB ? mA : mA + ' – ' + mB} (місяці, що перетинають період ROI) · канал і кампанія — з першої угоди · LTV — уся їхня WON-виручка до сьогодні, з повторними · вартість — Google Ads за ${fD(cFrom)} – ${fD(cTo)} · маржа ${marginPct()}%. Клієнт = компанія угоди або контакт.`;
+    if (note) note.innerHTML = `${aF !== 'all' || cF !== 'all' || uF !== 'all' || sel.size || ql || _roiF.paid ? '<b>Діють фільтри таблиці ROI вище.</b> ' : ''}${SEG() !== 'all' ? `Сегмент <b>${SEG_LBL[SEG()]}</b> (клієнти без сегмента в даних не показуються). ` : ''}Клієнти, чия <b>перша угода</b> створена в ${mA === mB ? mA : mA + ' – ' + mB} (місяці, що перетинають період ROI) · канал і кампанія — з першої угоди · LTV — уся їхня WON-виручка до сьогодні, з повторними · вартість — Google Ads за ${fD(cFrom)} – ${fD(cTo)} · маржа ${marginPct()}%. Клієнт = компанія угоди або контакт.`;
     const lc = v => v == null ? 'var(--tl)' : v >= 3 ? GD : v >= 1 ? WH : R;
     const mc = v => v == null ? 'var(--tl)' : v >= 0 ? GD : R;
     const td = (v, bold, color) => `<td class="r"${bold || color ? ` style="${bold ? 'font-weight:700;' : ''}${color ? 'color:' + color : ''}"` : ''}>${v}</td>`;
@@ -910,7 +953,7 @@ window.LeadgenLoader = (() => {
         { label: 'Кваліфіковані', data: months.map(m => m.cohort.funnel.qualified), backgroundColor: 'rgba(61,126,166,.55)', borderRadius: 4, yAxisID: 'y' },
         { label: 'WON', data: months.map(m => m.cohort.funnel.won), backgroundColor: 'rgba(42,157,143,.85)', borderRadius: 4, yAxisID: 'y' },
         { label: '% WON-виручки від повторних', type: 'line', yAxisID: 'y1', borderColor: RT, backgroundColor: RT, tension: .3, pointRadius: 3,
-          data: months.map(m => { const c = m.cohort; return c.funnel.wonSum ? +(c.retention.repeatPurchase.wonSum / c.funnel.wonSum * 100).toFixed(1) : null; }) },
+          data: months.map(m => { const c = m.cohort; return c.funnel.wonSum && c.retention ? +(c.retention.repeatPurchase.wonSum / c.funnel.wonSum * 100).toFixed(1) : null; }) },
       ] },
       options: { responsive: true, maintainAspectRatio: false,
         plugins: { legend: { position: 'top', labels: { usePointStyle: true, padding: 8, font: { size: 9 } } }, datalabels: { display: false } },

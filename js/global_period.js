@@ -126,6 +126,21 @@
     [800, 2000, 4000, 8000].forEach(t => setTimeout(() => { watch(); apply(); }, t));
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-tab]')) setTimeout(() => { watch(); apply(); }, 600); });
   }
+  // v7.52: сегмент B2B / B2C (#gsel у шапці) — window.E3D_SEG + подія 'e3d:seg'; вибір пам'ятається в браузері
+  function initSeg() {
+    const gs = $('gsel'); let v = 'all';
+    try { v = localStorage.getItem('e3d_seg') || 'all'; } catch (e) {}
+    if (!['all', 'b2b', 'b2c'].includes(v)) v = 'all';
+    window.E3D_SEG = v;
+    if (!gs) return;
+    gs.value = v;
+    gs.onchange = () => {
+      window.E3D_SEG = gs.value;
+      try { localStorage.setItem('e3d_seg', gs.value); } catch (e) {}
+      try { window.dispatchEvent(new Event('e3d:seg')); } catch (e) {}
+    };
+  }
+  initSeg();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.GlobalPeriod = { apply, state };
 })();

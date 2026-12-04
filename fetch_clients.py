@@ -132,9 +132,56 @@ def won_deals(cat):
                                       "select[]": ["ID", "COMPANY_ID", "CONTACT_ID", "OPPORTUNITY", "CLOSEDATE"] + list(DEAL_IND)})
 
 
+# v7.52: сегмент B2B / B2C першої угоди — поле угоди «Категорія замовлення» (як у fetch_crm_deals.py), інакше воронка
+_SEGF = None
+
+
+def _seg_label(v):
+    t = str(v or "").lower()
+    if any(m in t for m in ("роздр", "розн", "b2c", "retail", "магаз")):
+        return "b2c"
+    if any(m in t for m in ("опт", "b2b", "вироб", "произв", "корпор", "дилер", "компан")):
+        return "b2b"
+    return ""
+
+
+def seg_field():
+    global _SEGF
+    if _SEGF is None:
+        code, items = os.environ.get("CRM_SEGMENT_FIELD") or None, {}
+        try:
+            fields = call("crm.deal.fields") or {}
+            if not code:
+                for k, f in fields.items():
+                    lab = " ".join(str(f.get(x) or "") for x in ("formLabel", "listLabel", "editFormLabel", "filterLabel", "title")).lower()
+                    if "категорія замовлення" in lab or "категория заказа" in lab:
+                        code = k
+                        break
+            for it in (fields.get(code) or {}).get("items") or [] if code else []:
+                items[str(it.get("ID"))] = _seg_label(it.get("VALUE"))
+        except Exception as e:
+            print(f"[CL] ⚠ сегмент B2B/B2C: {e}")
+        _SEGF = (code, items)
+    return _SEGF
+
+
+def deal_seg(d, cat):
+    code, items = seg_field()
+    v = d.get(code) if code else None
+    if isinstance(v, list):
+        v = v[0] if v else None
+    if v not in (None, "", "0", 0):
+        g = items.get(str(v)) or _seg_label(v)
+        if g:
+            return g
+    return "b2b" if int(cat) == 24 else "b2c" if int(cat) in (18, 32) else ""
+
+
 def all_deals_touch(cat, since=None):
     """v6.3: угоди воронки (будь-яка стадія) — лише поля для «першого дотику». v6.4: since → тільки змінені після."""
-    p = {"filter[CATEGORY_ID]": cat, "select[]": ["ID", "COMPANY_ID", "CONTACT_ID", "DATE_CREATE", "UTM_SOURCE", "UTM_CAMPAIGN", "SOURCE_ID"]}
+    code, _ = seg_field()
+    p = {"filter[CATEGORY_ID]": cat, "select[]": ["ID", "COMPANY_ID", "CONTACT_ID", "DATE_CREATE", "UTM_SOURCE", "UTM_CAMPAIGN", "SOURCE_ID"]
+         + ([code] if code else [])}
     if since:
         p["filter[>DATE_MODIFY]"] = since
     return list_all("crm.deal.list", p)   # v7.6: batch-пагінація
@@ -157,7 +204,7 @@ def touch_deals():
     cache = None
     try:
         cache = json.loads(TOUCH_CACHE.read_text(encoding="utf-8"))
-        if cache.get("v") != 1:
+        if cache.get("v") != 2:   # v7.52: + сегмент B2B/B2C (6-й елемент) — старий кеш перекачуємо
             cache = None
     except Exception:
         cache = None
@@ -181,10 +228,10 @@ def touch_deals():
                 continue
             us = (d.get("UTM_SOURCE") or "").strip()
             deals[str(d["ID"])] = [hkey(key), dt.isoformat(), us, (d.get("UTM_CAMPAIGN") or "").strip(),
-                                   "" if us else (d.get("SOURCE_ID") or "")]
+                                   "" if us else (d.get("SOURCE_ID") or ""), deal_seg(d, cat)]
     try:
         TOUCH_CACHE.parent.mkdir(exist_ok=True)
-        TOUCH_CACHE.write_text(json.dumps({"v": 1, "ts": started.isoformat(timespec="seconds"),
+        TOUCH_CACHE.write_text(json.dumps({"v": 2, "ts": started.isoformat(timespec="seconds"),
                                            "full": TODAY.isoformat() if full else cache["full"], "deals": deals},
                                           separators=(",", ":")), encoding="utf-8")
     except Exception as e:
@@ -491,19 +538,23 @@ def main():
     #    Агрегат по (місяць першої угоди × utm_source × utm_campaign × SOURCE_ID), без ID клієнтів.
     acquisition = None
     try:
-        first = {}
-        for hk, ds, us, uc, src in touch_deals().values():
+        first, segf = {}, {}
+        for hk, ds, us, uc, src, *_g in touch_deals().values():
             dt = date.fromisoformat(ds)
             cur = first.get(hk)
             # раніша угода перемагає; у той самий день — та, що з UTM
             if cur is None or dt < cur[0] or (dt == cur[0] and us and not cur[1]):
                 first[hk] = (dt, us, uc, src)
+            # v7.52: сегмент клієнта — з найранішої угоди, де він відомий (угоди скринінгу часто без сегмента)
+            g = _g[0] if _g else ""
+            if g and (hk not in segf or dt < segf[hk][0]):
+                segf[hk] = (dt, g)
         clh = {hkey(k): c for k, c in cl.items()}
         acq = defaultdict(lambda: {"n": 0, "p": 0, "rev": 0.0, "w": 0, "rev12": 0.0})
         for key, (dt, us, uc, src) in first.items():
             c0 = clh.get(key)
             kk = 1 if c0 and c0["rev12"] >= KEY_ACCOUNT_MIN else 0     # v7.7: клієнт-«слон»
-            a = acq[(dt.strftime("%Y-%m"), us.lower(), uc, src, kk)]
+            a = acq[(dt.strftime("%Y-%m"), us.lower(), uc, src, kk, (segf.get(key) or (None, ""))[1])]
             a["n"] += 1
             c = clh.get(key)
             if c and c["rev"] > 0:
@@ -515,9 +566,11 @@ def main():
             "note": "клієнт = компанія угоди або контакт; канал — з першої угоди у воронках 0/24/18/32; "
                     "LTV — уся WON-виручка клієнта за весь час",
             "fields": "m=місяць першої угоди, us/uc=utm_source/utm_campaign, s=SOURCE_ID (якщо без UTM), "
-                      "n=нових клієнтів, p=з них купили (WON), rev=їхня WON-виручка за весь час, w=WON-угод, rev12=виручка за 12 міс",
+                      "n=нових клієнтів, p=з них купили (WON), rev=їхня WON-виручка за весь час, w=WON-угод, rev12=виручка за 12 міс, "
+                      "g=сегмент клієнта b2b/b2c (v7.52)",
             "rows": sorted([dict({"m": k[0], "us": k[1], "uc": k[2], "s": k[3], "n": v["n"], "p": v["p"],
-                                  "rev": round(v["rev"]), "w": v["w"], "rev12": round(v["rev12"])}, **({"k": 1} if k[4] else {}))
+                                  "rev": round(v["rev"]), "w": v["w"], "rev12": round(v["rev12"])}, **({"k": 1} if k[4] else {}),
+                                 **({"g": k[5]} if k[5] else {}))
                             for k, v in acq.items()], key=lambda r: (r["m"], r["us"], r["uc"]))}
         withU = sum(1 for v in first.values() if v[1])
         print(f"[CL] перший дотик: {len(first)} клієнтів, з UTM у першій угоді — {withU}")
@@ -532,7 +585,7 @@ def main():
     reactivation = None
     try:
         touches = defaultdict(list)
-        for hk, ds, us, uc, src in touch_deals().values():
+        for hk, ds, us, uc, src, *_g in touch_deals().values():
             touches[hk].append((date.fromisoformat(ds), us, uc, src))
         wons = defaultdict(list)
         for d in deals:
@@ -600,7 +653,7 @@ def main():
                 for ind in (ind_fn(d) or []):
                     x["ind"][ind] += d["amt"] or 1
         tch = defaultdict(list)
-        for hk, ds, us, uc, src in touch_deals().values():
+        for hk, ds, us, uc, src, *_g in touch_deals().values():
             tch[hk].append((date.fromisoformat(ds), us, uc, src))
         out_rows = []
         for hk, x in per.items():

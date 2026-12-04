@@ -96,7 +96,7 @@ def fetch_won_deals(category_id, date_from, date_to):
             "filter[STAGE_ID]": _stage_filter_value(category_id, "WON"),
             "filter[>=CLOSEDATE]": date_from.isoformat(),
             "filter[<=CLOSEDATE]": date_to.isoformat(),
-            "select[]": ["ID", "TITLE", "OPPORTUNITY", "CURRENCY_ID", "CLOSEDATE", "DATE_CREATE", "SOURCE_ID", "UTM_SOURCE"],
+            "select[]": ["ID", "TITLE", "OPPORTUNITY", "CURRENCY_ID", "CLOSEDATE", "DATE_CREATE", "SOURCE_ID", "UTM_SOURCE"] + seg_select(),
             "order[CLOSEDATE]": "DESC",
             "start": start,
         }
@@ -183,6 +183,73 @@ def rollup_deals(deals):
         "top5": top5_out,
         "_amounts": uah_amounts,  # службове поле, видаляється перед записом у файл
     }
+
+
+# ══ v7.52: сегмент угоди B2B / B2C — поле угоди «Категорія замовлення» (+ запасний варіант за воронкою) ══
+SEG_FIELD_LABELS = ("категорія замовлення", "категория заказа")
+_SEG = None
+
+
+def segment_field():
+    """(код поля, {ID пункту списку: 'b2b'|'b2c'}) — поле шукаємо за назвою в crm.deal.fields
+    (або явно: змінна CRM_SEGMENT_FIELD=UF_CRM_…). Нема поля → (None, {})."""
+    global _SEG
+    if _SEG is not None:
+        return _SEG
+    code, items = os.environ.get("CRM_SEGMENT_FIELD") or None, {}
+    try:
+        r = requests.get(WEBHOOK_URL + "crm.deal.fields", timeout=30)
+        r.raise_for_status()
+        fields = r.json().get("result") or {}
+        if not code:
+            for k, f in fields.items():
+                labels = " ".join(str(f.get(x) or "") for x in ("formLabel", "listLabel", "editFormLabel", "filterLabel", "title")).lower()
+                if any(l in labels for l in SEG_FIELD_LABELS):
+                    code = k
+                    break
+        if code and code in fields:
+            for it in fields[code].get("items") or []:
+                items[str(it.get("ID"))] = seg_from_label(it.get("VALUE"))
+        its = (fields.get(code) or {}).get("items") or [] if code else []
+        print(f"[CRM] Сегмент B2B/B2C: поле {code or '— не знайдено (лише за воронкою)'}"
+              + (" · пункти: " + ", ".join(f"{it.get('VALUE')} → {items.get(str(it.get('ID'))) or '?'}" for it in its) if its else ""))
+    except Exception as e:
+        print(f"[CRM] ⚠ Сегмент B2B/B2C: не вдалося прочитати поля угод: {e}")
+    _SEG = (code, items)
+    return _SEG
+
+
+def seg_from_label(v):
+    t = str(v or "").lower()
+    if any(m in t for m in ("роздр", "розн", "b2c", "retail", "магаз")):
+        return "b2c"
+    if any(m in t for m in ("опт", "b2b", "вироб", "произв", "корпор", "дилер", "компан")):
+        return "b2b"
+    return ""
+
+
+def seg_select():
+    code, _ = segment_field()
+    return [code] if code else []
+
+
+def deal_segment(d, cat=None):
+    """'b2b' | 'b2c' | '' — спершу поле «Категорія замовлення», інакше воронка: 24 → B2B, 18/32 → B2C, 0 (скринінг) → ''."""
+    code, items = segment_field()
+    if code:
+        v = d.get(code)
+        if isinstance(v, list):
+            v = v[0] if v else None
+        if v not in (None, "", "0", 0):
+            g = items.get(str(v)) or seg_from_label(v)
+            if g:
+                return g
+    c = cat if cat is not None else d.get("_cat", d.get("CATEGORY_ID"))
+    try:
+        c = int(c)
+    except (TypeError, ValueError):
+        return ""
+    return "b2b" if c == 24 else "b2c" if c in (18, 32) else ""
 
 
 def fetch_stage_list(category_id):
@@ -461,7 +528,7 @@ def fetch_created_deals(category_id, date_from, date_to):
         "select[]": ["ID", "STAGE_ID", "STAGE_SEMANTIC_ID", "OPPORTUNITY", "CURRENCY_ID", "DATE_CREATE",
                      "SOURCE_ID", "UTM_SOURCE", "UTM_CAMPAIGN", "COMPANY_ID", "CONTACT_ID",
                      "IS_RETURN_CUSTOMER",    # v7.7: прапорець Bitrix «Повторна угода» (Y/N)
-                     "CLOSEDATE"],            # v7.40: дата закриття WON-угоди (для списків угод у ROI)
+                     "CLOSEDATE"] + seg_select(),   # v7.40: дата закриття WON; v7.52: + поле сегмента B2B/B2C
     })
 
 
@@ -471,9 +538,10 @@ def fetch_created_deals(category_id, date_from, date_to):
 # префікса = компанія). Контакти, що фігурують в угодах компанії-«слона», теж вважаються «слоном»
 # (одна компанія — багато контактних осіб). Лише в пам'яті: ID клієнтів у JSON не потрапляють.
 KEY_ACCOUNT_MIN = float(os.environ.get("KEY_ACCOUNT_MIN", "1000000"))
-CAMPAIGN_DAILY_V = 6   # v7.7: рядки byCampaignDaily мають поле t ('' перша угода / 'r' повторна / 'k' «слон»)
+CAMPAIGN_DAILY_V = 7   # v7.7: рядки byCampaignDaily мають поле t ('' перша угода / 'r' повторна / 'k' «слон»)
                        # v7.33: + q (кваліфіковані) і a (в роботі + успішні) — як кроки воронки когорти
                        # v7.34: + campaignDeals — ID угод «в роботі + успішні» для провалу з таблиці ROI
+                       # v7.52: + сегмент g ('b2b'/'b2c') у рядках і угодах, cohort.bySeg — воронка B2B / B2C
 _KEYS = None
 
 
@@ -593,13 +661,16 @@ def rollup_campaign_daily(deals, sem, is_won, keys=None, sname=None):
     m = {}
     for d in deals:
         t = deal_type(d, keys)
+        g = deal_segment(d)   # v7.52
         k = ((d.get("DATE_CREATE") or "")[:10],
              (d.get("UTM_SOURCE") or "").strip(),
              (d.get("UTM_CAMPAIGN") or "").strip(),
-             d.get("SOURCE_ID") or "", t)
+             d.get("SOURCE_ID") or "", t, g)
         a = m.setdefault(k, {"d": k[0], "us": k[1], "uc": k[2], "s": k[3], "n": 0, "e": 0.0, "w": 0, "ws": 0.0})
         if t:
             a["t"] = t
+        if g:
+            a["g"] = g
         a["n"] += 1
         if sname is not None:   # v7.33
             q = _is_qualified(d, sem, sname)
@@ -615,7 +686,7 @@ def rollup_campaign_daily(deals, sem, is_won, keys=None, sname=None):
     for a in m.values():
         a["e"], a["ws"] = round(a["e"], 2), round(a["ws"], 2)
         out.append(a)
-    return sorted(out, key=lambda x: (x["d"], x["us"], x["uc"], x["s"], x.get("t", "")))
+    return sorted(out, key=lambda x: (x["d"], x["us"], x["uc"], x["s"], x.get("t", ""), x.get("g", "")))
 
 
 def campaign_deal_list(deals, sem, is_won, sname, keys=None):
@@ -640,6 +711,9 @@ def campaign_deal_list(deals, sem, is_won, sname, keys=None):
                 r["cl"] = cl
         if not _is_qualified(d, sem, sname):
             r["nq"] = 1
+        g = deal_segment(d)   # v7.52
+        if g:
+            r["g"] = g
         out.append(r)
     return sorted(out, key=lambda x: (x["d"], x["id"]))
 
@@ -662,7 +736,14 @@ def compute_campaign_daily(month_start, month_end, with_deals=False):
     is_won = lambda d: sem(d) == "S" and d["_cat"] != 0
     sname = lambda d: stage_nm.get(d.get("STAGE_ID"), "")
     daily = rollup_campaign_daily(deals, sem, is_won, sname=sname)
-    return (daily, campaign_deal_list(deals, sem, is_won, sname)) if with_deals else daily
+    if not with_deals:
+        return daily
+    # v7.52: воронка кваліфікації окремо для B2B / B2C (без retention — він рахується лише в повному проході когорти)
+    by_seg = {}
+    for g in ("b2b", "b2c"):
+        f_, st_ = cohort_funnel([d for d in deals if deal_segment(d) == g], sem, sname, is_won)
+        by_seg[g] = {"funnel": f_, "funnelSteps": st_}
+    return daily, campaign_deal_list(deals, sem, is_won, sname), by_seg
 
 
 def _client_key(d):
@@ -845,34 +926,8 @@ def compute_pipelines(month_start, month_end):
     return build_pipelines(deals, lists, fetch_histories(month_start))
 
 
-def process_created_cohort(month_start, month_end, source_names=None, stale_days=90, stale_min=1_000_000):
-    source_names = source_names or {}
-    deals, stage_names, stage_lists = [], {}, {}
-    for cat in COHORT_CATEGORIES:
-        try:
-            stage_lists[cat] = fetch_stage_list(cat)
-            for s in stage_lists[cat]:
-                stage_names[s["STATUS_ID"]] = (s.get("NAME") or "", s.get("SEMANTICS"))
-            time.sleep(0.3)
-            ds = fetch_created_deals(cat, month_start, month_end)
-            for d in ds:
-                d["_cat"] = cat
-            deals.extend(ds)
-            print(f"[CRM] Когорта (створені): воронка {cat} → {len(ds)}")
-        except Exception as e:
-            print(f"[CRM] ⚠ Когорта, воронка {cat}: {e}")
-        time.sleep(0.3)
-
-    def sem(d):
-        return d.get("STAGE_SEMANTIC_ID") or stage_names.get(d.get("STAGE_ID"), ("", None))[1] or "P"
-
-    def sname(d):
-        return stage_names.get(d.get("STAGE_ID"), (d.get("STAGE_ID") or "", None))[0]
-
-    def is_won(d):
-        return sem(d) == "S" and d["_cat"] != 0  # WON воронки 0 = пройшов скринінг, не продаж
-
-    # ── 1. Воронка кваліфікації ──
+def cohort_funnel(deals, sem, sname, is_won):
+    """Воронка кваліфікації когорти + з яких стадій складається кожен крок (для плиток на дашборді)."""
     total = len(deals)
     clean = [d for d in deals if not any(m in sname(d).lower() for m in DUP_TEST_MARKERS)]
     qualified = [d for d in clean if not (sem(d) == "F" and any(m in sname(d).lower() for m in NOT_QUALIFIED_MARKERS))]
@@ -900,6 +955,38 @@ def process_created_cohort(month_start, month_end, source_names=None, stale_days
         "inWork": top_stages([d for d in active_won if id(d) not in s_won], 5),   # ще в роботі
         "won": top_stages(won, 3),
     }
+    return funnel, funnel_steps
+
+
+def process_created_cohort(month_start, month_end, source_names=None, stale_days=90, stale_min=1_000_000):
+    source_names = source_names or {}
+    deals, stage_names, stage_lists = [], {}, {}
+    for cat in COHORT_CATEGORIES:
+        try:
+            stage_lists[cat] = fetch_stage_list(cat)
+            for s in stage_lists[cat]:
+                stage_names[s["STATUS_ID"]] = (s.get("NAME") or "", s.get("SEMANTICS"))
+            time.sleep(0.3)
+            ds = fetch_created_deals(cat, month_start, month_end)
+            for d in ds:
+                d["_cat"] = cat
+            deals.extend(ds)
+            print(f"[CRM] Когорта (створені): воронка {cat} → {len(ds)}")
+        except Exception as e:
+            print(f"[CRM] ⚠ Когорта, воронка {cat}: {e}")
+        time.sleep(0.3)
+
+    def sem(d):
+        return d.get("STAGE_SEMANTIC_ID") or stage_names.get(d.get("STAGE_ID"), ("", None))[1] or "P"
+
+    def sname(d):
+        return stage_names.get(d.get("STAGE_ID"), (d.get("STAGE_ID") or "", None))[0]
+
+    def is_won(d):
+        return sem(d) == "S" and d["_cat"] != 0  # WON воронки 0 = пройшов скринінг, не продаж
+
+    # ── 1. Воронка кваліфікації ── (v7.52: винесено в cohort_funnel — те саме рахуємо й для B2B / B2C)
+    funnel, funnel_steps = cohort_funnel(deals, sem, sname, is_won)
 
     # ── 2. Стадії (як таблиця "Все сделки по статусу") ──
     st = {}
@@ -947,22 +1034,34 @@ def process_created_cohort(month_start, month_end, source_names=None, stale_days
             first_dt[k] = dt
     ret = check_returning_clients(first_dt) if first_dt else {}
 
-    def seg(pred):
-        ds = [d for d in deals if pred(d)]
+    def seg(pred, base=None):
+        ds = [d for d in (deals if base is None else base) if pred(d)]
         w = [d for d in ds if is_won(d)]
         closed = [d for d in ds if sem(d) in ("S", "F")]
         return {"deals": len(ds), "won": len(w), "wonSum": round(sum(_num(d.get("OPPORTUNITY")) for d in w), 2),
                 "winRate": round(len(w) / len(closed) * 100, 1) if closed else None}
 
-    retention = {
-        "clientsInCohort": len(first_dt),
-        "returningClients": sum(1 for v in ret.values() if v["hadDeal"]),
-        "repeatBuyers": sum(1 for v in ret.values() if v["hadWon"]),
-        "noClientLinked": sum(1 for d in deals if not _client_key(d)),
-        "returning": seg(lambda d: (_client_key(d) in ret) and ret[_client_key(d)]["hadDeal"]),
-        "new": seg(lambda d: not ((_client_key(d) in ret) and ret[_client_key(d)]["hadDeal"])),
-        "repeatPurchase": seg(lambda d: (_client_key(d) in ret) and ret[_client_key(d)]["hadWon"]),
-    }
+    def retention_of(base):
+        keys_b = {_client_key(d) for d in base if _client_key(d)}
+        rv = {k: v for k, v in ret.items() if k in keys_b}
+        return {
+            "clientsInCohort": len(keys_b),
+            "returningClients": sum(1 for v in rv.values() if v["hadDeal"]),
+            "repeatBuyers": sum(1 for v in rv.values() if v["hadWon"]),
+            "noClientLinked": sum(1 for d in base if not _client_key(d)),
+            "returning": seg(lambda d: (_client_key(d) in ret) and ret[_client_key(d)]["hadDeal"], base),
+            "new": seg(lambda d: not ((_client_key(d) in ret) and ret[_client_key(d)]["hadDeal"]), base),
+            "repeatPurchase": seg(lambda d: (_client_key(d) in ret) and ret[_client_key(d)]["hadWon"], base),
+        }
+    retention = retention_of(deals)
+    retention["clientsInCohort"] = len(first_dt)
+
+    # v7.52: та сама воронка + retention окремо для B2B і B2C (угоди скринінгу без поля сегмента — лише в «Усі»)
+    by_seg = {}
+    for g in ("b2b", "b2c"):
+        sub = [d for d in deals if deal_segment(d) == g]
+        f_, st_ = cohort_funnel(sub, sem, sname, is_won)
+        by_seg[g] = {"funnel": f_, "funnelSteps": st_, "retention": retention_of(sub)}
 
     # ── 5. "Завислі" великі угоди (тільки ID/сума/стадія/дата — без назв) ──
     stale = []
@@ -986,7 +1085,7 @@ def process_created_cohort(month_start, month_end, source_names=None, stale_days
     return {"funnel": funnel, "funnelSteps": funnel_steps, "byStage": by_stage, "bySource": by_source, "byCampaign": by_campaign,
             "byCampaignDaily": by_campaign_daily, "campaignDailyV": CAMPAIGN_DAILY_V, "campaignDeals": campaign_deals,
             "keyAccounts": {"companies": sum(1 for k in key_accounts() if k.startswith("c")), "minRevenue12m": KEY_ACCOUNT_MIN},
-            "retention": retention, "staleBigDeals": stale[:10],
+            "retention": retention, "bySeg": by_seg, "staleBigDeals": stale[:10],
             "pipelines": build_pipelines(deals, stage_lists, fetch_histories(month_start)),
             "definitions": {
                 "clean": "без стадій ДУБЛЬ / ТЕСТОВИЙ",
@@ -1016,7 +1115,8 @@ def build_deal_lists(by_category):
             bucket = next((lbl for _, lbl, lo, hi in HISTOGRAM_BUCKETS if lo <= amt < hi), HISTOGRAM_BUCKETS[-1][1])
             out[group][tier].append({"id": str(d.get("ID")), "closed": (d.get("CLOSEDATE") or "")[:10],
                                      "created": (d.get("DATE_CREATE") or "")[:10],   # v7.40: дата початку угоди
-                                     "category": int(cat_key), "bucket": bucket})
+                                     "category": int(cat_key), "bucket": bucket,
+                                     "g": deal_segment(d, int(cat_key))})   # v7.52: сегмент B2B/B2C
     for g in out.values():
         for lst in g.values():
             lst.sort(key=lambda x: x["closed"], reverse=True)
@@ -1100,6 +1200,45 @@ def _age_stats(vals):
     return {"avg": round(sum(v) / len(v), 1), "med": v[len(v) // 2], "n": len(v)}
 
 
+# ══ v7.53: трекер суми угоди «очікувана → фактична» ═══════════════════════
+# Bitrix не віддає історію зміни суми (OPPORTUNITY) через API, тому щодня (разом із «Швидкістю угод», без
+# додаткових запитів) запам'ятовуємо суму й стадію кожної ВІДКРИТОЇ угоди воронок продажу, а при закритті — фінал.
+# data/deal_amounts.json: {id: {c: створена, cat, g: сегмент, h: [[дата, сума, стадія], …] — лише коли сума
+# або стадія змінились, x: [дата закриття, фінальна сума, 'S'|'F']}}. Лише ID і суми — без назв/клієнтів.
+DEAL_AMOUNTS = Path(__file__).parent / "data" / "deal_amounts.json"
+_AMT_SNAP = []
+
+
+def update_amount_tracker(today):
+    if not _AMT_SNAP:
+        return
+    try:
+        doc = json.loads(DEAL_AMOUNTS.read_text(encoding="utf-8")) if DEAL_AMOUNTS.exists() else {}
+    except Exception:
+        doc = {}
+    D = doc.get("deals") or {}
+    t = today.isoformat()
+    new = chg = fin = 0
+    for did, cat, st, sem, amt, cr, cl, g in _AMT_SNAP:
+        e = D.get(did)
+        if sem == "P":
+            if e is None:
+                D[did] = {"c": cr, "cat": cat, "h": [[t, amt, st]], **({"g": g} if g else {})}
+                new += 1
+            elif "x" not in e and (e["h"][-1][1] != amt or e["h"][-1][2] != st):
+                e["h"].append([t, amt, st])
+                chg += 1
+        elif e is not None and "x" not in e:   # угоду бачили відкритою — фіксуємо фінал
+            e["x"] = [cl or t, amt, sem]
+            fin += 1
+    doc = {"v": 1, "since": doc.get("since") or t, "updated": t,
+           "note": "щоденні зрізи суми відкритих угод (24/18/32): h — [дата, сума, стадія] при зміні, x — [закрита, фінальна сума, S/F]",
+           "deals": D}
+    DEAL_AMOUNTS.parent.mkdir(parents=True, exist_ok=True)
+    DEAL_AMOUNTS.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"[CRM] ✓ Трекер сум: +{new} нових відкритих, {chg} змін суми/стадії, {fin} закрито · усього {len(D)} угод")
+
+
 def compute_deal_age_series(today):
     """Угоди воронок продажу (24/18/32), без дублів/тестів. Дата закриття: WON — CLOSEDATE (перевірено),
     провал — MOVED_TIME (час переходу в фінальну стадію; CLOSEDATE у провалених не завжди оновлюється).
@@ -1108,10 +1247,13 @@ def compute_deal_age_series(today):
       cohort   — угоди, СТВОРЕНІ в M: скільки днів «прожили» (закриті — до закриття, відкриті — до сьогодні);
       closed   — угоди, ЗАКРИТІ в M (WON + провал): дні від створення до закриття (+ окремо WON / провал).
     Повертає лише агрегати (сер./медіана/к-сть), без ID."""
-    sel = ["ID", "DATE_CREATE", "STAGE_ID", "STAGE_SEMANTIC_ID", "CLOSEDATE", "MOVED_TIME"]
+    sel = ["ID", "DATE_CREATE", "STAGE_ID", "STAGE_SEMANTIC_ID", "CLOSEDATE", "MOVED_TIME",
+           "OPPORTUNITY", "CURRENCY_ID"] + seg_select()   # v7.53: + сума — для трекера «очікувана → фактична»
     deals = {}
+    _AMT_SNAP.clear()
     for cat in CATEGORIES:
-        names = {s["STATUS_ID"]: (s.get("NAME") or "").lower() for s in fetch_stage_list(cat)}
+        raw_names = {s["STATUS_ID"]: (s.get("NAME") or "") for s in fetch_stage_list(cat)}
+        names = {k: v.lower() for k, v in raw_names.items()}
         batches = [
             {"filter[CATEGORY_ID]": cat, "filter[>=DATE_CREATE]": DEAL_AGE_FROM},
             {"filter[CATEGORY_ID]": cat, "filter[STAGE_SEMANTIC_ID]": "P"},
@@ -1135,24 +1277,34 @@ def compute_deal_age_series(today):
                         cl = None
                     if cl is None or cl < cr:
                         cl = max(cr, cl or cr)
-                deals[str(d.get("ID"))] = (cr, cl, sem)
+                deals[str(d.get("ID"))] = (cr, cl, sem, deal_segment(d, cat))   # v7.52: + сегмент
+                if (d.get("CURRENCY_ID") or "UAH") == "UAH":   # v7.53: зріз суми для трекера
+                    _AMT_SNAP.append((str(d.get("ID")), cat, " ".join(raw_names.get(d.get("STAGE_ID"), "").split()), sem,
+                                      round(_num(d.get("OPPORTUNITY"))), cr.isoformat(), cl.isoformat() if cl else None,
+                                      deal_segment(d, cat)))
         time.sleep(0.3)
-    out, y, m = {}, int(DEAL_AGE_SERIES_FROM[:4]), int(DEAL_AGE_SERIES_FROM[5:])
-    while (y, m) <= (today.year, today.month):
-        ms = date(y, m, 1)
-        me = min(date(y, m, monthrange(y, m)[1]), today)
-        open_end, coh, closed, cw, cf = [], [], [], [], []
-        for cr, cl, sem in deals.values():
-            if cr <= me and (cl is None or cl > me):
-                open_end.append((me - cr).days)
-            if ms <= cr <= me:
-                coh.append(((cl if cl else today) - cr).days)
-            if cl and ms <= cl <= me:
-                closed.append((cl - cr).days)
-                (cw if sem == "S" else cf).append((cl - cr).days)
-        out[f"{y:04d}-{m:02d}"] = {"openEnd": _age_stats(open_end), "cohort": _age_stats(coh),
-                                   "closed": _age_stats(closed), "closedWon": _age_stats(cw), "closedLost": _age_stats(cf)}
-        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    def series(pool):
+        out, y, m = {}, int(DEAL_AGE_SERIES_FROM[:4]), int(DEAL_AGE_SERIES_FROM[5:])
+        while (y, m) <= (today.year, today.month):
+            ms = date(y, m, 1)
+            me = min(date(y, m, monthrange(y, m)[1]), today)
+            open_end, coh, closed, cw, cf = [], [], [], [], []
+            for cr, cl, sem, _g in pool:
+                if cr <= me and (cl is None or cl > me):
+                    open_end.append((me - cr).days)
+                if ms <= cr <= me:
+                    coh.append(((cl if cl else today) - cr).days)
+                if cl and ms <= cl <= me:
+                    closed.append((cl - cr).days)
+                    (cw if sem == "S" else cf).append((cl - cr).days)
+            out[f"{y:04d}-{m:02d}"] = {"openEnd": _age_stats(open_end), "cohort": _age_stats(coh),
+                                       "closed": _age_stats(closed), "closedWon": _age_stats(cw), "closedLost": _age_stats(cf)}
+            y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+        return out
+    out = series(list(deals.values()))
+    for g in ("b2b", "b2c"):   # v7.52: ті самі метрики окремо для B2B / B2C
+        for k, v in series([x for x in deals.values() if x[3] == g]).items():
+            out.setdefault(k, {}).setdefault("seg", {})[g] = v
     print(f"[CRM] ✓ Швидкість угод: {len(deals)} угод, місяців {len(out)}")
     return {"asOf": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "from": DEAL_AGE_FROM, "months": out}
 
@@ -1395,8 +1547,14 @@ def main():
         fresh = False
         if prev_age and prev_age.get("asOf"):
             age_h = (datetime.utcnow() - datetime.strptime(prev_age["asOf"], "%Y-%m-%dT%H:%M:%SZ")).total_seconds() / 3600
-            fresh = age_h < DEAL_AGE_REFRESH_HOURS and month_key in (prev_age.get("months") or {})
+            fresh = (age_h < DEAL_AGE_REFRESH_HOURS and month_key in (prev_age.get("months") or {})
+                     and "seg" in (prev_age.get("months") or {}).get(month_key, {}))   # v7.52: старий формат без B2B/B2C — перерахувати
         result["dealAge"] = prev_age if fresh else compute_deal_age_series(today)
+        if not fresh:
+            try:
+                update_amount_tracker(today)   # v7.53
+            except Exception as e:
+                print(f"[CRM] ⚠ Трекер сум: {e}")
     except Exception as e:
         print(f"[CRM] ⚠ Швидкість угод не пораховано: {e}")
         if prev_age:
