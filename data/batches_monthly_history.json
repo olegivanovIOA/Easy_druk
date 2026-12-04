@@ -5391,35 +5391,42 @@
       "from": "2026-12-01",
       "to": "2026-12-03",
       "complete": false,
-      "defectCostTotalUAH": 29845.39,
+      "defectCostTotalUAH": 42070.6,
       "totals": {
         "batches": 321,
         "lots": 92
       },
       "company": {
-        "materialKg": 1293.22,
-        "materialDefectKg": 90.39,
+        "materialKg": 1615.18,
+        "materialDefectKg": 127.41,
         "materialByType": {
-          "PETG": 1257.07,
-          "PLA": 36.15
+          "PETG": 1567.59,
+          "PLA": 47.59
         },
         "batches": 321,
         "lots": 92,
-        "acceptedQty": 92834,
-        "defectQty": 2995,
-        "defectPercent": 3.23,
-        "defectWeightPercent": 3.23,
+        "acceptedQty": 110970,
+        "defectQty": 3861,
+        "defectPercent": 3.48,
+        "defectWeightPercent": 3.48,
         "totalPrintTimeMinutes": 6034047.2,
-        "materialCostUAH": 397702.16,
+        "materialCostUAH": 491971.51,
         "materialCostCoveragePercent": 100.0
       },
       "byPrinterModel": [
         {
           "printerModel": "P1S",
           "batches": 196,
-          "acceptedQty": 45423,
-          "defectQty": 1446,
-          "defectPercent": 3.18
+          "acceptedQty": 51512,
+          "defectQty": 1890,
+          "defectPercent": 3.67
+        },
+        {
+          "printerModel": "A1 mini",
+          "batches": 34,
+          "acceptedQty": 26882,
+          "defectQty": 1218,
+          "defectPercent": 4.53
         },
         {
           "printerModel": "A2L",
@@ -5429,21 +5436,22 @@
           "defectPercent": 2.77
         },
         {
-          "printerModel": "A1 mini",
-          "batches": 34,
-          "acceptedQty": 20679,
-          "defectQty": 869,
-          "defectPercent": 4.2
-        },
-        {
           "printerModel": "P2S",
           "batches": 72,
-          "acceptedQty": 5220,
-          "defectQty": 84,
-          "defectPercent": 1.61
+          "acceptedQty": 11064,
+          "defectQty": 157,
+          "defectPercent": 1.42
         }
       ],
       "byProduct": [
+        {
+          "baseProductCode": "65528",
+          "batches": 31,
+          "acceptedQty": 22563,
+          "defectQty": 1115,
+          "defectPercent": 4.94,
+          "defectCostUAH": 3849.76
+        },
         {
           "baseProductCode": "61635",
           "batches": 10,
@@ -5451,14 +5459,6 @@
           "defectQty": 592,
           "defectPercent": 3.02,
           "defectCostUAH": 1021.99
-        },
-        {
-          "baseProductCode": "65528",
-          "batches": 31,
-          "acceptedQty": 17790,
-          "defectQty": 797,
-          "defectPercent": 4.48,
-          "defectCostUAH": 2748.94
         },
         {
           "baseProductCode": "61637",
@@ -5469,6 +5469,14 @@
           "defectCostUAH": 37.48
         },
         {
+          "baseProductCode": "92298",
+          "batches": 21,
+          "acceptedQty": 10158,
+          "defectQty": 109,
+          "defectPercent": 1.07,
+          "defectCostUAH": 193.91
+        },
+        {
           "baseProductCode": "85492",
           "batches": 4,
           "acceptedQty": 8732,
@@ -5477,20 +5485,20 @@
           "defectCostUAH": 189.25
         },
         {
-          "baseProductCode": "92298",
-          "batches": 21,
-          "acceptedQty": 4314,
-          "defectQty": 36,
-          "defectPercent": 0.83,
-          "defectCostUAH": 64.03
-        },
-        {
           "baseProductCode": "44276",
           "batches": 15,
-          "acceptedQty": 3546,
-          "defectQty": 75,
-          "defectPercent": 2.12,
-          "defectCostUAH": 263.33
+          "acceptedQty": 4515,
+          "defectQty": 91,
+          "defectPercent": 2.02,
+          "defectCostUAH": 319.6
+        },
+        {
+          "baseProductCode": "63680",
+          "batches": 3,
+          "acceptedQty": 4319,
+          "defectQty": 103,
+          "defectPercent": 2.38,
+          "defectCostUAH": 93.81
         },
         {
           "baseProductCode": "000527",
@@ -5509,46 +5517,38 @@
           "defectCostUAH": 58.08
         },
         {
-          "baseProductCode": "63680",
-          "batches": 3,
-          "acceptedQty": 2889,
-          "defectQty": 72,
-          "defectPercent": 2.49,
-          "defectCostUAH": 65.58
-        },
-        {
-          "baseProductCode": "000796",
-          "batches": 3,
-          "acceptedQty": 1640,
-          "defectQty": 49,
-          "defectPercent": 2.99,
-          "defectCostUAH": 481.98
+          "baseProductCode": "000939",
+          "batches": 23,
+          "acceptedQty": 2523,
+          "defectQty": 500,
+          "defectPercent": 19.82,
+          "defectCostUAH": 18150.0
         }
       ],
       "defectCostRanking": [
         {
-          "baseProductCode": "000933",
-          "batches": 14,
-          "acceptedQty": 1152,
-          "defectQty": 448,
-          "defectPercent": 38.89,
-          "defectCostUAH": 11679.36
-        },
-        {
           "baseProductCode": "000939",
           "batches": 23,
-          "acceptedQty": 1197,
-          "defectQty": 267,
-          "defectPercent": 22.31,
-          "defectCostUAH": 9692.1
+          "acceptedQty": 2523,
+          "defectQty": 500,
+          "defectPercent": 19.82,
+          "defectCostUAH": 18150.0
+        },
+        {
+          "baseProductCode": "000933",
+          "batches": 14,
+          "acceptedQty": 1286,
+          "defectQty": 529,
+          "defectPercent": 41.14,
+          "defectCostUAH": 13791.03
         },
         {
           "baseProductCode": "65528",
           "batches": 31,
-          "acceptedQty": 17790,
-          "defectQty": 797,
-          "defectPercent": 4.48,
-          "defectCostUAH": 2748.94
+          "acceptedQty": 22563,
+          "defectQty": 1115,
+          "defectPercent": 4.94,
+          "defectCostUAH": 3849.76
         },
         {
           "baseProductCode": "61635",
@@ -5583,20 +5583,12 @@
           "defectCostUAH": 442.07
         },
         {
-          "baseProductCode": "000951",
-          "batches": 7,
-          "acceptedQty": 592,
-          "defectQty": 26,
-          "defectPercent": 4.39,
-          "defectCostUAH": 391.21
-        },
-        {
           "baseProductCode": "44276",
           "batches": 15,
-          "acceptedQty": 3546,
-          "defectQty": 75,
-          "defectPercent": 2.12,
-          "defectCostUAH": 263.33
+          "acceptedQty": 4515,
+          "defectQty": 91,
+          "defectPercent": 2.02,
+          "defectCostUAH": 319.6
         },
         {
           "baseProductCode": "000527",
@@ -5605,61 +5597,69 @@
           "defectQty": 110,
           "defectPercent": 3.32,
           "defectCostUAH": 199.65
+        },
+        {
+          "baseProductCode": "92298",
+          "batches": 21,
+          "acceptedQty": 10158,
+          "defectQty": 109,
+          "defectPercent": 1.07,
+          "defectCostUAH": 193.91
         }
       ],
       "byShift": [
         {
           "shift": "FIRST",
           "lots": 39,
-          "acceptedQty": 35740,
-          "defectQty": 1170,
+          "acceptedQty": 44531,
+          "defectQty": 1457,
           "defectPercent": 3.27
         },
         {
           "shift": "SECOND",
           "lots": 53,
-          "acceptedQty": 57094,
-          "defectQty": 1825,
-          "defectPercent": 3.2
+          "acceptedQty": 66439,
+          "defectQty": 2404,
+          "defectPercent": 3.62
         }
       ],
       "materials": {
-        "kg": 1293.22,
-        "defectKg": 90.39,
-        "batchesWithWeight": 175,
+        "kg": 1615.18,
+        "defectKg": 127.41,
+        "batchesWithWeight": 214,
         "coveragePercent": 100.0,
         "byType": [
           {
             "type": "PETG",
-            "kg": 1257.07,
-            "defectKg": 89.64,
-            "batches": 170
+            "kg": 1567.59,
+            "defectKg": 126.25,
+            "batches": 206
           },
           {
             "type": "PLA",
-            "kg": 36.15,
-            "defectKg": 0.75,
-            "batches": 5
+            "kg": 47.59,
+            "defectKg": 1.16,
+            "batches": 8
           }
         ],
         "byColor": [
           {
             "type": "PETG",
             "color": "#000000",
-            "kg": 620.05,
-            "defectKg": 69.87
+            "kg": 834.0,
+            "defectKg": 102.37
           },
           {
             "type": "PETG",
             "color": "#00AE42",
-            "kg": 302.15,
-            "defectKg": 11.32
+            "kg": 359.69,
+            "defectKg": 14.74
           },
           {
             "type": "PETG",
             "color": "#26A69A",
-            "kg": 134.91,
-            "defectKg": 3.21
+            "kg": 142.04,
+            "defectKg": 3.51
           },
           {
             "type": "PETG",
@@ -5670,14 +5670,14 @@
           {
             "type": "PETG",
             "color": "#FCE300",
-            "kg": 41.6,
-            "defectKg": 1.93
+            "kg": 73.49,
+            "defectKg": 2.32
           },
           {
             "type": "PLA",
             "color": "#F4EE2A",
-            "kg": 36.15,
-            "defectKg": 0.75
+            "kg": 46.0,
+            "defectKg": 0.91
           },
           {
             "type": "PETG",
@@ -5696,27 +5696,33 @@
             "color": "#0000FF",
             "kg": 12.11,
             "defectKg": 1.37
+          },
+          {
+            "type": "PLA",
+            "color": "#000000",
+            "kg": 1.59,
+            "defectKg": 0.25
           }
         ]
       },
       "materialsByLocation": {
         "4": {
-          "kg": 166.02,
-          "defectKg": 4.04,
-          "batchesWithWeight": 35,
+          "kg": 207.77,
+          "defectKg": 4.59,
+          "batchesWithWeight": 46,
           "coveragePercent": 100.0,
           "byType": [
             {
               "type": "PETG",
-              "kg": 129.87,
-              "defectKg": 3.29,
-              "batches": 30
+              "kg": 161.77,
+              "defectKg": 3.68,
+              "batches": 40
             },
             {
               "type": "PLA",
-              "kg": 36.15,
-              "defectKg": 0.75,
-              "batches": 5
+              "kg": 46.0,
+              "defectKg": 0.91,
+              "batches": 6
             }
           ],
           "byColor": [
@@ -5729,42 +5735,42 @@
             {
               "type": "PETG",
               "color": "#FCE300",
-              "kg": 41.6,
-              "defectKg": 1.93
+              "kg": 73.49,
+              "defectKg": 2.32
             },
             {
               "type": "PLA",
               "color": "#F4EE2A",
-              "kg": 36.15,
-              "defectKg": 0.75
+              "kg": 46.0,
+              "defectKg": 0.91
             }
           ]
         },
         "5": {
-          "kg": 680.73,
-          "defectKg": 72.52,
-          "batchesWithWeight": 87,
+          "kg": 901.81,
+          "defectKg": 105.31,
+          "batchesWithWeight": 105,
           "coveragePercent": 100.0,
           "byType": [
             {
               "type": "PETG",
-              "kg": 680.73,
-              "defectKg": 72.52,
-              "batches": 87
+              "kg": 901.81,
+              "defectKg": 105.31,
+              "batches": 105
             }
           ],
           "byColor": [
             {
               "type": "PETG",
               "color": "#000000",
-              "kg": 428.92,
-              "defectKg": 67.94
+              "kg": 642.87,
+              "defectKg": 100.44
             },
             {
               "type": "PETG",
               "color": "#26A69A",
-              "kg": 134.91,
-              "defectKg": 3.21
+              "kg": 142.04,
+              "defectKg": 3.51
             },
             {
               "type": "PETG",
@@ -5809,24 +5815,30 @@
           ]
         },
         "101": {
-          "kg": 264.72,
-          "defectKg": 10.59,
-          "batchesWithWeight": 34,
+          "kg": 323.85,
+          "defectKg": 14.26,
+          "batchesWithWeight": 44,
           "coveragePercent": 100.0,
           "byType": [
             {
               "type": "PETG",
-              "kg": 264.72,
-              "defectKg": 10.59,
-              "batches": 34
+              "kg": 322.26,
+              "defectKg": 14.01,
+              "batches": 42
+            },
+            {
+              "type": "PLA",
+              "kg": 1.59,
+              "defectKg": 0.25,
+              "batches": 2
             }
           ],
           "byColor": [
             {
               "type": "PETG",
               "color": "#00AE42",
-              "kg": 223.25,
-              "defectKg": 8.64
+              "kg": 280.79,
+              "defectKg": 12.06
             },
             {
               "type": "PETG",
@@ -5839,11 +5851,17 @@
               "color": "#0000FF",
               "kg": 12.11,
               "defectKg": 1.37
+            },
+            {
+              "type": "PLA",
+              "color": "#000000",
+              "kg": 1.59,
+              "defectKg": 0.25
             }
           ]
         }
       }
     }
   ],
-  "updated_at": "2026-12-04T08:49:22Z"
+  "updated_at": "2026-12-04T12:43:00Z"
 }
