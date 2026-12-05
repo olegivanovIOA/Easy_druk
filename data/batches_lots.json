@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-05T08:41:03Z",
+  "fetched_at": "2026-12-05T14:37:55Z",
   "date": "2026-12-04",
   "range": {
     "from": "04.12.2026",
@@ -12,28 +12,28 @@
     "lots": 27
   },
   "company": {
-    "materialKg": 71.03,
-    "materialDefectKg": 1.55,
+    "materialKg": 140.8,
+    "materialDefectKg": 6.56,
     "materialByType": {
-      "PETG": 71.03
+      "PETG": 140.8
     },
     "batches": 107,
     "lots": 27,
-    "acceptedQty": 2266,
-    "defectQty": 19,
-    "defectPercent": 0.84,
-    "defectWeightPercent": 0.84,
+    "acceptedQty": 3821,
+    "defectQty": 88,
+    "defectPercent": 2.3,
+    "defectWeightPercent": 2.31,
     "totalPrintTimeMinutes": 2136090.4,
-    "materialCostUAH": 22927.47,
+    "materialCostUAH": 44297.44,
     "materialCostCoveragePercent": 100.0
   },
   "byPrinterModel": [
     {
       "printerModel": "P1S",
       "batches": 51,
-      "acceptedQty": 1962,
-      "defectQty": 19,
-      "defectPercent": 0.97
+      "acceptedQty": 3517,
+      "defectQty": 88,
+      "defectPercent": 2.5
     },
     {
       "printerModel": "A2L",
@@ -61,18 +61,34 @@
     {
       "baseProductCode": "000527",
       "batches": 6,
-      "acceptedQty": 1763,
-      "defectQty": 14,
-      "defectPercent": 0.79,
-      "defectCostUAH": 25.41
+      "acceptedQty": 2644,
+      "defectQty": 29,
+      "defectPercent": 1.1,
+      "defectCostUAH": 52.63
+    },
+    {
+      "baseProductCode": "000933",
+      "batches": 5,
+      "acceptedQty": 440,
+      "defectQty": 31,
+      "defectPercent": 7.05,
+      "defectCostUAH": 808.17
     },
     {
       "baseProductCode": "000931",
       "batches": 6,
-      "acceptedQty": 374,
-      "defectQty": 0,
-      "defectPercent": 0.0,
-      "defectCostUAH": 0.0
+      "acceptedQty": 386,
+      "defectQty": 1,
+      "defectPercent": 0.26,
+      "defectCostUAH": 20.13
+    },
+    {
+      "baseProductCode": "000939",
+      "batches": 3,
+      "acceptedQty": 222,
+      "defectQty": 22,
+      "defectPercent": 9.91,
+      "defectCostUAH": 798.6
     },
     {
       "baseProductCode": "000798",
@@ -109,22 +125,6 @@
     {
       "baseProductCode": "000528",
       "batches": 5,
-      "acceptedQty": 0,
-      "defectQty": 0,
-      "defectPercent": null,
-      "defectCostUAH": 0.0
-    },
-    {
-      "baseProductCode": "000933",
-      "batches": 5,
-      "acceptedQty": 0,
-      "defectQty": 0,
-      "defectPercent": null,
-      "defectCostUAH": 0.0
-    },
-    {
-      "baseProductCode": "000939",
-      "batches": 3,
       "acceptedQty": 0,
       "defectQty": 0,
       "defectPercent": null,
@@ -205,6 +205,22 @@
   ],
   "defectCostRanking": [
     {
+      "baseProductCode": "000933",
+      "batches": 5,
+      "acceptedQty": 440,
+      "defectQty": 31,
+      "defectPercent": 7.05,
+      "defectCostUAH": 808.17
+    },
+    {
+      "baseProductCode": "000939",
+      "batches": 3,
+      "acceptedQty": 222,
+      "defectQty": 22,
+      "defectPercent": 9.91,
+      "defectCostUAH": 798.6
+    },
+    {
       "baseProductCode": "000798",
       "batches": 15,
       "acceptedQty": 129,
@@ -215,10 +231,18 @@
     {
       "baseProductCode": "000527",
       "batches": 6,
-      "acceptedQty": 1763,
-      "defectQty": 14,
-      "defectPercent": 0.79,
-      "defectCostUAH": 25.41
+      "acceptedQty": 2644,
+      "defectQty": 29,
+      "defectPercent": 1.1,
+      "defectCostUAH": 52.63
+    },
+    {
+      "baseProductCode": "000931",
+      "batches": 6,
+      "acceptedQty": 386,
+      "defectQty": 1,
+      "defectPercent": 0.26,
+      "defectCostUAH": 20.13
     }
   ],
   "byLocation": {
@@ -272,19 +296,35 @@
         {
           "printerModel": "P1S",
           "batches": 37,
-          "acceptedQty": 1962,
-          "defectQty": 19,
-          "defectPercent": 0.97
+          "acceptedQty": 3517,
+          "defectQty": 88,
+          "defectPercent": 2.5
         }
       ],
       "byProduct": [
         {
           "baseProductCode": "000527",
           "batches": 6,
-          "acceptedQty": 1763,
-          "defectQty": 14,
-          "defectPercent": 0.79,
-          "defectCostUAH": 25.41
+          "acceptedQty": 2644,
+          "defectQty": 29,
+          "defectPercent": 1.1,
+          "defectCostUAH": 52.63
+        },
+        {
+          "baseProductCode": "000933",
+          "batches": 5,
+          "acceptedQty": 440,
+          "defectQty": 31,
+          "defectPercent": 7.05,
+          "defectCostUAH": 808.17
+        },
+        {
+          "baseProductCode": "000939",
+          "batches": 3,
+          "acceptedQty": 222,
+          "defectQty": 22,
+          "defectPercent": 9.91,
+          "defectCostUAH": 798.6
         },
         {
           "baseProductCode": "000798",
@@ -297,30 +337,14 @@
         {
           "baseProductCode": "000931",
           "batches": 2,
-          "acceptedQty": 70,
-          "defectQty": 0,
-          "defectPercent": 0.0,
-          "defectCostUAH": 0.0
+          "acceptedQty": 82,
+          "defectQty": 1,
+          "defectPercent": 1.22,
+          "defectCostUAH": 20.13
         },
         {
           "baseProductCode": "000528",
           "batches": 5,
-          "acceptedQty": 0,
-          "defectQty": 0,
-          "defectPercent": null,
-          "defectCostUAH": 0.0
-        },
-        {
-          "baseProductCode": "000933",
-          "batches": 5,
-          "acceptedQty": 0,
-          "defectQty": 0,
-          "defectPercent": null,
-          "defectCostUAH": 0.0
-        },
-        {
-          "baseProductCode": "000939",
-          "batches": 3,
           "acceptedQty": 0,
           "defectQty": 0,
           "defectPercent": null,
@@ -337,6 +361,22 @@
       ],
       "defectCostRanking": [
         {
+          "baseProductCode": "000933",
+          "batches": 5,
+          "acceptedQty": 440,
+          "defectQty": 31,
+          "defectPercent": 7.05,
+          "defectCostUAH": 808.17
+        },
+        {
+          "baseProductCode": "000939",
+          "batches": 3,
+          "acceptedQty": 222,
+          "defectQty": 22,
+          "defectPercent": 9.91,
+          "defectCostUAH": 798.6
+        },
+        {
           "baseProductCode": "000798",
           "batches": 15,
           "acceptedQty": 129,
@@ -347,10 +387,18 @@
         {
           "baseProductCode": "000527",
           "batches": 6,
-          "acceptedQty": 1763,
-          "defectQty": 14,
-          "defectPercent": 0.79,
-          "defectCostUAH": 25.41
+          "acceptedQty": 2644,
+          "defectQty": 29,
+          "defectPercent": 1.1,
+          "defectCostUAH": 52.63
+        },
+        {
+          "baseProductCode": "000931",
+          "batches": 2,
+          "acceptedQty": 82,
+          "defectQty": 1,
+          "defectPercent": 1.22,
+          "defectCostUAH": 20.13
         }
       ]
     },
@@ -466,20 +514,44 @@
     {
       "shift": "FIRST",
       "lots": 12,
-      "acceptedQty": 2266,
-      "defectQty": 19,
-      "defectPercent": 0.84
+      "acceptedQty": 3159,
+      "defectQty": 35,
+      "defectPercent": 1.11
     },
     {
       "shift": "SECOND",
       "lots": 15,
-      "acceptedQty": 0,
-      "defectQty": 0,
-      "defectPercent": null
+      "acceptedQty": 662,
+      "defectQty": 53,
+      "defectPercent": 8.01
     }
   ],
   "worstBestLots": {
     "worst": [
+      {
+        "location": "5",
+        "lotKey": "338-N-26-05-000939",
+        "baseProductCode": "000939",
+        "printerModels": [
+          "P1S"
+        ],
+        "shift": "SECOND",
+        "acceptedQty": 222,
+        "defectQty": 22,
+        "defectPercent": 9.91
+      },
+      {
+        "location": "5",
+        "lotKey": "338-N-26-05-000933",
+        "baseProductCode": "000933",
+        "printerModels": [
+          "P1S"
+        ],
+        "shift": "SECOND",
+        "acceptedQty": 440,
+        "defectQty": 31,
+        "defectPercent": 7.05
+      },
       {
         "location": "5",
         "lotKey": "338-D-26-05-000798",
@@ -491,18 +563,6 @@
         "acceptedQty": 129,
         "defectQty": 5,
         "defectPercent": 3.88
-      },
-      {
-        "location": "5",
-        "lotKey": "338-D-26-05-000527",
-        "baseProductCode": "000527",
-        "printerModels": [
-          "P1S"
-        ],
-        "shift": "FIRST",
-        "acceptedQty": 1763,
-        "defectQty": 14,
-        "defectPercent": 0.79
       }
     ],
     "best": [
@@ -520,19 +580,31 @@
       },
       {
         "location": "5",
+        "lotKey": "338-D-26-05-000527",
+        "baseProductCode": "000527",
+        "printerModels": [
+          "P1S"
+        ],
+        "shift": "FIRST",
+        "acceptedQty": 2644,
+        "defectQty": 29,
+        "defectPercent": 1.1
+      },
+      {
+        "location": "5",
         "lotKey": "338-D-26-05-000931",
         "baseProductCode": "000931",
         "printerModels": [
           "P1S"
         ],
         "shift": "FIRST",
-        "acceptedQty": 70,
-        "defectQty": 0,
-        "defectPercent": 0
+        "acceptedQty": 82,
+        "defectQty": 1,
+        "defectPercent": 1.22
       }
     ],
     "minQty": 50,
-    "poolSize": 4
+    "poolSize": 6
   },
   "plannedVsEstimated": {
     "totalPlanned": 4553.0,
@@ -613,10 +685,10 @@
     ]
   },
   "pendingQC": {
-    "count": 23,
+    "count": 21,
     "byLocation": {
       "4": 6,
-      "5": 5,
+      "5": 3,
       "6": 2,
       "101": 10
     },
@@ -675,20 +747,6 @@
         "baseProductCode": "000798",
         "batchCount": 8,
         "totalPrintTimeMinutes": 98304,
-        "shift": "SECOND"
-      },
-      {
-        "location": "5",
-        "baseProductCode": "000933",
-        "batchCount": 5,
-        "totalPrintTimeMinutes": 62700,
-        "shift": "SECOND"
-      },
-      {
-        "location": "5",
-        "baseProductCode": "000939",
-        "batchCount": 3,
-        "totalPrintTimeMinutes": 69784,
         "shift": "SECOND"
       },
       {
@@ -785,19 +843,25 @@
     ]
   },
   "materials": {
-    "kg": 71.03,
-    "defectKg": 1.55,
-    "batchesWithWeight": 10,
+    "kg": 140.8,
+    "defectKg": 6.56,
+    "batchesWithWeight": 20,
     "coveragePercent": 100.0,
     "byType": [
       {
         "type": "PETG",
-        "kg": 71.03,
-        "defectKg": 1.55,
-        "batches": 10
+        "kg": 140.8,
+        "defectKg": 6.56,
+        "batches": 20
       }
     ],
     "byColor": [
+      {
+        "type": "PETG",
+        "color": "#000000",
+        "kg": 86.57,
+        "defectKg": 4.93
+      },
       {
         "type": "PETG",
         "color": "#76D9F4",
@@ -806,15 +870,9 @@
       },
       {
         "type": "PETG",
-        "color": "#000000",
-        "kg": 21.73,
-        "defectKg": 0.0
-      },
-      {
-        "type": "PETG",
         "color": "#00FF80",
-        "kg": 9.77,
-        "defectKg": 0.08
+        "kg": 14.7,
+        "defectKg": 0.16
       }
     ]
   },
@@ -2203,9 +2261,9 @@
             "P1S"
           ],
           "batchCount": 6,
-          "acceptedQty": 1763,
-          "defectQty": 14,
-          "defectPercent": 0.79,
+          "acceptedQty": 2644,
+          "defectQty": 29,
+          "defectPercent": 1.1,
           "totalPrintTimeMinutes": 206965.7,
           "printTimeCoverage": 1,
           "plannedMachines": {
@@ -2214,8 +2272,8 @@
           },
           "avgPartsPerMachine": 30.3,
           "avgPartsPerMachineEstimated": 25.2,
-          "qcDefectWeightPercent": 0.79,
-          "defectWeightCoverage": 0.1667
+          "qcDefectWeightPercent": 1.1,
+          "defectWeightCoverage": 0.3333
         },
         {
           "lotKey": "338-D-26-05-000528",
@@ -2281,9 +2339,9 @@
             "P1S"
           ],
           "batchCount": 2,
-          "acceptedQty": 70,
-          "defectQty": 0,
-          "defectPercent": 0,
+          "acceptedQty": 82,
+          "defectQty": 1,
+          "defectPercent": 1.22,
           "totalPrintTimeMinutes": 26978,
           "printTimeCoverage": 1,
           "plannedMachines": {
@@ -2292,8 +2350,8 @@
           },
           "avgPartsPerMachine": 2.1,
           "avgPartsPerMachineEstimated": 1.8,
-          "qcDefectWeightPercent": 0,
-          "defectWeightCoverage": 0.5
+          "qcDefectWeightPercent": 1.22,
+          "defectWeightCoverage": 1
         },
         {
           "lotKey": "338-N-26-05-000798",
@@ -2333,9 +2391,9 @@
             "P1S"
           ],
           "batchCount": 5,
-          "acceptedQty": 0,
-          "defectQty": 0,
-          "defectPercent": null,
+          "acceptedQty": 440,
+          "defectQty": 31,
+          "defectPercent": 7.05,
           "totalPrintTimeMinutes": 62700,
           "printTimeCoverage": 1,
           "plannedMachines": {
@@ -2344,8 +2402,8 @@
           },
           "avgPartsPerMachine": 2.7,
           "avgPartsPerMachineEstimated": 2.3,
-          "qcDefectWeightPercent": null,
-          "defectWeightCoverage": 0
+          "qcDefectWeightPercent": 7.05,
+          "defectWeightCoverage": 1
         },
         {
           "lotKey": "338-N-26-05-000939",
@@ -2359,9 +2417,9 @@
             "P1S"
           ],
           "batchCount": 3,
-          "acceptedQty": 0,
-          "defectQty": 0,
-          "defectPercent": null,
+          "acceptedQty": 222,
+          "defectQty": 22,
+          "defectPercent": 9.91,
           "totalPrintTimeMinutes": 69784,
           "printTimeCoverage": 1,
           "plannedMachines": {
@@ -2370,8 +2428,8 @@
           },
           "avgPartsPerMachine": 1.8,
           "avgPartsPerMachineEstimated": 1.5,
-          "qcDefectWeightPercent": null,
-          "defectWeightCoverage": 0
+          "qcDefectWeightPercent": 9.91,
+          "defectWeightCoverage": 1
         },
         {
           "lotKey": "338-N-26-05-000940",
@@ -2485,11 +2543,11 @@
                 "color": "#00FF80",
                 "source": "gcode_files"
               },
-              "acceptedQty": 0,
-              "defectQty": 0,
-              "defectPercent": null,
-              "qcCompleted": false,
-              "unitWeightG": 5.519,
+              "acceptedQty": 881,
+              "defectQty": 15,
+              "defectPercent": 1.7,
+              "qcCompleted": true,
+              "unitWeightG": 5.5,
               "printTime": {
                 "perPartMinutes": 17.438,
                 "qty": 1391,
@@ -2500,7 +2558,7 @@
                 "planned": 392,
                 "estimated": 470.4
               },
-              "qcDefectWeightPercent": null
+              "qcDefectWeightPercent": 1.7
             },
             {
               "batchNumber": "338-D-26-05-000-000527-005",
@@ -2901,11 +2959,11 @@
                 "color": "#000000",
                 "source": "gcode_files"
               },
-              "acceptedQty": 0,
-              "defectQty": 0,
-              "defectPercent": null,
-              "qcCompleted": false,
-              "unitWeightG": 60.071,
+              "acceptedQty": 12,
+              "defectQty": 1,
+              "defectPercent": 8.33,
+              "qcCompleted": true,
+              "unitWeightG": 61,
               "printTime": {
                 "perPartMinutes": 329,
                 "qty": 12,
@@ -2916,7 +2974,7 @@
                 "planned": 39,
                 "estimated": 46.8
               },
-              "qcDefectWeightPercent": null
+              "qcDefectWeightPercent": 8.33
             },
             {
               "batchNumber": "338-D-26-05-0314-000527-001",
@@ -3285,11 +3343,11 @@
                 "color": "#000000",
                 "source": "gcode_files"
               },
-              "acceptedQty": 0,
-              "defectQty": 0,
-              "defectPercent": null,
-              "qcCompleted": false,
-              "unitWeightG": 81.02,
+              "acceptedQty": 135,
+              "defectQty": 5,
+              "defectPercent": 3.7,
+              "qcCompleted": true,
+              "unitWeightG": 79,
               "printTime": {
                 "perPartMinutes": 150,
                 "qty": 136,
@@ -3300,7 +3358,7 @@
                 "planned": 152,
                 "estimated": 182.4
               },
-              "qcDefectWeightPercent": null
+              "qcDefectWeightPercent": 3.7
             },
             {
               "batchNumber": "338-N-26-05-000-000933-003",
@@ -3317,11 +3375,11 @@
                 "color": "#000000",
                 "source": "gcode_files"
               },
-              "acceptedQty": 0,
-              "defectQty": 0,
-              "defectPercent": null,
-              "qcCompleted": false,
-              "unitWeightG": 81.02,
+              "acceptedQty": 45,
+              "defectQty": 8,
+              "defectPercent": 17.78,
+              "qcCompleted": true,
+              "unitWeightG": 79,
               "printTime": {
                 "perPartMinutes": 150,
                 "qty": 43,
@@ -3332,7 +3390,7 @@
                 "planned": 152,
                 "estimated": 182.4
               },
-              "qcDefectWeightPercent": null
+              "qcDefectWeightPercent": 17.78
             },
             {
               "batchNumber": "338-N-26-05-000-000933-004",
@@ -3349,11 +3407,11 @@
                 "color": "#000000",
                 "source": "gcode_files"
               },
-              "acceptedQty": 0,
-              "defectQty": 0,
-              "defectPercent": null,
-              "qcCompleted": false,
-              "unitWeightG": 81.02,
+              "acceptedQty": 83,
+              "defectQty": 5,
+              "defectPercent": 6.02,
+              "qcCompleted": true,
+              "unitWeightG": 79,
               "printTime": {
                 "perPartMinutes": 150,
                 "qty": 81,
@@ -3364,7 +3422,7 @@
                 "planned": 152,
                 "estimated": 182.4
               },
-              "qcDefectWeightPercent": null
+              "qcDefectWeightPercent": 6.02
             },
             {
               "batchNumber": "338-N-26-05-000-000933-005",
@@ -3381,11 +3439,11 @@
                 "color": "#000000",
                 "source": "gcode_files"
               },
-              "acceptedQty": 0,
-              "defectQty": 0,
-              "defectPercent": null,
-              "qcCompleted": false,
-              "unitWeightG": 81.02,
+              "acceptedQty": 86,
+              "defectQty": 11,
+              "defectPercent": 12.79,
+              "qcCompleted": true,
+              "unitWeightG": 79,
               "printTime": {
                 "perPartMinutes": 150,
                 "qty": 84,
@@ -3396,7 +3454,7 @@
                 "planned": 152,
                 "estimated": 182.4
               },
-              "qcDefectWeightPercent": null
+              "qcDefectWeightPercent": 12.79
             },
             {
               "batchNumber": "338-N-26-05-000-000939-002",
@@ -3413,11 +3471,11 @@
                 "color": "#000000",
                 "source": "gcode_files"
               },
-              "acceptedQty": 0,
-              "defectQty": 0,
-              "defectPercent": null,
-              "qcCompleted": false,
-              "unitWeightG": 111.379,
+              "acceptedQty": 45,
+              "defectQty": 1,
+              "defectPercent": 2.22,
+              "qcCompleted": true,
+              "unitWeightG": 110,
               "printTime": {
                 "perPartMinutes": 286,
                 "qty": 45,
@@ -3428,7 +3486,7 @@
                 "planned": 136,
                 "estimated": 163.2
               },
-              "qcDefectWeightPercent": null
+              "qcDefectWeightPercent": 2.22
             },
             {
               "batchNumber": "338-N-26-05-000-000939-003",
@@ -3445,11 +3503,11 @@
                 "color": "#000000",
                 "source": "gcode_files"
               },
-              "acceptedQty": 0,
-              "defectQty": 0,
-              "defectPercent": null,
-              "qcCompleted": false,
-              "unitWeightG": 111.379,
+              "acceptedQty": 67,
+              "defectQty": 11,
+              "defectPercent": 16.42,
+              "qcCompleted": true,
+              "unitWeightG": 110,
               "printTime": {
                 "perPartMinutes": 286,
                 "qty": 77,
@@ -3460,7 +3518,7 @@
                 "planned": 136,
                 "estimated": 163.2
               },
-              "qcDefectWeightPercent": null
+              "qcDefectWeightPercent": 16.42
             },
             {
               "batchNumber": "338-N-26-05-4754-000933-001",
@@ -3477,11 +3535,11 @@
                 "color": "#000000",
                 "source": "gcode_files"
               },
-              "acceptedQty": 0,
-              "defectQty": 0,
-              "defectPercent": null,
-              "qcCompleted": false,
-              "unitWeightG": 81.02,
+              "acceptedQty": 91,
+              "defectQty": 2,
+              "defectPercent": 2.2,
+              "qcCompleted": true,
+              "unitWeightG": 79,
               "printTime": {
                 "perPartMinutes": 150,
                 "qty": 74,
@@ -3492,7 +3550,7 @@
                 "planned": 152,
                 "estimated": 182.4
               },
-              "qcDefectWeightPercent": null
+              "qcDefectWeightPercent": 2.2
             },
             {
               "batchNumber": "338-N-26-05-6426-000940-001",
@@ -3541,11 +3599,11 @@
                 "color": "#000000",
                 "source": "gcode_files"
               },
-              "acceptedQty": 0,
-              "defectQty": 0,
-              "defectPercent": null,
-              "qcCompleted": false,
-              "unitWeightG": 111.379,
+              "acceptedQty": 110,
+              "defectQty": 10,
+              "defectPercent": 9.09,
+              "qcCompleted": true,
+              "unitWeightG": 110,
               "printTime": {
                 "perPartMinutes": 286,
                 "qty": 122,
@@ -3556,7 +3614,7 @@
                 "planned": 136,
                 "estimated": 163.2
               },
-              "qcDefectWeightPercent": null
+              "qcDefectWeightPercent": 9.09
             },
             {
               "batchNumber": "338-N-26-05-9686-000798-001",
