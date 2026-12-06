@@ -1,0 +1,79 @@
+name: Deploy Dashboard (Cloudflare Pages + Access)
+
+# 🔒 04.12.2026: дашборд переїжджає з публічного GitHub Pages на Cloudflare Pages,
+# закритий Cloudflare Access (вхід через Google, лише список email).
+#
+# Що потрібно в Settings → Secrets and variables → Actions:
+#   secrets: CLOUDFLARE_API_TOKEN (Account → Cloudflare Pages: Edit), CLOUDFLARE_ACCOUNT_ID
+#   variables: CF_DASH_PROJECT  — назва Pages-проєкту (напр. easy3d-dash)
+#              CF_ACCESS_READY  — поставити true ЛИШЕ ПІСЛЯ того, як у Zero Trust створено
+#                                 Access-застосунки на <проєкт>.pages.dev І *.<проєкт>.pages.dev.
+#                                 Поки не true — деплой відмовляється (щоб дані не стали публічними).
+
+on:
+  push:
+    branches: [main_root]          # ручні заливки коду
+  schedule:
+    # раз на 2 год (о :43 — після годинних оновлень даних о :00/:15; «некругла» хвилина, бо GitHub
+    # затримує запуски о :00). ~360 деплоїв/міс замість ~2000 при деплої після кожного оновлення.
+    - cron: '43 */2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: cf-pages-deploy
+  cancel-in-progress: true          # новіший деплой замінює старіший — все одно викладаємо верхівку гілки
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Guard — Access must be configured first
+        env:
+          READY: ${{ vars.CF_ACCESS_READY }}
+          PROJECT: ${{ vars.CF_DASH_PROJECT }}
+        run: |
+          [ "$READY" = "true" ] || { echo "::warning::CF_ACCESS_READY != true — деплой пропущено (спершу налаштуйте Cloudflare Access)"; exit 0; }
+          [ -n "$PROJECT" ] || { echo "::error::Змінна CF_DASH_PROJECT не задана"; exit 1; }
+          echo "GO=1" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v4
+        if: env.GO == '1'
+        with:
+          ref: main_root            # завжди свіжа верхівка (а не коміт, що запустив workflow_run)
+          persist-credentials: false   # npx-пакети не мають отримати git-токен
+
+      - name: Build site (only what the browser needs)
+        if: env.GO == '1'
+        run: |
+          set -e
+          rm -rf _site && mkdir -p _site
+          cp index.html _site/
+          cp -r js data _site/
+          rm -f _site/js/1.txt _site/data/1.txt
+          # жодних .py / workflow / xlsx / seo у публікації
+          cat > _site/_headers <<'EOF'
+          /*
+            X-Robots-Tag: noindex, nofollow
+            Referrer-Policy: no-referrer
+            X-Content-Type-Options: nosniff
+            X-Frame-Options: DENY
+            Cache-Control: no-store
+          EOF
+          du -sh _site
+
+      - name: Deploy to Cloudflare Pages
+        if: env.GO == '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT: ${{ vars.CF_DASH_PROJECT }}
+        run: |
+          set -o pipefail
+          npx --yes wrangler@3.114.0 pages project create "$PROJECT" --production-branch=main >/dev/null 2>&1 || true
+          # --branch=main → лише продакшн-деплой (без окремих превʼю-гілок)
+          npx --yes wrangler@3.114.0 pages deploy _site --project-name="$PROJECT" --branch=main --commit-dirty=true 2>&1 \
+            | sed -E 's#https://[a-z0-9]+\.[a-z0-9-]+\.pages\.dev#[deploy-url]#g'
