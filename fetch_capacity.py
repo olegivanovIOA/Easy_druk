@@ -14,7 +14,7 @@ fetch_capacity.py — Easy 3D Print Dashboard v1.1
 """
 
 import json, os
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 import requests
 
@@ -27,6 +27,11 @@ HISTORY_FILE = Path(__file__).parent / "data" / "capacity_history.json"
 
 # Зріз за поточну добу (обидві зміни), по всіх локаціях, накопичено (groupBy=total, деф.)
 PARAMS = {"shift": "DAY"}
+
+# v8.0 (04.12.2026): раніше кожен день записувався лише «сьогоднішнім» зрізом і потім не
+# оновлювався — вечірні/нічні зміни та пізні правки губились. Тепер кожен запуск одним
+# запитом (groupBy=day) перезаписує ще й REFRESH_DAYS попередніх діб.
+REFRESH_DAYS = int(os.environ.get("CAPACITY_REFRESH_DAYS", "3"))
 
 
 def main():
@@ -68,6 +73,23 @@ def main():
             history = {"days": []}
 
     history = upsert_day(history, payload.get("date"), locations)
+
+    # Ковзне вікно попередніх діб — помилка тут не валить основний збір.
+    try:
+        today = datetime.strptime(payload.get("date"), "%Y-%m-%d").date()
+        frm = (today - timedelta(days=REFRESH_DAYS)).strftime("%Y-%m-%d")
+        to = (today - timedelta(days=1)).strftime("%Y-%m-%d")
+        rw = requests.get(API_URL, headers={"X-API-Key": API_KEY},
+                          params={"from": frm, "to": to, "shift": "DAY", "groupBy": "day"}, timeout=30)
+        rw.raise_for_status()
+        n = 0
+        for day in rw.json().get("perDay", []) or []:
+            if day.get("date") and day.get("locations"):
+                history = upsert_day(history, day["date"], day["locations"])
+                n += 1
+        print(f"[Capacity] ✓ Оновлено вікно {frm}..{to}: {n} діб")
+    except Exception as e:
+        print(f"[Capacity] ⚠ Вікно попередніх діб не оновлено: {e}")
     history["days"].sort(key=lambda d: d["date"])
     history["updated_at"] = datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
 

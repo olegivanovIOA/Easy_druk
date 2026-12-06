@@ -2225,7 +2225,11 @@ async function loadProdData(){
     _pbCompany=c; // кешуємо для recalcBatchCost() при зміні ставки маш-години
     const dot=document.getElementById('prod-batches-live-dot'); if(dot) dot.className='ld ok';
     const note=document.getElementById('prod-batches-note');
-    if(note) note.textContent=bd.date||'—';
+    if(note){
+      // v8.0: ОТК закривається із запізненням — попереджаємо, якщо «вчора» ще неповне
+      const qc=bd.qcCoveragePercent;
+      note.textContent=(bd.date||'—')+(qc!=null&&qc<90?` · ⚠ ОТК завершено лише для ${qc.toFixed(0)}% деталей — цифри ще зміняться`:'');
+    }
     set('pb-batches', c.batches!=null?c.batches.toLocaleString('uk-UA'):'—');
     set('pb-lots', c.lots ?? '—');
     set('pb-accepted', c.acceptedQty!=null?c.acceptedQty.toLocaleString('uk-UA'):'—');
@@ -4190,7 +4194,7 @@ window.LocLoader = (() => {
 <script src="js/mkt_split.js?v=20261124"></script>
 <script src="js/leadgen_loader.js?v=20261204"></script>
 <script src="js/shopfloor_loader.js?v=20261029"></script>
-<script src="js/ops_metrics.js?v=20261029"></script>
+<script src="js/ops_metrics.js?v=20261206"></script>
 <script src="js/clients_loader.js?v=20261022"></script>
 <script src="js/gantt_loader.js?v=20261029"></script>
 <script>

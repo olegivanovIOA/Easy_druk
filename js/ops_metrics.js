@@ -62,6 +62,7 @@ window.E3DOps = (() => {
   function ganttLoc(k) { return GT && GT.locations ? GT.locations.find(l => l.key === k) : null; }
 
   // ── 1) OEE ──────────────────────────────────────────────────────────────────────────────────────────
+  function perf(u, a) { return u == null ? null : (a ? Math.min(1, u / a) : u); }
   function oee() {
     const days = capDays(30), from = days.length ? days[0].date : addD(today, -30);
     const bh = ((S.BH && S.BH.days) || []).filter(d => d.date >= from && d.date < today);
@@ -70,15 +71,19 @@ window.E3DOps = (() => {
       const g = ganttLoc(k), m = g && g.machines;
       const Av = m && m.total ? m.effective / m.total : null;
       const ut = days.map(d => d.locations && d.locations[k] && d.locations[k].util).filter(v => v != null);
-      const P30 = ut.length ? ut.reduce((a, b) => a + b, 0) / ut.length / 100 : null;
-      const Pnow = capNow[k] && capNow[k].machines ? (capNow[k].machines.utilizationPercent || 0) / 100 : null;
+      // v8.0: utilizationPercent з /api/capacity = estimated / total (від УСЬОГО парку), тобто вже
+      // містить втрату доступності. Множити його ще раз на A = подвійний штраф за ремонт/ТО.
+      // Тому P = util / A (частка зайнятих серед ДОСТУПНИХ), обрізано до 1 → OEE = A × P × Q.
+      const u30 = ut.length ? ut.reduce((a, b) => a + b, 0) / ut.length / 100 : null;
+      const unow = capNow[k] && capNow[k].machines ? (capNow[k].machines.utilizationPercent || 0) / 100 : null;
+      const P30 = perf(u30, Av), Pnow = perf(unow, Av);
       let acc = 0, dfc = 0; bh.forEach(d => { const x = d.locations && d.locations[k]; if (x) { acc += x.acceptedQty || 0; dfc += x.defectQty || 0; } });
       const Q30 = acc ? 1 - dfc / acc : null;
       const lastB = bh.slice().reverse().find(d => d.locations && d.locations[k] && d.locations[k].acceptedQty);
       const Qlast = lastB ? 1 - (lastB.locations[k].defectQty || 0) / lastB.locations[k].acceptedQty : Q30;
       const total = (m && m.total) || (capNow[k] && capNow[k].machines && capNow[k].machines.total) || 0;
       const o = (a, p, q) => p == null || q == null ? null : (a == null ? 1 : a) * p * q * 100;
-      return { k, name: 'Локація ' + k, total, A: Av, P30, Pnow, Q30, Qlast, acc, dfc, oee30: o(Av, P30, Q30), oeeNow: o(Av, Pnow, Qlast), aKnown: Av != null };
+      return { k, name: 'Локація ' + k, total, A: Av, u30, unow, P30, Pnow, Q30, Qlast, acc, dfc, oee30: o(Av, P30, Q30), oeeNow: o(Av, Pnow, Qlast), aKnown: Av != null };
     });
     const T = rows.reduce((t, r) => t + r.total, 0) || 1;
     const w = f => rows.filter(r => r[f] != null).reduce((s, r) => s + r[f] * r.total, 0) / (rows.filter(r => r[f] != null).reduce((s, r) => s + r.total, 0) || 1);
@@ -86,7 +91,8 @@ window.E3DOps = (() => {
     const acc = rows.reduce((s, r) => s + r.acc, 0), dfc = rows.reduce((s, r) => s + r.dfc, 0);
     const lastAll = ((S.BH && S.BH.days) || []).filter(d => d.date < today).slice(-1)[0];
     const qLast = lastAll && lastAll.company && lastAll.company.acceptedQty ? 1 - (lastAll.company.defectQty || 0) / lastAll.company.acceptedQty : null;
-    const tot = { k: '*', name: 'Парк', total: T, A: tm && tm.total ? tm.effective / tm.total : null, P30: w('P30'), Pnow: w('Pnow'), Q30: acc ? 1 - dfc / acc : null, Qlast: qLast };
+    const totA = tm && tm.total ? tm.effective / tm.total : null;
+    const tot = { k: '*', name: 'Парк', total: T, A: totA, P30: perf(w('u30'), totA), Pnow: perf(w('unow'), totA), Q30: acc ? 1 - dfc / acc : null, Qlast: qLast };
     tot.oee30 = tot.P30 != null && tot.Q30 != null ? (tot.A == null ? 1 : tot.A) * tot.P30 * tot.Q30 * 100 : null;
     tot.oeeNow = tot.Pnow != null && tot.Qlast != null ? (tot.A == null ? 1 : tot.A) * tot.Pnow * tot.Qlast * 100 : null;
     return { rows, tot, days: days.length };

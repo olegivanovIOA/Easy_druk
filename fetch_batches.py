@@ -36,6 +36,12 @@ API_KEY      = os.environ.get("CAPACITY_API_KEY", "")  # той самий кл�
 OUTPUT       = Path(__file__).parent / "data" / "batches_lots.json"
 HISTORY_FILE = Path(__file__).parent / "data" / "batches_history.json"
 
+# v8.0 (04.12.2026): ОТК закривається із запізненням (1–5+ днів), тож «вчора» на момент
+# запуску ще неповне, а раніше записаний день більше ніколи не оновлювався — у history
+# губилось ~36% обсягу. Тепер кожен запуск перезапитує ковзне вікно останніх N діб
+# (API /lots не має groupBy=day → один легкий запит на добу).
+REFRESH_DAYS = int(os.environ.get("BATCHES_REFRESH_DAYS", "14"))
+
 # ── Ціни сировини (грн/кг, БЕЗ ПДВ) — надано користувачем 13.08.2026 ───────
 # Джерело: прайс "Матеріал | Ціна за 1 грамм, грн, з ПДВ", перераховано ÷1.2.
 # ВАЖЛИВО: API віддає material.type тільки як базовий тип ("PETG", "PLA",
@@ -59,6 +65,31 @@ MATERIAL_PRICE_UAH_PER_KG = {
 def kyiv_yesterday():
     now = datetime.now(KYIV) if KYIV else datetime.utcnow()
     return (now - timedelta(days=1)).strftime("%Y-%m-%d")
+
+
+def fetch_day(date_str):
+    r = requests.get(
+        API_URL,
+        headers={"X-API-Key": API_KEY},
+        params={"from": date_str, "to": date_str},
+        timeout=30,
+    )
+    r.raise_for_status()
+    return r.json()
+
+
+def qc_coverage(locations_payload):
+    """Частка деталей (шт.), по яких ОТК уже завершено (qcCompleted) — щоб на картці
+    «вчора» показати, наскільки дані ще неповні."""
+    done = total = 0
+    for loc in locations_payload or []:
+        for pm in loc.get("printerModels", []) or []:
+            for b in pm.get("batches", []) or []:
+                q = b.get("acceptedQty") or 0
+                total += q
+                if b.get("qcCompleted"):
+                    done += q
+    return round(done / total * 100, 1) if total else None
 
 
 def location_key(loc_field):
@@ -103,8 +134,9 @@ def material_cost_for_location(loc):
 
 
 def rollup_materials(locations_payload, top_colors=12):
-    """v7.21: сировина по партіях — кг надрукованого (прийняті + брак) за типом пластику і кольором,
-    кг у браку. Вага = к-сть × unitWeightG; партії без каліброваної ваги не вгадуємо — вони
+    """v7.21: сировина по партіях — кг надрукованого за типом пластику і кольором, кг у браку.
+    v8.0 (04.12.2026): у /lots acceptedQty УЖЕ включає defectQty (= годні + брак, див. /api-docs
+    3DPM) — раніше додавали + defectQty і брак рахувався двічі (завищував «брак у вазі»). Вага = к-сть × unitWeightG; партії без каліброваної ваги не вгадуємо — вони
     лише зменшують покриття (coveragePercent — частка деталей з відомою вагою)."""
     types, colors = {}, {}
     qty_all = qty_w = 0
@@ -113,16 +145,17 @@ def rollup_materials(locations_payload, top_colors=12):
         for pm in loc.get("printerModels", []) or []:
             for b in pm.get("batches", []) or []:
                 acc, dfc = b.get("acceptedQty") or 0, b.get("defectQty") or 0
-                qty_all += acc + dfc
+                dfc = min(dfc, acc) if acc else dfc   # захист від кривих даних: брак ≤ всього
+                qty_all += acc
                 w = b.get("unitWeightG")
-                if not w or not (acc + dfc):
+                if not w or not acc:
                     continue
-                qty_w += acc + dfc
+                qty_w += acc
                 batches_w += 1
                 mat = b.get("material") or {}
                 t = (mat.get("type") or "Невідомо").strip() or "Невідомо"
                 col = (mat.get("color") or "").strip().upper() or "—"
-                kg, dkg = (acc + dfc) * w / 1000, dfc * w / 1000
+                kg, dkg = acc * w / 1000, dfc * w / 1000
                 a = types.setdefault(t, {"type": t, "kg": 0.0, "defectKg": 0.0, "batches": 0})
                 a["kg"] += kg; a["defectKg"] += dkg; a["batches"] += 1
                 c = colors.setdefault(t + "|" + col, {"type": t, "color": col, "kg": 0.0, "defectKg": 0.0})
@@ -137,6 +170,21 @@ def rollup_materials(locations_payload, top_colors=12):
         "byType": [rnd(a) for a in sorted(types.values(), key=lambda a: -a["kg"])],
         "byColor": [rnd(c) for c in sorted(colors.values(), key=lambda c: -c["kg"])[:top_colors]],
     }
+
+
+def _defect_weight_pct_by_kg(loc):
+    """% браку у вазі, зважений по кг партій: Σ(pct × кг) / Σ кг, де кг = acceptedQty × unitWeightG.
+    Беремо лише партії, де є і qcDefectWeightPercent, і калібрована вага. None — якщо таких нема."""
+    num = den = 0.0
+    for pm in loc.get("printerModels", []) or []:
+        for b in pm.get("batches", []) or []:
+            pct, w, q = b.get("qcDefectWeightPercent"), b.get("unitWeightG"), b.get("acceptedQty") or 0
+            if pct is None or not w or not q:
+                continue
+            kg = q * w / 1000
+            num += pct * kg
+            den += kg
+    return round(num / den, 2) if den else None
 
 
 def rollup_location(loc):
@@ -154,12 +202,17 @@ def rollup_location(loc):
     # середня!) — інакше маленький ЛОТ з високим % браку перекошує показник так
     # само, як і великий (на реальних даних 12.08 проста середня давала 45% при
     # тому, що зважений і поштучний % браку узгоджено давали ~9%).
-    weighted_lots = [l for l in lots if l.get("qcDefectWeightPercent") is not None and (l.get("acceptedQty") or 0) > 0]
-    weight_qty_sum = sum(l.get("acceptedQty") or 0 for l in weighted_lots)
-    defect_weight_pct = (
-        round(sum((l.get("qcDefectWeightPercent") or 0) * (l.get("acceptedQty") or 0) for l in weighted_lots) / weight_qty_sum, 2)
-        if weight_qty_sum else None
-    )
+    # v8.0 (04.12.2026): ваговий % браку зважуємо ПО КІЛОГРАМАХ (acceptedQty × unitWeightG
+    # на рівні партії), а не по штуках — інакше дрібні деталі по 5 г перевішують важкі по
+    # 100 г при однаковому тоннажі. Якщо жодна партія не має ваги — старий фолбек по штуках.
+    defect_weight_pct = _defect_weight_pct_by_kg(loc)
+    if defect_weight_pct is None:
+        weighted_lots = [l for l in lots if l.get("qcDefectWeightPercent") is not None and (l.get("acceptedQty") or 0) > 0]
+        weight_qty_sum = sum(l.get("acceptedQty") or 0 for l in weighted_lots)
+        defect_weight_pct = (
+            round(sum((l.get("qcDefectWeightPercent") or 0) * (l.get("acceptedQty") or 0) for l in weighted_lots) / weight_qty_sum, 2)
+            if weight_qty_sum else None
+        )
 
     mats = rollup_materials([loc], top_colors=0)
     return {
@@ -411,14 +464,7 @@ def main():
     target_date = kyiv_yesterday()
     print(f"[Batches] Тягну добу (Київ, вчора): {target_date}")
 
-    r = requests.get(
-        API_URL,
-        headers={"X-API-Key": API_KEY},
-        params={"from": target_date, "to": target_date},
-        timeout=30,
-    )
-    r.raise_for_status()
-    payload = r.json()
+    payload = fetch_day(target_date)
 
     locations = payload.get("locations", [])
     totals = payload.get("totals", {})
@@ -455,6 +501,7 @@ def main():
         "plannedVsEstimated": rollup_planned_vs_estimated(locations),
         "pendingQC": rollup_pending_qc(locations),
         "materials": rollup_materials(locations),
+        "qcCoveragePercent": qc_coverage(locations),
         "locations": locations,
     }
 
@@ -471,6 +518,25 @@ def main():
             history = {"days": []}
 
     history = upsert_day(history, target_date, locations)
+
+    # Ковзне вікно: перезаписуємо попередні REFRESH_DAYS-1 діб свіжими даними ОТК.
+    # Помилка по окремій добі не валить збір (лишається попередній запис).
+    y = datetime.strptime(target_date, "%Y-%m-%d").date()
+    refreshed = 0
+    for back in range(1, max(REFRESH_DAYS, 1)):
+        ds = (y - timedelta(days=back)).strftime("%Y-%m-%d")
+        try:
+            locs = fetch_day(ds).get("locations", []) or []
+        except Exception as e:
+            print(f"[Batches] ⚠ {ds}: не оновлено ({e})")
+            continue
+        existing = next((d for d in history.get("days", []) if d.get("date") == ds), None)
+        if not locs and existing and existing.get("locations"):
+            print(f"[Batches] ⚠ {ds}: API повернув порожньо — лишаю попередній запис")
+            continue
+        history = upsert_day(history, ds, locs)
+        refreshed += 1
+    print(f"[Batches] ✓ Оновлено вікно: {refreshed} попередніх діб")
     history["days"].sort(key=lambda d: d["date"])
     history["updated_at"] = datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
 
